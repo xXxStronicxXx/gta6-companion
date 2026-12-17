@@ -1,30 +1,40 @@
-GTA VI COMPANION · VERSION 3.5
+GTA VI COMPANION · VERSION 3.7
 
-Fan-Projekt für iPhone und Desktop. Enthält Story-Protokoll, Story-Tagebuch, Spielzeit, 100-%-Tracker, manuelle Xbox-Erfolge, Warnungen, Fundorte, Datenbank, Backups und experimentelle eigene Leonida-3D-Karte.
+Persönliche Fan-App für iPhone und Desktop. Enthält Story-Tagebuch, Story-Tracker, 100-%-Checkliste, manuelle Xbox-Erfolge, Warnungen, Fundorte, Datenbank, Backups und experimentelle Leonida-3D-Karte. Das frühere Spielzeit-Protokoll samt Stoppuhr ist entfernt.
 
-DESIGN 3.5
-- Neues Vice-City-/Leonida-Farbschema: dunkles Nachtblau, Neon-Türkis, Pink und Sunset-Orange.
-- Überarbeitete Kopfzeile, Navigation, Karten, Eingabefelder und Fortschrittsanzeigen.
-- Safe-Area-Abstände und kompaktere Bedienelemente für iPhone.
-- Keine offiziellen Rockstar-Logos, Screenshots oder geschützten Grafiken eingebaut.
+AUTOMATIK 3.7
+- Fortschrittsanzeigen, Bereichsstände, Story-Tagebuch und Statistiken werden automatisch aus den in der App gespeicherten Daten berechnet.
+- Lokale Speicherung bei Änderungen; zusätzliche Sicherung beim Wechsel in den Hintergrund oder beim Verlassen der Seite.
+- Keine doppelte Pflege: Das Story-Tagebuch wird aus den Story-Einträgen aufgebaut.
+- Keine automatische Xbox-Auslesung: Die App kann Missionen, Spielzeit oder Erfolge nicht selbstständig aus dem Xbox-Spielstand erkennen. Diese Angaben müssen – soweit benötigt – einmal in der App erfasst werden.
 
-KARTENSTATUS
-- Eigener Three.js-Renderer; Kartendaten werden erst nach Antippen geladen.
+DESIGN
+- Persönliche Edition „Mein GTA VI Companion“.
+- Vice-City-/Leonida-Farbschema, iPhone-Abstände und Touch-Bedienung.
+
+KARTE
+- Eigener Three.js-Renderer; Daten werden erst nach Antippen geladen.
 - OpenGTAMap GeoJSON wird zur Laufzeit aus dem Internet geladen. Community-Daten sind teilweise automatisch erzeugt und ungeprüft.
-- Höhenmodell-Import ist experimentell. Die aktuelle Verarbeitung über Canvas reduziert die 16-Bit-Information auf 8 Bit; Höhenwerte und Ausrichtung sind daher noch nicht als präzise zu betrachten.
-- Karten-Pins werden lokal unter gta6-map3d-pins gespeichert und sind im Komplettbackup enthalten.
-- Für die 3D-Karte sind Internetzugriff, WebGL und Zugriff auf jsDelivr, OpenGTAMap und GitHub Raw erforderlich.
+- Höhenmodell-Import bleibt experimentell; Höhenwerte/Ausrichtung sind nicht als präzise zu betrachten.
+- Karten-Pins werden lokal gespeichert und im Komplettbackup gesichert.
+- Benötigt Internet, WebGL und Zugriff auf OpenGTAMap, GitHub Raw und jsDelivr.
 
-TESTEN
-1. Paket entpacken und über einen HTTPS-Webserver oder GitHub Pages bereitstellen. Für die PWA-/Service-Worker-Funktion reicht das Öffnen per file:// nicht.
-2. Auf dem iPhone in Safari öffnen.
-3. Übersicht, Story, Spielzeiten, 100-%-Tracker, Xbox-Erfolge, Fundorte und Backup testen.
-4. In der Leonida-Karte zuerst „Kartendaten laden“ antippen. Erst danach optional „3D-Gelände laden“.
-5. Einen Pin setzen, Seite neu laden und prüfen, ob er wieder erscheint. Komplettbackup exportieren und in einer Testkopie wieder importieren.
+INSTALLATION / TEST
+1. Paket entpacken und den gesamten Inhalt einschließlich icons-Ordner in das GitHub-Repository hochladen (Ordnerstruktur beibehalten).
+2. GitHub Pages über HTTPS öffnen.
+3. Auf dem iPhone in Safari öffnen und „Teilen“ → „Zum Home-Bildschirm“.
+4. Karte, Checklisten, Story-Tagebuch und Backup auf dem Gerät testen.
 
-WICHTIG
-- Keine Xbox-Live-Anbindung; Erfolge und Spielzeiten werden manuell gepflegt.
-- Daten werden lokal im Browser gespeichert. Vor Tests mit echten Daten zuerst ein Komplettbackup exportieren.
-- Der echte Abruf der externen Kartendaten und die iPhone-Leistung müssen auf dem Zielgerät geprüft werden; dieses Paket behauptet keine erfolgreiche Live-Verbindung.
-- Quellen: © OpenGTAMap contributors, ODbL 1.0; Höhenmodell aus dem Leonida-GIS-Projekt. Nicht offiziell von Rockstar Games.
-- GitHub wurde durch diese Erstellung nicht verändert.
+DATENSCHUTZ / SICHERUNG
+- Spielstandsdaten bleiben im lokalen Browserspeicher. Bei Löschen der Website-Daten oder Browserwechsel kann der Fortschritt verloren gehen. Regelmäßig Komplettbackup exportieren.
+- GitHub wird durch dieses Paket nicht verändert.
+
+QUELLEN / LIZENZ
+Kartendaten: © OpenGTAMap contributors, ODbL 1.0. Nicht offiziell von Rockstar Games.
+
+
+Version 3.8 – KYREN361 Branding und Community-Vorbereitung
+- Persönliches Branding KYREN361 in App-Titel und PWA-Manifest.
+- Community-Bereich mit lokaler Sternebewertung und anonymen lokalen Kommentaren.
+- WICHTIG: Kommentare/Bewertungen sind in dieser Version nur lokal auf dem jeweiligen Gerät gespeichert. Öffentliche Synchronisierung für alle Nutzer benötigt einen externen Backend-Dienst und dessen Einrichtung.
+- Kontakt-E-Mail ist noch nicht hinterlegt und kann später ergänzt werden.
