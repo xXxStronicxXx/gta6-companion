@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101216">
+<title>GTA VI Companion</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101216;color:white;font-family:Arial,sans-serif;padding:22px}
+header{padding:20px 0}
+h1{font-size:30px}
+.gold{color:#d5a34d}
+.card{background:#20242b;padding:18px;border-radius:16px;margin:14px 0}
+nav{display:flex;gap:7px;position:sticky;top:0;background:#101216;padding:10px 0}
+button{background:#343944;color:white;border:0;border-radius:10px;padding:12px;cursor:pointer}
+nav button{flex:1}
+input{accent-color:#d5a34d}
+.item{padding:15px 0;border-bottom:1px solid #414650}
+.muted{color:#aeb3bd;font-size:13px}
+.bar{height:9px;background:#343944;border-radius:9px;overflow:hidden}
+.fill{height:100%;background:#d5a34d;width:0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="gold">DEIN SPIELPROJEKT · VERSION 0.3</div>
+<h1>GTA VI COMPANION</h1>
+<div class="muted">LEONIDA · 100 % COMPLETION</div>
+</header>
+
+<div class="card">
+<h2>Unser Komplettdurchlauf</h2>
+Story zuerst. Nichts verpassen. Alles andere später.
+</div>
+
+<nav>
+<button onclick="show('home')">Übersicht</button>
+<button onclick="show('check')">Checkliste</button>
+<button onclick="show('save')">Spielstand</button>
+</nav>
+
+<section id="home">
+<h2>Dein Fortschritt</h2>
+<div id="percent">0 % abgeschlossen</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="card">
+<div class="muted">AKTUELLER SPIELSTAND</div>
+<h2 id="current">Spielbeginn</h2>
+Jason · Startphase
+</div>
+<h2>Unsere Ziele</h2>
+<div id="summary"></div>
+</section>
+
+<section id="check" class="hidden">
+<h2>Komplettierungsziele</h2>
+<div id="checks"></div>
+</section>
+
+<section id="save" class="hidden">
+<h2>Spielstand speichern</h2>
+<div class="card">
+<p>Aktuelle Mission</p>
+<input id="mission" placeholder="Missionsname">
+<p>Charakter</p>
+<input id="character" value="Jason">
+<p>Notizen</p>
+<input id="notes" placeholder="Deine Notizen">
+<br><br>
+<button onclick="save()">Spielstand speichern</button>
+</div>
+</section>
+
+<script>
+const goals=[
+["story","Hauptgeschichte"],
+["side","Nebenmissionen"],
+["collect","Sammelobjekte"],
+["activities","Aktivitäten"],
+["achievements","Xbox-Erfolge"]
+];
+let data=JSON.parse(localStorage.getItem("gta6data")||'{"done":[],"mission":"","character":"Jason","notes":""}');
+function show(id){
+["home","check","save"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
+}
+function save(){
+data.mission=document.getElementById("mission").value;
+data.character=document.getElementById("character").value;
+data.notes=document.getElementById("notes").value;
+update();
+alert("Spielstand gespeichert!");
+}
+function update(){
+localStorage.setItem("gta6data",JSON.stringify(data));
+let count=data.done.length;
+let pct=Math.round(count/5*100);
+document.getElementById("percent").textContent=pct+" % abgeschlossen";
+document.getElementById("fill").style.width=pct+"%";
+document.getElementById("current").textContent=data.mission||"Spielbeginn";
+document.getElementById("summary").innerHTML=goals.map(g=>
+`<div class="item">${g[1]} – ${data.done.includes(g[0])?"Erledigt":"Offen"}</div>`).join("");
+document.getElementById("checks").innerHTML=goals.map(g=>
+`<div class="item"><label><input type="checkbox" ${data.done.includes(g[0])?"checked":""} onchange="toggle('${g[0]}',this.checked)"> ${g[1]}</label></div>`).join("");
+document.getElementById("mission").value=data.mission;
+document.getElementById("character").value=data.character;
+document.getElementById("notes").value=data.notes;
+}
+function toggle(id,checked){
+data.done=checked?[...data.done,id]:data.done.filter(x=>x!==id);
+update();
+}
+update();
+</script>
+</body>
+</html>
