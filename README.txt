@@ -1,8 +1,8 @@
-GTA VI COMPANION · VERSION 3.7
+GTA VI COMPANION · VERSION 3.9
 
 Persönliche Fan-App für iPhone und Desktop. Enthält Story-Tagebuch, Story-Tracker, 100-%-Checkliste, manuelle Xbox-Erfolge, Warnungen, Fundorte, Datenbank, Backups und experimentelle Leonida-3D-Karte. Das frühere Spielzeit-Protokoll samt Stoppuhr ist entfernt.
 
-AUTOMATIK 3.7
+AUTOMATIK 3.9
 - Fortschrittsanzeigen, Bereichsstände, Story-Tagebuch und Statistiken werden automatisch aus den in der App gespeicherten Daten berechnet.
 - Lokale Speicherung bei Änderungen; zusätzliche Sicherung beim Wechsel in den Hintergrund oder beim Verlassen der Seite.
 - Keine doppelte Pflege: Das Story-Tagebuch wird aus den Story-Einträgen aufgebaut.
@@ -38,3 +38,14 @@ Version 3.8 – KYREN361 Branding und Community-Vorbereitung
 - Community-Bereich mit lokaler Sternebewertung und anonymen lokalen Kommentaren.
 - WICHTIG: Kommentare/Bewertungen sind in dieser Version nur lokal auf dem jeweiligen Gerät gespeichert. Öffentliche Synchronisierung für alle Nutzer benötigt einen externen Backend-Dienst und dessen Einrichtung.
 - Kontakt-E-Mail ist noch nicht hinterlegt und kann später ergänzt werden.
+
+
+VERSION 3.9 – KORREKTUREN
+- Community-Menüpunkt ist jetzt korrekt mit dem Community-Bereich verbunden.
+- Leonida-Karte startet den Ladevorgang automatisch beim ersten Öffnen; der manuelle Button bleibt für einen erneuten Versuch erhalten.
+- Kartenansicht wird beim Öffnen neu vermessen, damit sie auch nach dem Wechsel aus einem versteckten Tab sichtbar gerendert wird.
+- iPhone-Web-App-Titel zeigt KYREN361.
+- Community-Bewertungen und Kommentare bleiben lokal; ein gemeinsamer öffentlicher Server ist noch nicht eingerichtet.
+
+KARTENHINWEIS
+Die Karte benötigt eine Internetverbindung, WebGL sowie Zugriff auf jsDelivr und OpenGTAMap. Wenn die externe Datenquelle oder CORS blockiert, wird eine Fehlermeldung angezeigt; ein erfolgreicher Live-Aufbau konnte in dieser Arbeitsumgebung nicht verifiziert werden.
