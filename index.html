@@ -9,6 +9,9 @@
 #map #viewport canvas{display:block;width:100%;height:100%}
 #map #loading{position:absolute;z-index:2;inset:auto 12px 12px;background:#15191fe8;border:1px solid #505762;border-radius:12px;padding:12px;pointer-events:none}
 #map #loading b,#map #loading small{display:block}
+#map #loading.map-loading b:before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;border:2px solid #5b7780;border-top-color:#a6fff4;border-radius:50%;vertical-align:-1px;animation:mapspin .8s linear infinite}
+#map #loading.map-error{border-color:#d66b65;background:#28191bed}#map #loading.map-error b{color:#ffaaa3}
+@keyframes mapspin{to{transform:rotate(360deg)}}
 #map #loading small{color:var(--muted);font-size:12px;margin-top:5px}
 #map #info{font-size:12px;color:var(--muted);line-height:1.5}
 #map #pins{display:grid;gap:6px}
@@ -77,7 +80,7 @@ label{color:#b6c8d4}
 <section id="hundred" class="hidden"><h2>Alle 35 Anforderungen</h2><p class="muted">Trage deinen aktuellen Zähler ein. Die App berechnet den Status automatisch.</p><input id="reqSearch" placeholder="Anforderung suchen…"><select id="reqFilter"><option value="all">Alle Bereiche</option><option value="Story & Aufgaben">Story & Aufgaben</option><option value="Erkundung & Aktivitäten">Erkundung & Aktivitäten</option><option value="Entdeckung">Entdeckung</option><option value="open">Nur offene Anforderungen</option><option value="done">Nur erledigte Anforderungen</option></select><div id="requirements"></div></section>
 <section id="ach" class="hidden"><h2>Xbox-Erfolge</h2><div class="card"><div class="row"><b id="gscore">0 / 1.000 G</b><span class="muted" id="achcount">0 / 55</span></div><div class="bar"><div class="fill" id="achbar"></div></div><button id="reveal">Geheime Erfolge anzeigen</button><p class="muted">55 Erfolge · 1.000 G. Du kannst nach offenen oder bereits freigeschalteten Erfolgen filtern. Geheime Einträge bleiben zunächst verborgen. Abhaken nur, wenn Xbox den Erfolg bestätigt.</p></div><input id="achSearch" placeholder="Erfolge oder Bedingungen suchen…"><select id="achFilter"><option value="all">Alle Erfolge</option><option value="open">Noch nicht freigeschaltet</option><option value="earned">Freigeschaltet</option></select><div id="achievements"></div></section>
 <section id="map" class="hidden"><h2>Leonida – eigene 3D-Weltkarte</h2><p class="muted">Eigener 3D-Renderer für Leonida. Kartendaten werden bei Bedarf direkt geladen; die Darstellung ist noch eine Community-Datenbasis und nicht offiziell von Rockstar.</p>
-<div id="viewport" style="height:62vh;min-height:420px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#101820"><div id="loading"><b>Leonida wird vorbereitet …</b><small>Die Karte lädt automatisch, sobald du diesen Bereich öffnest. Der Button bleibt als manueller Neustart verfügbar.</small></div></div>
+<div id="viewport" style="height:62vh;min-height:420px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#101820"><div id="loading"><b>3D-Karte wird gestartet …</b><small>Die Karten-Engine wird vorbereitet. Beim Öffnen erscheint hier der aktuelle Ladestatus.</small></div></div>
 <div class="btnrow" style="margin-top:9px"><button id="load" class="gold">Kartendaten laden</button><button id="terrain">3D-Gelände laden</button><button id="reset">Ansicht zurücksetzen</button><button id="night">Nachtmodus</button></div>
 <div class="card"><b>Kartenebenen</b><div class="btnrow" style="margin-top:8px;gap:12px;flex-wrap:wrap"><label><input id="layer-terrain" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Gelände</label><label><input id="layer-building" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Gebäude</label><label><input id="layer-road" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Straßen</label><label><input id="layer-rail" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Schienen</label><label><input id="layer-water" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Wasser</label><label><input id="layer-land" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Flächen</label></div></div>
 <div class="card"><label for="markerName">Fundortname</label><input id="markerName" placeholder="z. B. geheimer Ort"><div class="btnrow"><button id="addMarker">Pin am Kartenmittelpunkt</button></div><p class="muted">Für einen exakten Pin: Namen eingeben und direkt auf die Karte tippen. Eigene Pins werden lokal auf diesem Gerät gespeichert.</p><div id="pins"></div></div>
@@ -176,7 +179,7 @@ function saveProfile(){d.character=$('character').value;d.checkpoint=$('checkpoi
 ['character','checkpoint','notes'].forEach(id=>$(id).addEventListener('change',saveProfile));
 $('save').onclick=()=>{saveProfile();$('saveStatus').textContent='Gespeichert ✓'};
 $('resetAll').onclick=()=>{if(confirm('Wirklich alle lokal gespeicherten GTA-VI-Daten und Erfolge löschen? Exportiere vorher ein Backup.')){localStorage.removeItem(KEY);localStorage.removeItem('gta6-achievements-v06');localStorage.removeItem('gta6-own-places-v19');localStorage.removeItem('gta6-custom-content-v1');d=fresh();awardState=[];location.reload()}};
-$('export').onclick=()=>{d.character=$('character').value;d.checkpoint=$('checkpoint').value;d.notes=$('notes').value;const backup={app:'GTA VI Companion',version:'3.9',savedAt:new Date().toISOString(),progress:d,achievements:awardState,mapPins:JSON.parse(localStorage.getItem('gta6-map3d-pins')||'[]'),ownPlaces:JSON.parse(localStorage.getItem('gta6-own-places-v19')||'[]'),customContent:JSON.parse(localStorage.getItem('gta6-custom-content-v1')||'[]')};let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));a.href=u;a.download='GTA-VI-Companion-Komplettbackup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('export').onclick=()=>{d.character=$('character').value;d.checkpoint=$('checkpoint').value;d.notes=$('notes').value;const backup={app:'GTA VI Companion',version:'4.0',savedAt:new Date().toISOString(),progress:d,achievements:awardState,mapPins:JSON.parse(localStorage.getItem('gta6-map3d-pins')||'[]'),ownPlaces:JSON.parse(localStorage.getItem('gta6-own-places-v19')||'[]'),customContent:JSON.parse(localStorage.getItem('gta6-custom-content-v1')||'[]')};let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));a.href=u;a.download='GTA-VI-Companion-Komplettbackup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('exportCsv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';let rows=[['Bereich','Eintrag','Fortschritt','Ziel','Status','Notiz']];requirements.forEach(r=>{let v=Number(d.vals[r[0]]||0);rows.push([r[2],r[0],v,r[1],v>=r[1]?'Erledigt':'Offen',d.reqNotes?.[r[0]]||''])});d.missions.forEach(m=>rows.push(['Story',m.name,m.status==='done'?1:0,1,m.status==='done'?'Abgeschlossen':m.status==='watch'?'Vorher prüfen':'Aktuell',m.note||'']));(d.storyDiary||[]).forEach(x=>rows.push(['Story-Tagebuch',x.title,x.date,x.character,x.next||'',x.summary||'']));(d.warnings||[]).forEach(w=>rows.push(['Warnung',w.name,'','',w.when||'',w.note||'']));awards.forEach((a,i)=>rows.push(['Xbox-Erfolg',a[0],awardState[i]?1:0,1,awardState[i]?'Freigeschaltet':'Offen',a[2]]));JSON.parse(localStorage.getItem('gta6-own-places-v19')||'[]').forEach(x=>rows.push(['Fundort',x.name,x.status,'',x.cat,(x.loc||'')+' '+(x.char||'')+' '+(x.note||'')]));JSON.parse(localStorage.getItem('gta6-custom-content-v1')||'[]').forEach(x=>rows.push(['Eigener Inhalt',x.name,x.status,'',x.group||'',x.note||'']));(d.databaseItems||[]).forEach(x=>rows.push([x.category,x.name,'','',x.status,(x.character||'')+' '+(x.location||'')+' '+(x.note||'')]));let csv='\\ufeff'+rows.map(r=>r.map(q).join(';')).join('\\r\\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='GTA-VI-Companion-Fortschritt.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('import').onclick=()=>$('file').click();
 $('file').onchange=async e=>{
@@ -245,10 +248,26 @@ render();
  window.GTACompanion=Object.freeze({version:'3.9',getCustomEntries:()=>entries.map(x=>({...x})),registerModule:module=>{if(!module||typeof module.id!=='string'||typeof module.title!=='string'||typeof module.render!=='function')throw new Error('Module benötigen id, title und render().');window.dispatchEvent(new CustomEvent('gta-companion-module-registered',{detail:{id:module.id,title:module.title,render:module.render}}));return true}});
 })();
 </script><script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
-import { mergeGeometries } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js';
-
+// KYREN361 map bootstrap: report dependency/WebGL failures visibly instead of leaving a dead loading label.
+const mapLoading=document.getElementById('loading');
+function mapStartupError(error){
+  console.error('KYREN361 Kartenstart fehlgeschlagen:',error);
+  if(mapLoading){mapLoading.classList.add('map-error');mapLoading.innerHTML='<b>Kartenstart fehlgeschlagen</b><small>'+String(error?.message||error||'Unbekannter Fehler').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'<br>Bitte Internetverbindung prüfen und „Kartendaten laden“ erneut versuchen. Wenn der Fehler bleibt, bitte Screenshot an KYREN361 senden.</small>';}
+  const state=document.getElementById('state');if(state)state.textContent='Startfehler';
+  const info=document.getElementById('info');if(info)info.textContent='Die 3D-Karte konnte nicht initialisiert werden. Details stehen direkt in der Kartenmeldung.';
+}
+(async()=>{
+ try{
+  if(mapLoading){mapLoading.classList.add('map-loading');mapLoading.innerHTML='<b>3D-Karte wird gestartet …</b><small>Verbindung zur Karten-Engine wird aufgebaut.</small>';}
+  let THREE,OrbitControls,mergeGeometries;
+  try{
+   [THREE,{OrbitControls},{mergeGeometries}]=await Promise.all([
+    import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js'),
+    import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js'),
+    import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js')
+   ]);
+  }catch(error){throw new Error('Die 3D-Bibliothek konnte nicht geladen werden (CDN/Internet). '+(error?.message||error));}
+  try{
 const DATA_URL='https://opengtamap.org/db/latest/leonida.geojson.gz';
 const DEM_URL='https://raw.githubusercontent.com/wpenistone/leonida_gis/master/rasters/heightmap_16bit.png';
 const $=id=>document.getElementById(id);
@@ -308,6 +327,9 @@ function addPin(name,point=null){if(!name.trim())return;const pins=safePins(),pi
 for(const key of ['building','road','rail','water','land','terrain'])$('layer-'+key).addEventListener('change',applyLayers);$('load').onclick=loadData;$('terrain').onclick=loadTerrain;$('reset').onclick=()=>{const c=loaded?new THREE.Box3().setFromObject(world).getCenter(new THREE.Vector3()):new THREE.Vector3(0,0,0),b=loaded?new THREE.Box3().setFromObject(world).getSize(new THREE.Vector3()):new THREE.Vector3(620,420,620);controls.target.copy(c);camera.position.set(c.x+Math.max(b.x,b.z)*.28,c.y+Math.max(b.x,b.z)*.58,c.z+Math.max(b.x,b.z)*.6);controls.update()};$('night').onclick=()=>{night=!night;scene.background.set(night?0x050b18:0x101820);sun.intensity=night?.35:2;$('night').textContent=night?'Tagmodus':'Nachtmodus'};$('addMarker').onclick=()=>{addPin($('markerName').value);$('markerName').value=''};
 let down=null;$('viewport').addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}});$('viewport').addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(moved>7||!$('markerName').value.trim())return;const rect=renderer.domElement.getBoundingClientRect(),ndc=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1),ray=new THREE.Raycaster();ray.setFromCamera(ndc,camera);let point=null;if(terrainMesh){const hit=ray.intersectObject(terrainMesh,false)[0];if(hit)point=hit.point}else{const plane=new THREE.Plane(new THREE.Vector3(0,1,0),0),v=new THREE.Vector3();if(ray.ray.intersectPlane(plane,v))point=v}if(point){addPin($('markerName').value,point);$('markerName').value=''}else $('info').textContent='Dort konnte kein Kartenpunkt erkannt werden. Bitte näher an die Karte heranzoomen.'});$('pins').onclick=e=>{const b=e.target.closest('[data-remove]');if(!b)return;const pins=safePins();pins.splice(Number(b.dataset.remove),1);localStorage.setItem('gta6-map3d-pins',JSON.stringify(pins));drawPins()};
 const resize=()=>{const w=$('viewport').clientWidth,h=$('viewport').clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};new ResizeObserver(resize).observe($('viewport'));resize();drawPins();document.querySelector('[data-tab="map"]')?.addEventListener('click',()=>{requestAnimationFrame(()=>{resize();if(!loaded)loadData()})});(function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)})();
+  }catch(error){mapStartupError(error);}
+ }catch(error){mapStartupError(error);}
+})();
 
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

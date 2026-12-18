@@ -1,4 +1,4 @@
-GTA VI COMPANION · VERSION 3.9
+GTA VI COMPANION · VERSION 4.0
 
 Persönliche Fan-App für iPhone und Desktop. Enthält Story-Tagebuch, Story-Tracker, 100-%-Checkliste, manuelle Xbox-Erfolge, Warnungen, Fundorte, Datenbank, Backups und experimentelle Leonida-3D-Karte. Das frühere Spielzeit-Protokoll samt Stoppuhr ist entfernt.
 
@@ -40,7 +40,7 @@ Version 3.8 – KYREN361 Branding und Community-Vorbereitung
 - Kontakt-E-Mail ist noch nicht hinterlegt und kann später ergänzt werden.
 
 
-VERSION 3.9 – KORREKTUREN
+VERSION 4.0 – KORREKTUREN
 - Community-Menüpunkt ist jetzt korrekt mit dem Community-Bereich verbunden.
 - Leonida-Karte startet den Ladevorgang automatisch beim ersten Öffnen; der manuelle Button bleibt für einen erneuten Versuch erhalten.
 - Kartenansicht wird beim Öffnen neu vermessen, damit sie auch nach dem Wechsel aus einem versteckten Tab sichtbar gerendert wird.
@@ -49,3 +49,11 @@ VERSION 3.9 – KORREKTUREN
 
 KARTENHINWEIS
 Die Karte benötigt eine Internetverbindung, WebGL sowie Zugriff auf jsDelivr und OpenGTAMap. Wenn die externe Datenquelle oder CORS blockiert, wird eine Fehlermeldung angezeigt; ein erfolgreicher Live-Aufbau konnte in dieser Arbeitsumgebung nicht verifiziert werden.
+
+
+VERSION 4.0 – KARTENSTART-DIAGNOSE
+- Der Start der 3D-Engine wird sichtbar animiert angezeigt.
+- Three.js und Zusatzmodule werden kontrolliert dynamisch geladen.
+- CDN-, Import- und WebGL-Startfehler werden direkt im Kartenfenster angezeigt statt die Ansicht kommentarlos leer zu lassen.
+- Der Service-Worker-Cache wurde auf 4.0 erhöht, damit iPhones die neue Version abrufen.
+- WICHTIG: Diese Änderung verbessert Startdiagnose und Fehleranzeige. Ein erfolgreicher Abruf der externen OpenGTAMap-Daten und ein Live-Test auf dem iPhone sind weiterhin nicht bestätigt.
