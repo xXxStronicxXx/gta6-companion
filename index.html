@@ -245,7 +245,19 @@ render();
  $('customList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.customEdit||b.dataset.customDelete,i=entries.findIndex(x=>x.id===id);if(i<0)return;if(b.dataset.customDelete!==undefined){if(confirm('Diesen eigenen Eintrag wirklich löschen?')){entries.splice(i,1);if(editingId===id)clear();if(save())render()}return}const x=entries[i];editingId=id;$('customGroup').value=x.group||'';$('customName').value=x.name||'';$('customStatus').value=x.status||'open';$('customNote').value=x.note||'';$('customSave').textContent='Änderungen speichern';$('customCancel').classList.remove('hidden');$('customName').focus()};
  render();
  // Small, documented extension surface for future first-party modules.
- window.GTACompanion=Object.freeze({version:'4.1',getCustomEntries:()=>entries.map(x=>({...x})),registerModule:module=>{if(!module||typeof module.id!=='string'||typeof module.title!=='string'||typeof module.render!=='function')throw new Error('Module benötigen id, title und render().');window.dispatchEvent(new CustomEvent('gta-companion-module-registered',{detail:{id:module.id,title:module.title,render:module.render}}));return true}});
+ window.GTACompanion=Object.freeze({version:'4.2',getCustomEntries:()=>entries.map(x=>({...x})),registerModule:module=>{if(!module||typeof module.id!=='string'||typeof module.title!=='string'||typeof module.render!=='function')throw new Error('Module benötigen id, title und render().');window.dispatchEvent(new CustomEvent('gta-companion-module-registered',{detail:{id:module.id,title:module.title,render:module.render}}));return true}});
+})();
+</script><script>
+// Independent classic-script watchdog: remains active even if the ES-module engine never starts.
+(()=>{
+ const loading=document.getElementById('loading');
+ const show=(title,detail)=>{if(!loading)return;loading.classList.remove('map-loading');loading.classList.add('map-error');loading.innerHTML='<b>'+title+'</b><small>'+detail+'</small>';};
+ window.__KYREN_MAP_READY__=false;
+ window.addEventListener('error',e=>{if(!window.__KYREN_MAP_READY__)show('Kartenmodul hat einen Fehler','Die Karten-Engine konnte nicht gestartet werden: '+(e.message||'Unbekannter JavaScript-Fehler'));});
+ window.addEventListener('unhandledrejection',e=>{if(!window.__KYREN_MAP_READY__)show('Kartenstart fehlgeschlagen',String(e.reason?.message||e.reason||'Fehler beim Laden der Karten-Engine'));});
+ const loadButton=document.getElementById('load');
+ loadButton?.addEventListener('click',()=>{if(!window.__KYREN_MAP_READY__)show('3D-Engine noch nicht bereit','Der Start der Karten-Engine ist fehlgeschlagen oder hängt. Bitte Seite neu laden. Wenn diese Meldung bleibt, ist die externe Engine nicht erreichbar.');},true);
+ setTimeout(()=>{if(!window.__KYREN_MAP_READY__)show('3D-Engine startet nicht','Nach 25 Sekunden ist die Karten-Engine noch nicht bereit. Prüfe die Internetverbindung oder sende diesen Screenshot zur Fehlersuche.');},25000);
 })();
 </script><script type="module">
 // KYREN361 map bootstrap: report dependency/WebGL failures visibly instead of leaving a dead loading label.
@@ -283,7 +295,7 @@ const DEM_URL='https://raw.githubusercontent.com/wpenistone/leonida_gis/master/r
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x101820);scene.fog=new THREE.Fog(0x101820,650,2200);
 const camera=new THREE.PerspectiveCamera(48,1,.1,6000);camera.position.set(0,420,620);
-const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;$('viewport').appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;$('viewport').appendChild(renderer.domElement);window.__KYREN_MAP_READY__=true;const watchdogLoading=document.getElementById('loading');if(watchdogLoading){watchdogLoading.classList.remove('map-error');watchdogLoading.classList.add('map-loading');watchdogLoading.querySelector('b').textContent='3D-Engine bereit';watchdogLoading.querySelector('small').textContent='Jetzt können die Leonida-Kartendaten geladen werden.';}
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=Math.PI*.48;controls.minDistance=18;controls.maxDistance=1900;controls.target.set(0,0,0);
 scene.add(new THREE.HemisphereLight(0xb9d7e8,0x26312b,2));const sun=new THREE.DirectionalLight(0xffe2b2,2);sun.position.set(-300,600,250);scene.add(sun);
 const world=new THREE.Group();scene.add(world);const pinGroup=new THREE.Group();scene.add(pinGroup);
