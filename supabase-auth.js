@@ -19,7 +19,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   const button = document.createElement("button");
   button.type = "button"; button.id = "kyAuthButton"; button.textContent = "Anmelden";
   const header = document.querySelector(".ky-app-header");
-  const actions = document.getElementById("kyHeaderAccount")?.parentElement;\n  if (actions) { const wrap = document.createElement("div"); wrap.className = "ky-header-actions"; actions.replaceWith(wrap); wrap.append(actions, button); } else if (header) { header.append(button); }
+  const actions = document.getElementById("kyHeaderAccount")?.parentElement;
+  if (actions) { const wrap = document.createElement("div"); wrap.className = "ky-header-actions"; actions.replaceWith(wrap); wrap.append(actions, button); } else if (header) { header.append(button); }
   const panel = document.createElement("div"); panel.id = "kyAuthPanel"; panel.hidden = true;
   panel.innerHTML = `<section id="kyAuthCard" role="dialog" aria-modal="true" aria-labelledby="kyAuthTitle">
     <button id="kyAuthClose" type="button" aria-label="Schließen">Schließen</button>
@@ -36,29 +37,31 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   const email = () => $("kyAuthEmail").value.trim();
   const password = () => $("kyAuthPassword").value;
   button.addEventListener("click", () => { panel.hidden = false; });
+  document.getElementById("kyStartupLogin")?.addEventListener("click", () => { panel.hidden = false; });
   $("kyAuthClose").addEventListener("click", () => { panel.hidden = true; });
   panel.addEventListener("click", e => { if (e.target === panel) panel.hidden = true; });
   $("kyAuthLogin").addEventListener("click", async () => {
     if (!email() || !password()) return status("Bitte E-Mail und Passwort eingeben.");
     status("Anmeldung läuft …");
     const { error } = await supabase.auth.signInWithPassword({ email: email(), password: password() });
-    status(error ? error.message : "Erfolgreich angemeldet.");
+    status(error ? error.message : "Erfolgreich angemeldet."); if (!error) { window.KYREN361_GUEST=false; document.body.classList.remove("ky-guest"); }
   });
   $("kyAuthSignup").addEventListener("click", async () => {
     if (!email() || password().length < 8) return status("Bitte E-Mail und ein Passwort mit mindestens 8 Zeichen eingeben.");
     status("Konto wird erstellt …");
     const { data, error } = await supabase.auth.signUp({ email: email(), password: password() });
-    status(error ? error.message : (data.session ? "Konto erstellt und angemeldet." : "Konto erstellt. Bitte bestätige deine E-Mail-Adresse."));
+    status(error ? error.message : (data.session ? "Konto erstellt und angemeldet." : "Konto erstellt. Bitte bestätige deine E-Mail-Adresse.")); if (data.session) { window.KYREN361_GUEST=false; document.body.classList.remove("ky-guest"); }
   });
   $("kyAuthLogout").addEventListener("click", async () => {
     const { error } = await supabase.auth.signOut(); status(error ? error.message : "Du bist abgemeldet.");
   });
   const render = session => {
+    window.KYREN361_GUEST = !session?.user;
     const user = session?.user;
     button.textContent = user ? "Konto" : "Anmelden";
     $("kyAuthLogout").hidden = !user;
-    if (user) status("Angemeldet als " + user.email);
-    else status("Nicht angemeldet. Öffentliche App-Funktionen bleiben verfügbar.");
+    if (user) { status("Angemeldet als " + user.email); document.body.classList.remove("ky-guest"); }
+    else { status("Gastmodus: öffentliche Bereiche sind verfügbar."); document.body.classList.add("ky-guest"); }
   };
   supabase.auth.onAuthStateChange((_event, session) => render(session));
   supabase.auth.getSession().then(({ data }) => render(data.session));
