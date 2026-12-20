@@ -96,6 +96,95 @@ label{color:#bdcada}
 @media(max-width:520px){main{padding-left:12px;padding-right:12px}nav{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}.hero{min-height:160px;padding:18px}.hero>div{max-width:86%}h2{font-size:19px}.card{padding:15px}#map #viewport{border-radius:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* KYREN361 · Apple-inspired visual system v6 */
+:root{
+ color-scheme:dark;
+ --bg:#080a0d;--p:#171a1f;--muted:#a6abb3;--gold:#e5b875;
+ --line:#30343b;--pink:#e88a9d;--cyan:#91b8bd;--violet:#8e929e;
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+ background:linear-gradient(180deg,#111419 0%,#090b0e 58%,#080a0d 100%);
+ color:#f5f5f7;letter-spacing:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+ -webkit-font-smoothing:antialiased;
+}
+main{max-width:760px;padding:calc(20px + env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom))}
+main>.tag{
+ background:#202329;border:1px solid #363a42;color:#c5c8ce;
+ letter-spacing:.09em;font-size:10px;box-shadow:none;border-radius:999px;
+}
+main>h1{font-size:clamp(32px,8vw,42px);font-weight:750;letter-spacing:-.045em;text-shadow:none;margin:17px 0 5px}
+main>h1:after{display:none}
+main>.muted{font-size:11px;letter-spacing:.07em;color:#9298a1;font-weight:600}
+.hero{
+ min-height:150px;padding:22px;margin:18px 0 16px;
+ border:1px solid #3b3d42;border-radius:22px;
+ background:linear-gradient(120deg,rgba(49,43,43,.96),rgba(30,31,35,.97) 58%,rgba(48,39,39,.96));
+ box-shadow:0 12px 30px #0005,inset 0 1px #ffffff0b;
+}
+.hero:before{content:"LEONIDA  ·  VICE CITY";color:#d8b7a4;font-size:10px;letter-spacing:.16em;margin-bottom:12px}
+.hero:after{content:none}
+.hero b{font-size:24px!important;font-weight:720;letter-spacing:-.025em;text-shadow:none}
+.hero>div{max-width:90%;color:#e0e0e3!important;text-shadow:none;line-height:1.5}
+.card{
+ background:linear-gradient(145deg,rgba(29,32,37,.97),rgba(20,22,26,.98));
+ border:1px solid #34383f;border-radius:19px;padding:17px;
+ box-shadow:0 7px 22px #0003,inset 0 1px #ffffff08;
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+h2{font-size:20px;letter-spacing:-.025em;font-weight:700;color:#f5f5f7}
+.muted{color:var(--muted);line-height:1.55}
+nav{
+ margin:0 -18px 16px;padding:10px 18px 12px;gap:7px;
+ background:#101216eF;border-top:1px solid #292d33;border-bottom:1px solid #292d33;
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+ scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+nav button{
+ min-height:38px;padding:9px 13px;border:1px solid transparent;border-radius:999px;
+ background:#202329;color:#c8cbd0;font-size:12px;font-weight:650;
+}
+nav button.active{
+ background:#eeeef0;border-color:#eeeef0;color:#17181b;box-shadow:none;
+}
+button{
+ min-height:43px;border:1px solid #41454d;border-radius:13px;
+ background:linear-gradient(180deg,#30343b,#24282e);color:#f5f5f7;
+ font-weight:650;box-shadow:none;transition:filter .15s ease,transform .15s ease;
+}
+button:active{transform:scale(.985);filter:brightness(1.12)}
+button.gold,.gold{
+ background:linear-gradient(110deg,#e9b879,#d98c87);
+ border:0;color:#1c1716;font-weight:720;box-shadow:0 4px 14px #d98c8730;
+}
+input,textarea,select{
+ background:#111419;border:1px solid #3a3e45;border-radius:13px;
+ color:#f5f5f7;padding:12px;
+}
+input:focus,textarea:focus,select:focus{outline:2px solid #a7b7bd66;border-color:#a7b7bd}
+label{color:#b8bdc4}
+.bar{height:9px;background:#30343b;border:0;border-radius:99px}
+.fill{border-radius:99px;background:linear-gradient(90deg,#d9b17e,#e58d91);box-shadow:none}
+.pill{color:#e5bd87;font-weight:700}
+.req,.mission{border-color:#30343b}
+#home>.card:first-of-type{background:linear-gradient(135deg,#25282d,#1a1d22);border-color:#3a3e45}
+#map #viewport{border:1px solid #3b4248;border-radius:18px;box-shadow:0 10px 28px #0005}
+#map #loading{background:#171a1fed;border:1px solid #454a51;box-shadow:0 5px 18px #0007}
+#map #loading b{color:#e4c09a}
+#map .pin{background:#22262c;border:1px solid #42474f;border-radius:12px}
+.notice{border-top:1px solid #30343b;padding-top:16px}
+@media(min-width:650px){main{padding-left:24px;padding-right:24px}.hero{min-height:170px;padding:26px}.card{padding:19px}}
+@media(max-width:520px){
+ main{padding-left:14px;padding-right:14px}
+ nav{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+ .hero{min-height:140px;padding:18px}.hero>div{max-width:94%}
+ .card{padding:15px}h2{font-size:19px}
+ #map #viewport{border-radius:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
 </style></head><body><main>
 <div class="tag">KYREN361 · PERSONAL EDITION · VERSION 4.5</div><h1>KYREN361</h1><div class="muted">GTA VI COMPANION · LEONIDA · 100-%- & XBOX-TRACKER · AUTOSAVE</div>
 <div class="hero"><b style="font-size:22px">Story zuerst.</b><div style="margin-top:5px;color:#f4e3e7">Wir spielen die Hauptgeschichte. Alles Nachholbare kommt danach.</div></div>
