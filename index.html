@@ -422,17 +422,43 @@ body nav.ky-bottom-nav>button span,body nav.ky-bottom-nav>button small{display:b
 body.ky-guest [data-tab="custom"],body.ky-guest [data-tab="backup"]{opacity:.55}
 body.ky-guest .ky-profile-menu [data-tab="custom"],body.ky-guest .ky-profile-menu [data-tab="backup"]{position:relative}
 body.ky-guest .ky-profile-menu [data-tab="custom"]:after,body.ky-guest .ky-profile-menu [data-tab="backup"]:after{content:"🔒 Konto erforderlich";font-size:9px;color:#e8b779;margin-left:auto}
+
+/* Final layout cleanup: one dashboard source, reference-led mobile hierarchy */
+body{background:#090a0e!important;color:#f5f5f7!important}
+main{width:100%!important;max-width:480px!important;margin:0 auto!important;padding:0 12px calc(112px + env(safe-area-inset-bottom))!important}
+.ky-app-header{height:58px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 -12px 0!important;padding:8px 15px!important;background:#0d0e13!important;border-bottom:1px solid #252831!important}
+.ky-brand{display:flex!important;align-items:center!important;gap:9px!important}
+.ky-brand-icon{width:38px!important;height:38px!important;border-radius:12px!important}
+.ky-brand strong{font-size:18px!important;font-style:italic!important;letter-spacing:-.04em!important}
+.ky-brand small{font-size:8px!important;letter-spacing:.16em!important}
+#kyHeaderAccount{width:40px!important;height:40px!important;min-height:40px!important;border-radius:50%!important}
+#kySoundButton{min-height:38px!important;height:38px!important;padding:6px 11px!important;font-size:11px!important}
+#home{padding:0 0 22px!important}
+#home .ky-screen-hero{height:178px!important;margin:0 -12px 14px!important;border-radius:0 0 18px 18px!important}
+#home .ky-progress-card{display:flex!important;align-items:center!important;gap:13px!important;margin:12px 0!important;padding:14px!important;border-radius:16px!important;background:#1a1d23!important;border:1px solid #343943!important}
+#home .ky-quick-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:12px 0!important}
+#home .ky-quick-grid>button{min-width:0!important;min-height:92px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:9px 5px!important;background:#1a1d23!important;border:1px solid #343943!important;border-radius:14px!important}
+#home .ky-quick-grid>button b{font-size:12px!important}
+#home .ky-quick-grid>button small{font-size:9px!important;color:#aab0ba!important}
+#home .ky-panel-heading,#home .ky-section-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:17px 2px 8px!important}
+#home .ky-panel-heading h2,#home .ky-section-heading h2{font-size:15px!important;margin:0!important}
+#home .ky-panel-heading button,#home .ky-section-heading button{min-height:30px!important;padding:5px 8px!important;font-size:10px!important}
+#home>.card{margin:9px 0!important}
+.ky-bottom-nav{position:fixed!important;z-index:100!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(456px,calc(100% - 24px))!important;height:64px!important;min-height:64px!important;max-height:64px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;padding:5px 8px!important;overflow:hidden!important;background:#17191ff2!important;border:1px solid #353943!important;border-radius:18px!important;box-shadow:0 10px 32px #000b!important;backdrop-filter:blur(20px)!important}
+.ky-bottom-nav>button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;height:52px!important;min-height:52px!important;max-height:52px!important;padding:3px!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#aeb5bf!important}
+.ky-bottom-nav>button span{font-size:19px!important;line-height:1!important}
+.ky-bottom-nav>button small{font-size:9px!important;line-height:1.2!important}
+.ky-bottom-nav>button.active{color:#f17d9f!important;background:transparent!important}
+#kySoundPanel{position:fixed!important;z-index:90!important;right:12px!important;top:68px!important;width:min(330px,calc(100% - 24px))!important;margin:0!important;box-shadow:0 16px 40px #000b!important}
+#map #viewport{height:58vh!important;min-height:330px!important;max-height:620px!important}
+@media(min-width:700px){main{max-width:480px!important}.ky-bottom-nav{bottom:12px!important}}
+@media(max-width:520px){main{padding-left:12px!important;padding-right:12px!important}.ky-bottom-nav{width:calc(100% - 24px)!important}}
 </style></head><body class="ky-booting"><section id="kyStartup" aria-label="KYREN361 Startbildschirm">
  <div class="ky-start-scene" aria-hidden="true"><span class="ky-palm">♣</span><span class="ky-sun"></span><span class="ky-skyline"></span></div>
  <div class="ky-start-inner"><div class="ky-start-logo"><span class="ky-start-icon">🌴</span><div><div class="ky-mark">KYREN361</div><div class="ky-app-name">GTA VI COMPANION</div></div></div><div class="ky-rule"></div><div class="ky-sub">DEIN ABENTEUER IN LEONIDA</div><p class="ky-start-copy">Erkunde Leonida. Verfolge deinen Fortschritt.<br>Dein persönlicher Begleiter für GTA VI.</p><div class="ky-options"><button type="button" id="kyStartupSound">♪ Soundeffekte: AN</button><button type="button" id="kyStartupMusic">♫ Hintergrundmusik: AN</button></div><div class="ky-start-actions"><button type="button" id="kyStartupLogin">Anmelden / Konto erstellen</button><button type="button" id="kyStartupGo">Als Gast fortfahren <span>→</span></button></div><p class="ky-guest-note">Als Gast kannst du die öffentlichen Funktionen nutzen. Persönliche Bereiche benötigen ein Konto.</p><div class="ky-foot">DEIN PERSÖNLICHER BEGLEITER · KYREN361</div></div>
 </section><main>
 <header class="ky-app-header"><div class="ky-brand"><span class="ky-brand-icon">🌴</span><div><strong>KYREN361</strong><small>GTA VI COMPANION</small></div></div><button type="button" id="kyHeaderAccount" aria-label="Profil">♙</button></header>
-<div class="ky-welcome"><div class="ky-eyebrow">WILLKOMMEN ZURÜCK</div><h1>Dein Leonida.<br>Dein Fortschritt.</h1></div>
-<div class="hero ky-home-banner"><div class="ky-hero-kicker">GRAND THEFT AUTO VI</div><b>Willkommen zurück.</b><div>Erkunde Leonida und bring deinen Fortschritt auf 100 %.</div></div>
-<div class="ky-progress-card card"><div class="ky-ring"><span id="kyRingValue">0%</span></div><div><b>Gesamtfortschritt</b><p class="muted">Story, Missionen, Sammlerstücke & Aktivitäten</p><span id="counts">0 / 35 Anforderungen erledigt</span></div><span class="ky-chevron">›</span></div>
-<div class="ky-quick-grid"><button data-tab="map"><span>⌖</span><b>Karte</b><small>Leonida</small></button><button data-tab="story"><span>◎</span><b>Missionen</b><small>Weiter</small></button><button data-tab="ach"><span>☆</span><b>Erfolge</b><small>Xbox</small></button></div>
-<div class="ky-section-heading"><h2>Missionsfortschritt</h2><button data-tab="story">Allee ansehen ›</button></div>
-<nav class="ky-bottom-nav" aria-label="Hauptnavigation"><button class="active" data-tab="home"><span>⌂</span><small>Home</small></button><button data-tab="map"><span>⌖</span><small>Karte</small></button><button data-tab="story"><span>☑</span><small>Missionen</small></button><button data-tab="profile"><span>♙</span><small>Profil</small></button></nav>
+<nav class="ky-bottom-nav" aria-label="Hauptnavigation"><button class="active" data-tab="home"><span>⌂</span><small>Start</small></button><button data-tab="map"><span>⌖</span><small>Karte</small></button><button data-tab="story"><span>☑</span><small>Missionen</small></button><button data-tab="profile"><span>♙</span><small>Profil</small></button></nav>
 <section id="kySoundPanel" class="hidden" aria-label="Soundeinstellungen">
  <div class="row"><b>Soundeffekte</b><button type="button" id="kySoundToggle" aria-pressed="true">Sound an</button></div>
  <label for="kySoundVolume">Soundeffekte</label><input id="kySoundVolume" type="range" min="0" max="100" value="35"><div class="ky-music-row"><div class="row"><b>Hintergrundmusik</b><button type="button" id="kyMusicToggle">Musik an</button></div><label for="kyMusicVolume">Musiklautstärke</label><input id="kyMusicVolume" type="range" min="0" max="100" value="18"></div>
