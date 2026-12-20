@@ -395,6 +395,16 @@ input,select,textarea{background:#11151b;border-color:#343b46;border-radius:11px
 #kyStartup .ky-start-inner{max-width:380px}
 @media(min-width:700px){main{max-width:480px}.ky-bottom-nav{bottom:12px}}
 
+
+/* Critical mobile layout correction: bottom navigation must stay fixed and compact */
+nav.ky-bottom-nav{position:fixed!important;top:auto!important;bottom:calc(6px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(456px,calc(100% - 24px))!important;max-width:456px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;flex-direction:initial!important;flex-wrap:nowrap!important;overflow:visible!important;margin:0!important;padding:7px 8px 6px!important;gap:0!important}
+nav.ky-bottom-nav>button{display:flex!important;flex:initial!important;min-width:0!important;width:100%!important;min-height:45px!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;white-space:normal!important;padding:3px!important;border:0!important;background:transparent!important;font-size:inherit!important}
+nav.ky-bottom-nav>button small{display:block!important}
+#kyAuthButton{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;width:auto!important;margin:0 0 0 8px!important;padding:8px 13px!important;border-radius:999px!important;white-space:nowrap!important;font-size:12px!important}
+.ky-app-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+.ky-header-actions{display:flex;align-items:center;gap:7px}
+@media(max-width:520px){main{padding-top:calc(8px + env(safe-area-inset-top))!important}nav.ky-bottom-nav{bottom:calc(6px + env(safe-area-inset-bottom))!important}}
+
 </style></head><body class="ky-booting"><section id="kyStartup" aria-label="KYREN361 Startbildschirm">
  <div class="ky-start-scene" aria-hidden="true"><span class="ky-palm">♣</span><span class="ky-sun"></span><span class="ky-skyline"></span></div>
  <div class="ky-start-inner"><div class="ky-start-logo"><span class="ky-start-icon">🌴</span><div><div class="ky-mark">KYREN361</div><div class="ky-app-name">GTA VI COMPANION</div></div></div><div class="ky-rule"></div><div class="ky-sub">YOUR JOURNEY THROUGH LEONIDA</div><p class="ky-start-copy">Erkunde Leonida. Verfolge deinen Fortschritt.<br>Dein persönlicher Begleiter für GTA VI.</p><div class="ky-options"><button type="button" id="kyStartupSound">♪ Soundeffekte: AN</button><button type="button" id="kyStartupMusic">♫ Hintergrundmusik: AN</button></div><button type="button" id="kyStartupGo">COMPANION STARTEN <span>→</span></button><div class="ky-foot">A PERSONAL COMPANION BY KYREN361</div></div>
