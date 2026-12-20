@@ -37,6 +37,14 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   const email = () => $("kyAuthEmail").value.trim();
   const password = () => $("kyAuthPassword").value;
   button.addEventListener("click", () => { panel.hidden = false; });
+  document.addEventListener("click", event => {
+    const restricted = event.target.closest('[data-tab="custom"],[data-tab="backup"]');
+    if (!restricted || !document.body.classList.contains("ky-guest")) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    panel.hidden = false;
+    status("Dieser private Bereich ist nur mit einem kostenlosen Konto verfügbar. Bitte anmelden oder Konto erstellen.");
+  }, true);
   document.getElementById("kyStartupLogin")?.addEventListener("click", () => { panel.hidden = false; });
   $("kyAuthClose").addEventListener("click", () => { panel.hidden = true; });
   panel.addEventListener("click", e => { if (e.target === panel) panel.hidden = true; });
