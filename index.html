@@ -192,13 +192,32 @@ label{color:#b8bdc4}
 #kySoundPanel input[type=range]{margin:4px 0 0;padding:0;accent-color:#e5b875}
 #kySoundButton{white-space:nowrap}
 </style>
-</head><body><main>
+<style>
+body.ky-booting>main{visibility:hidden}
+#kyStartup{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#344b69,#171c32 42%,#080b13 82%);transition:opacity .8s,transform .8s}
+#kyStartup:before{content:"";position:absolute;width:min(75vw,560px);aspect-ratio:1;border:1px solid #9bb9e344;border-radius:50%;box-shadow:0 0 90px #6a75b522,inset 0 0 90px #6a75b511;animation:kyOrbit 22s linear infinite}
+#kyStartup.ky-exit{opacity:0;transform:scale(1.04);pointer-events:none}
+.ky-start-inner{position:relative;text-align:center;width:min(100%,400px)}
+.ky-mark{font-size:clamp(38px,11vw,62px);font-weight:950;letter-spacing:.13em;text-shadow:0 0 34px #90b8ff88;animation:kyReveal 1.4s both}
+.ky-app-name{margin:12px 0 22px;font-size:12px;letter-spacing:.3em;color:#b9c9e6}
+.ky-sub{font-size:11px;letter-spacing:.2em;color:#91a1bb;margin-bottom:24px}
+.ky-options{display:grid;gap:9px;margin:0 auto 16px;max-width:320px}
+#kyStartup button{width:100%;min-height:44px;border:1px solid #52647e;border-radius:13px;background:#182338;color:#eaf1ff;font-weight:700}
+#kyStartup #kyStartupGo{min-height:52px;background:linear-gradient(110deg,#ffc36d,#ff719c);border:0;color:#17131b;font-size:15px;letter-spacing:.08em}
+.ky-rule{height:2px;width:145px;margin:0 auto 22px;background:linear-gradient(90deg,#61dce0,#ffb66c,#ff6d9d)}
+.ky-foot{margin-top:17px;font-size:10px;letter-spacing:.12em;color:#8290a8}
+#kySoundPanel .ky-music-row{border-top:1px solid #343d4a;margin-top:12px;padding-top:12px}
+#kySoundPanel input[type=range]{accent-color:#e5b875}
+@keyframes kyReveal{from{opacity:0;transform:translateY(17px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes kyOrbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#kyStartup:before,.ky-mark{animation:none}}
+</style></head><body class="ky-booting"><section id="kyStartup" aria-label="KYREN361 Startbildschirm"><div class="ky-start-inner"><div class="ky-mark">KYREN361</div><div class="ky-app-name">GTA VI COMPANION</div><div class="ky-rule"></div><div class="ky-sub">WELCOME TO LEONIDA</div><div class="ky-options"><button type="button" id="kyStartupSound">Soundeffekte: AN</button><button type="button" id="kyStartupMusic">Hintergrundmusik: AN</button></div><button type="button" id="kyStartupGo">STARTEN</button><div class="ky-foot">A PERSONAL COMPANION BY KYREN361</div></div></section><main>
 <div class="tag">KYREN361 · PERSONAL EDITION · VERSION 4.5</div><h1>KYREN361</h1><div class="muted">GTA VI COMPANION · LEONIDA · 100-%- & XBOX-TRACKER · AUTOSAVE</div>
 <div class="hero"><b style="font-size:22px">Story zuerst.</b><div style="margin-top:5px;color:#f4e3e7">Wir spielen die Hauptgeschichte. Alles Nachholbare kommt danach.</div></div>
 <nav><button class="active" data-tab="home">Übersicht</button><button data-tab="diary">Story-Tagebuch</button><button data-tab="story">Story</button><button data-tab="missable">Achtung</button><button data-tab="hundred">100 %</button><button data-tab="ach">Xbox-Erfolge</button><button data-tab="scanner">Screenshot-Scanner</button><button data-tab="map">Leonida-Karte</button><button data-tab="places">Fundorte</button><button data-tab="custom">Eigene Inhalte</button><button data-tab="database">Datenbank</button><button data-tab="community">Community</button><button data-tab="backup">Backup</button></nav>
 <section id="kySoundPanel" class="hidden" aria-label="Soundeinstellungen">
  <div class="row"><b>Soundeffekte</b><button type="button" id="kySoundToggle" aria-pressed="true">Sound an</button></div>
- <label for="kySoundVolume">Lautstärke</label><input id="kySoundVolume" type="range" min="0" max="100" value="35">
+ <label for="kySoundVolume">Soundeffekte</label><input id="kySoundVolume" type="range" min="0" max="100" value="35"><div class="ky-music-row"><div class="row"><b>Hintergrundmusik</b><button type="button" id="kyMusicToggle">Musik an</button></div><label for="kyMusicVolume">Musiklautstärke</label><input id="kyMusicVolume" type="range" min="0" max="100" value="18"></div>
  <div class="muted">Acht dezente Effekte · Änderungen werden auf diesem Gerät gespeichert.</div>
 </section>
 <section id="home"><h2>100-%-Checkliste</h2><div class="row"><b id="overall">0 %</b><span class="muted" id="counts">0 / 35 Anforderungen erledigt</span></div><div class="bar"><div class="fill" id="overallbar"></div></div><p class="muted">Durchschnittlicher Fortschritt über alle 35 Anforderungen – nicht der offizielle Ingame-Prozentwert.</p><div class="card"><div class="row"><b>Automatik-Status</b><span class="pill" id="autoSaveState">Autospeicherung aktiv</span></div><p class="muted" style="margin:7px 0 0">Fortschritt, Kategorien, Story-Tagebuch und Statistiken werden aus deinen gespeicherten Angaben automatisch berechnet. Änderungen werden lokal gespeichert. Xbox-Missionen und Erfolge kann diese Web-App nicht selbst aus dem Spiel auslesen.</p></div><div class="card"><div class="row"><b>Xbox-Erfolge</b><b id="homeG">0 / 1.000 G</b></div><div class="row"><span class="muted" id="homeAchCount">0 / 55 freigeschaltet</span><span class="muted" id="homeAchPct">0 %</span></div><div class="bar"><div class="fill" id="homeAchBar"></div></div></div>
@@ -627,4 +646,20 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
  window.KYREN361Sounds=Object.freeze({play,patterns:Object.keys(patterns)});
 })();
 </script>
-</body></html>
+<script>
+(()=>{
+ const KEY='kyren361-music-v1';let s={on:true,volume:18};try{s={...s,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+ const $=id=>document.getElementById(id);let ctx=null,nodes=[],timer=null;
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+ function stop(){if(timer)clearInterval(timer);timer=null;nodes.forEach(n=>{try{n.stop()}catch{}try{n.disconnect()}catch{}});nodes=[]}
+ function start(){stop();if(!s.on||s.volume<=0)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=ctx||new AC();ctx.resume();const master=ctx.createGain();master.gain.value=s.volume/100*.07;master.connect(ctx.destination);nodes.push(master);const chords=[[130.81,196,261.63],[110,164.81,220],[146.83,220,293.66],[98,146.83,196]];let i=0;
+  const play=()=>{const t=ctx.currentTime;chords[i++%4].forEach((hz,j)=>{const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type=j?'triangle':'sine';o.frequency.value=hz;f.type='lowpass';f.frequency.value=520;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(j?.12:.28,t+1.4);g.gain.exponentialRampToValueAtTime(.0001,t+5.5);o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+5.6);nodes.push(o)})};play();timer=setInterval(play,5600)}
+ const sync=()=>{$('kyMusicToggle').textContent=s.on?'Musik an':'Musik aus';$('kyStartupMusic').textContent='Hintergrundmusik: '+(s.on?'AN':'AUS');$('kyMusicVolume').value=s.volume};
+ $('kyStartupSound').addEventListener('click',()=>{$('kySoundToggle').click();$('kyStartupSound').textContent=$('kySoundToggle').textContent.toLowerCase().includes('aus')?'Soundeffekte: AUS':'Soundeffekte: AN'});
+ const musicToggle=()=>{s.on=!s.on;save();sync();if(s.on)start();else stop()};
+ $('kyStartupMusic').addEventListener('click',musicToggle);$('kyMusicToggle').addEventListener('click',musicToggle);
+ $('kyMusicVolume').addEventListener('input',e=>{s.volume=Number(e.target.value);save();start()});
+ sync();
+ $('kyStartupGo').addEventListener('click',()=>{if(s.on)start();$('kyStartup').classList.add('ky-exit');document.body.classList.remove('ky-booting');setTimeout(()=>$('kyStartup')?.remove(),850);window.KYREN361Sounds?.play('success')});
+})();
+</script></body></html>
