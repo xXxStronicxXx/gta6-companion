@@ -57,9 +57,9 @@ label{color:#b6c8d4}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 </style></head><body><main>
-<div class="tag">KYREN361 · PERSONAL EDITION · VERSION 4.3</div><h1>KYREN361</h1><div class="muted">GTA VI COMPANION · LEONIDA · 100-%- & XBOX-TRACKER · AUTOSAVE</div>
+<div class="tag">KYREN361 · PERSONAL EDITION · VERSION 4.5</div><h1>KYREN361</h1><div class="muted">GTA VI COMPANION · LEONIDA · 100-%- & XBOX-TRACKER · AUTOSAVE</div>
 <div class="hero"><b style="font-size:22px">Story zuerst.</b><div style="margin-top:5px;color:#f4e3e7">Wir spielen die Hauptgeschichte. Alles Nachholbare kommt danach.</div></div>
-<nav><button class="active" data-tab="home">Übersicht</button><button data-tab="diary">Story-Tagebuch</button><button data-tab="story">Story</button><button data-tab="missable">Achtung</button><button data-tab="hundred">100 %</button><button data-tab="ach">Xbox-Erfolge</button><button data-tab="map">Leonida-Karte</button><button data-tab="places">Fundorte</button><button data-tab="custom">Eigene Inhalte</button><button data-tab="database">Datenbank</button><button data-tab="community">Community</button><button data-tab="backup">Backup</button></nav>
+<nav><button class="active" data-tab="home">Übersicht</button><button data-tab="diary">Story-Tagebuch</button><button data-tab="story">Story</button><button data-tab="missable">Achtung</button><button data-tab="hundred">100 %</button><button data-tab="ach">Xbox-Erfolge</button><button data-tab="scanner">Screenshot-Scanner</button><button data-tab="map">Leonida-Karte</button><button data-tab="places">Fundorte</button><button data-tab="custom">Eigene Inhalte</button><button data-tab="database">Datenbank</button><button data-tab="community">Community</button><button data-tab="backup">Backup</button></nav>
 <section id="home"><h2>100-%-Checkliste</h2><div class="row"><b id="overall">0 %</b><span class="muted" id="counts">0 / 35 Anforderungen erledigt</span></div><div class="bar"><div class="fill" id="overallbar"></div></div><p class="muted">Durchschnittlicher Fortschritt über alle 35 Anforderungen – nicht der offizielle Ingame-Prozentwert.</p><div class="card"><div class="row"><b>Automatik-Status</b><span class="pill" id="autoSaveState">Autospeicherung aktiv</span></div><p class="muted" style="margin:7px 0 0">Fortschritt, Kategorien, Story-Tagebuch und Statistiken werden aus deinen gespeicherten Angaben automatisch berechnet. Änderungen werden lokal gespeichert. Xbox-Missionen und Erfolge kann diese Web-App nicht selbst aus dem Spiel auslesen.</p></div><div class="card"><div class="row"><b>Xbox-Erfolge</b><b id="homeG">0 / 1.000 G</b></div><div class="row"><span class="muted" id="homeAchCount">0 / 55 freigeschaltet</span><span class="muted" id="homeAchPct">0 %</span></div><div class="bar"><div class="fill" id="homeAchBar"></div></div></div>
 <div class="card"><div class="muted">AKTUELLER CHECKPOINT</div><h2 id="current" style="margin:7px 0">Spielbeginn</h2><div class="muted" id="charlabel">Jason · Startphase</div></div>
 <h2>100-%-Bereiche</h2><div id="categorySummary"></div><div class="card"><b>Spielweise</b><p class="muted">Hauptstory hat Vorrang. Die Liste enthält 35 Anforderungen. Die Übersicht zeigt deren durchschnittlichen Einzel-Fortschritt und separat deine Xbox-Erfolge. Bereits erzielter Fortschritt kann rückwirkend zählen; verpassbare Erfolge/Szenen werden separat beachtet.</p></div></section>
@@ -79,13 +79,39 @@ label{color:#b6c8d4}
 <section id="missable" class="hidden"><h2>Verpassbares & Warnungen</h2><div class="card"><b>Vor wichtigen Missionen</b><p class="muted">Hier halten wir Hinweise fest, die du vor einer Mission prüfen möchtest. Nichts wird automatisch als verpassbar eingestuft – wir tragen nur bestätigte Hinweise aus deinem Spiel oder verlässlichen Quellen ein.</p><label>Hinweis / Aktivität</label><input id="warningName" placeholder="Was muss vor der Mission geprüft werden?"><label>Wann prüfen?</label><input id="warningWhen" placeholder="Vor Mission … / Kapitel …"><label>Quelle oder Notiz</label><textarea id="warningNote" rows="2" placeholder="Woher stammt der Hinweis? Was ist zu beachten?"></textarea><button class="gold" id="addWarning">Warnung speichern</button></div><div id="warnings"></div></section>
 <section id="hundred" class="hidden"><h2>Alle 35 Anforderungen</h2><p class="muted">Trage deinen aktuellen Zähler ein. Die App berechnet den Status automatisch.</p><input id="reqSearch" placeholder="Anforderung suchen…"><select id="reqFilter"><option value="all">Alle Bereiche</option><option value="Story & Aufgaben">Story & Aufgaben</option><option value="Erkundung & Aktivitäten">Erkundung & Aktivitäten</option><option value="Entdeckung">Entdeckung</option><option value="open">Nur offene Anforderungen</option><option value="done">Nur erledigte Anforderungen</option></select><div id="requirements"></div></section>
 <section id="ach" class="hidden"><h2>Xbox-Erfolge</h2><div class="card"><div class="row"><b id="gscore">0 / 1.000 G</b><span class="muted" id="achcount">0 / 55</span></div><div class="bar"><div class="fill" id="achbar"></div></div><button id="reveal">Geheime Erfolge anzeigen</button><p class="muted">55 Erfolge · 1.000 G. Du kannst nach offenen oder bereits freigeschalteten Erfolgen filtern. Geheime Einträge bleiben zunächst verborgen. Abhaken nur, wenn Xbox den Erfolg bestätigt.</p></div><input id="achSearch" placeholder="Erfolge oder Bedingungen suchen…"><select id="achFilter"><option value="all">Alle Erfolge</option><option value="open">Noch nicht freigeschaltet</option><option value="earned">Freigeschaltet</option></select><div id="achievements"></div></section>
+
+<section id="scanner" class="hidden"><h2>Screenshot-Scanner · KYREN361</h2>
+<p class="muted">Spiel-Screenshots sammeln, Fundstücke dokumentieren und mit deiner Checkliste vergleichen. Die automatische KI-Erkennung ist in dieser Version noch nicht aktiv; erkannte Angaben müssen deshalb von dir bestätigt und eingetragen werden.</p>
+<div class="card">
+<label>Screenshot aus dem Spiel auswählen</label>
+<input id="scanFile" type="file" accept="image/*" capture="environment">
+<div id="scanPreview" class="muted" style="margin-top:10px">Noch kein Screenshot ausgewählt.</div>
+<button type="button" id="runOCR">Text im Screenshot erkennen</button>
+<div id="ocrState" class="muted" aria-live="polite">OCR noch nicht gestartet.</div>
+<label>Erkannter Screenshot-Text (bitte kontrollieren)</label>
+<textarea id="scanOCRText" rows="5" placeholder="Hier erscheint erkannter Text …"></textarea>
+<div id="ocrSuggestions" class="muted" style="margin-top:8px">Nach der Texterkennung erscheinen hier übernehmbare Textvorschläge.</div>
+<div id="scanMatches" class="card" style="margin-top:10px"><b>Abgleich mit deinem Archiv</b><p class="muted">Nach der Texterkennung werden ähnliche Namen und Fundorte aus deinen gespeicherten Einträgen angezeigt.</p></div>
+
+
+<p class="muted">Tipp: Bei Xbox-Screenshots kannst du auch das Bild hier auswählen. iPhone Live Text kann sichtbare Schrift im Bild kopieren; übernimm sie in die Felder unten.</p>
+<label>Erkannter Name / Gegenstand</label><input id="scanName" placeholder="z. B. Sammelobjekt oder Aktivität">
+<label>Kategorie</label><select id="scanCategory"><option>Sammelobjekt</option><option>Aktivität</option><option>Ort</option><option>Geheimnis</option><option>Sonstiges</option></select>
+<label>Fundort / Gebiet</label><input id="scanLocation" placeholder="Gebiet, Straße oder Beschreibung">
+<label>Hinweis / Wegbeschreibung</label><textarea id="scanRoute" rows="2" placeholder="Wie findet man es? Was ist auf dem Screenshot zu sehen?"></textarea>
+<label>Vergleichsstatus</label><select id="scanStatus"><option value="check">Noch prüfen</option><option value="open">Noch offen</option><option value="done">Bereits gefunden</option></select>
+<button class="gold" id="saveScan">Eintrag speichern</button>
+</div>
+<div class="card"><div class="row"><b>Dein Fundstück-Archiv</b><span class="pill" id="scanCount">0 Einträge</span></div><input id="scanSearch" placeholder="Archiv durchsuchen …"><select id="scanFilter"><option value="all">Alle Einträge</option><option value="open">Noch offen</option><option value="done">Bereits gefunden</option><option value="check">Noch prüfen</option></select><div id="scanEntries"></div></div>
+<div class="card"><b>Wichtig zur Erkennung</b><p class="muted">Die Texterkennung liest sichtbare Schrift und bietet einzelne Textzeilen zum Übernehmen an. Sie erkennt noch nicht zuverlässig, welches Objekt abgebildet ist, und bestimmt keine Fundorte automatisch. Dafür brauchen wir eine geprüfte GTA-VI-Datenbank und einen Bildanalyse-Dienst.</p></div>
+</section>
 <section id="map" class="hidden"><h2>Leonida – KYREN361 Kartenstudio</h2>
-<p class="muted">Eigener, lokal gerenderter Karten-Prototyp. Funktioniert ohne externe 3D-Engine oder CDN. Die Inselgrafik ist derzeit eine schematische Eigenzeichnung – noch keine maßstabsgetreue oder bestätigte GTA-VI-Karte.</p>
-<div id="viewport" style="height:62vh;min-height:360px;position:relative;overflow:hidden;border:1px solid #397080;border-radius:14px;background:#102633;touch-action:none"><canvas id="leonidaCanvas" style="display:block;width:100%;height:100%;touch-action:none"></canvas><div id="loading" style="position:absolute;left:10px;right:10px;bottom:10px;background:#0c1722e8;border:1px solid #43818b;border-radius:10px;padding:9px;font-size:12px;pointer-events:none"><b>Eigene Karte bereit</b><small style="display:block;color:#a9bac8;margin-top:3px">Du kannst die Karte verschieben und zoomen.</small></div></div>
+<p class="muted">Interaktive 3D-Karte mit Community-Geodaten von OpenGTAMap. Straßen, Gebäude, Wasser und Gelände werden im Browser dargestellt. Teile der Daten sind modellgeneriert und nicht vollständig geprüft.</p>
+<div id="viewport" style="height:62vh;min-height:360px;position:relative;overflow:hidden;border:1px solid #397080;border-radius:14px;background:#102633;touch-action:none"><div id="loading" style="position:absolute;left:10px;right:10px;bottom:10px;background:#0c1722e8;border:1px solid #43818b;border-radius:10px;padding:9px;font-size:12px;pointer-events:none"><b>3D-Karte wird geladen</b><small style="display:block;color:#a9bac8;margin-top:3px">Tippe auf „Karte laden“, um die Geodaten abzurufen.</small></div></div>
 <div class="btnrow" style="margin-top:9px"><button id="load" class="gold">Karte neu zeichnen</button><button id="terrain">Gelände-Ebene</button><button id="reset">Ansicht zurücksetzen</button><button id="night">Nachtmodus</button></div>
-<div class="card"><b>Kartenebenen</b><div class="btnrow" style="margin-top:8px;gap:12px;flex-wrap:wrap"><label><input id="layer-terrain" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Relief</label><label><input id="layer-building" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Stadtflächen</label><label><input id="layer-road" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Straßen</label><label><input id="layer-rail" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Schienen</label><label><input id="layer-water" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Wasser</label><label><input id="layer-land" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Land</label></div></div>
+<p class="muted">Die 3D-Karte lädt externe Geodaten und benötigt Internet. Beim ersten Laden kann es je nach Verbindung etwas dauern.</p><div class="card"><b>Kartenebenen</b><div class="btnrow" style="margin-top:8px;gap:12px;flex-wrap:wrap"><label><input id="layer-terrain" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Relief</label><label><input id="layer-building" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Stadtflächen</label><label><input id="layer-road" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Straßen</label><label><input id="layer-rail" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Schienen</label><label><input id="layer-water" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Wasser</label><label><input id="layer-land" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Land</label></div></div>
 <div class="card"><label for="markerName">Eigene Markierung</label><input id="markerName" placeholder="Name des Fundorts"><div class="btnrow"><button id="addMarker">Markierung in Kartenmitte setzen</button></div><p class="muted">Markierungen bleiben auf diesem Gerät gespeichert. Tippe auf die Karte, um eine Markierung an dieser Stelle zu setzen, wenn ein Name eingetragen ist.</p><div id="pins"></div></div>
-<p id="state" class="muted">Eigener Renderer bereit</p><p id="info" class="muted">Schematische Eigenzeichnung – keine bestätigten Spielkoordinaten.</p><div class="card"><b>Genauigkeit</b><p class="muted">Diese erste eigene Version ist eine funktionsfähige Kartenoberfläche mit schematischer Leonida-Form, Orientierungspunkten und eigenen Pins. Für echte Straßen, Gebäude, Küstenlinien und Höhen müssen geprüfte Geodaten eingebunden werden. Es werden keine erfundenen Details als offizielle Karte ausgegeben.</p></div></section>
+<p id="state" class="muted">Warte auf 3D-Kartenmodul</p><p id="info" class="muted">Community-Geodaten: OpenGTAMap · ODbL 1.0 · © OpenGTAMap contributors</p><div class="card"><b>Genauigkeit</b><p class="muted">Die Karte basiert auf Community-Geodaten. Modellgenerierte Objekte und geschätzte Gebäudehöhen können ungenau sein. Die Karte ist keine offizielle Rockstar-Karte und garantiert keine exakten Ingame-Fundorte. Quellenangabe: © OpenGTAMap contributors; Datenbank unter ODbL 1.0.</p></div></section>
 <section id="places" class="hidden"><h2>Eigene Fundorte</h2><p class="muted">Dein persönliches Fundort-Journal – unabhängig von externen Karten.</p><div class="card"><label>Kategorie</label><select id="pCat"><option>Sammelobjekt</option><option>Aktivität</option><option>Stunt</option><option>Waffe</option><option>Fahrzeug</option><option>Tier</option><option>Geheimnis</option><option>Sonstiges</option></select><label>Name / Fundort</label><input id="pName" placeholder="Fundort eintragen"><label>Region / Beschreibung</label><input id="pLoc" placeholder="Region oder Beschreibung"><label>Status</label><select id="pStatus"><option value="open">Noch offen</option><option value="found">Gefunden</option><option value="check">Im Spiel prüfen</option></select><label>Charakter</label><select id="pChar"><option>Beide</option><option>Jason</option><option>Lucia</option></select><label>Notiz</label><textarea id="pNote" rows="2"></textarea><div class="btnrow"><button class="gold" id="pAdd">Fundort speichern</button><button id="pCancel" class="hidden">Abbrechen</button></div></div><input id="pSearch" placeholder="Fundorte suchen"><div id="pList"></div></section>
 <section id="custom" class="hidden"><h2>Eigene Inhalte & Erweiterungen</h2><p class="muted">Ein flexibler Bereich für neue Inhalte, die wir später ergänzen: Fahrzeuge, Immobilien, Aktivitäten, Sammlungen oder eigene Ziele. Deine Einträge werden separat gespeichert und in Komplettbackups übernommen.</p><div class="card"><label>Bereich</label><input id="customGroup" maxlength="60" placeholder="z. B. Immobilien, Fahrzeuge, Nebenjobs"><label>Eintrag</label><input id="customName" maxlength="100" placeholder="Name des Inhalts"><label>Status</label><select id="customStatus"><option value="open">Offen</option><option value="progress">In Arbeit</option><option value="done">Erledigt</option><option value="check">Noch prüfen</option></select><label>Notiz / Details</label><textarea id="customNote" rows="2" maxlength="1000" placeholder="Fundort, Voraussetzung, Belohnung oder eigene Notiz"></textarea><div class="btnrow"><button class="gold" id="customSave">Eintrag hinzufügen</button><button id="customCancel" class="hidden">Abbrechen</button></div></div><input id="customSearch" placeholder="Eigene Inhalte durchsuchen…"><select id="customFilter"><option value="all">Alle Status</option><option value="open">Offen</option><option value="progress">In Arbeit</option><option value="done">Erledigt</option><option value="check">Noch prüfen</option></select><div class="row"><b id="customSummary">0 eigene Einträge</b><span class="muted" id="customDone">0 erledigt</span></div><div id="customList"></div><div class="card"><b>Ausbau-Basis</b><p class="muted">Neue Module können künftig eigene Bereiche und Daten ergänzen. Die bestehenden Bereiche bleiben davon getrennt. Für neue Funktionen verwenden wir eine gemeinsame Erweiterungsschnittstelle und die zentrale Backup-Struktur.</p></div></section>
 <section id="database" class="hidden"><h2>Leonida-Datenbank</h2><p class="muted">Deine persönliche Sammlung für Fahrzeuge, Immobilien, Orte, Charaktere, Waffen, Tiere, Aktivitäten und Ausflüge. Einträge sind manuell gepflegt; die App erfindet keine Fundorte oder Spielinformationen.</p><div class="card"><div class="row"><b>Deine Datenbank</b><span class="pill" id="dbCount">0 Einträge</span></div><div class="row"><span class="muted">Erledigt</span><b id="dbDone">0</b></div><div class="bar"><div class="fill" id="dbBar"></div></div><div id="dbCategoryStats" class="muted"></div></div><div class="card"><h3 id="dbFormTitle">Neuen Eintrag anlegen</h3><label>Modul</label><select id="dbCategory"><option value="Fahrzeuge">Fahrzeug-Garage</option><option value="Immobilien">Immobilien-Verzeichnis</option><option value="Fundorte">Fundort-Sammlung</option><option value="Charaktere">Charakter-Übersicht</option><option value="Waffen">Waffen-Katalog</option><option value="Tiere">Tier-Enzyklopädie</option><option value="Aktivitäten">Aktivitäten-Tracker</option><option value="Ausflüge">Leonida-Ausflugsbuch</option><option value="Chronik">Persönliche Spielchronik</option></select><label>Name / Bezeichnung</label><input id="dbName" maxlength="120" placeholder="z. B. Fahrzeugname, Ort oder Aktivität"><label>Region / Ort</label><input id="dbLocation" maxlength="120" placeholder="Optional"><label>Charakter</label><select id="dbCharacter"><option>Beide</option><option>Jason</option><option>Lucia</option></select><label>Status</label><select id="dbStatus"><option value="open">Offen</option><option value="progress">In Arbeit</option><option value="done">Erledigt / Gefunden</option><option value="check">Noch prüfen</option></select><label>Details / Notizen</label><textarea id="dbNote" rows="3" maxlength="1500" placeholder="Fundort, Umbauten, Voraussetzungen, Beobachtung, Belohnung …"></textarea><div class="btnrow"><button class="gold" id="dbSave">Eintrag speichern</button><button id="dbCancel" class="hidden">Abbrechen</button></div></div><div class="card"><h3>Statistik-Zentrale</h3><p class="muted">Automatisch aus deinen Companion-Daten berechnet. Keine Live-Auslesung der Xbox.</p><div id="dbStats"></div></div><input id="dbSearch" placeholder="Datenbank durchsuchen …"><select id="dbFilter"><option value="all">Alle Module</option><option>Fahrzeuge</option><option>Immobilien</option><option>Fundorte</option><option>Charaktere</option><option>Waffen</option><option>Tiere</option><option>Aktivitäten</option><option>Ausflüge</option><option>Chronik</option></select><select id="dbStatusFilter"><option value="all">Alle Status</option><option value="open">Offen</option><option value="progress">In Arbeit</option><option value="done">Erledigt / Gefunden</option><option value="check">Noch prüfen</option></select><div id="dbList"></div></section><section id="community" class="hidden"><h2>KYREN361 Community</h2><p class="muted">Ideen, Bewertungen und Rückmeldungen zum Companion. Öffentliche gemeinsame Kommentare werden erst nach Einrichtung eines sicheren Community-Servers aktiviert.</p>
@@ -109,7 +135,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(d));const a=$('au
 // Zusätzliche Sicherung beim Verlassen/Hintergrundwechsel der App.
 function flushLocalState(){try{localStorage.setItem(KEY,JSON.stringify(d));localStorage.setItem('gta6-achievements-v06',JSON.stringify(awardState));}catch(e){console.warn('Automatische Sicherung beim Verlassen fehlgeschlagen',e)}}
 window.addEventListener('pagehide',flushLocalState);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushLocalState()});
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['home','diary','story','missable','hundred','ach','map','places','custom','database','community','backup'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab))});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['home','diary','story','missable','hundred','ach','scanner','map','places','custom','database','community','backup'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab))});
 function render(){
 let done=requirements.filter(r=>Number(d.vals[r[0]]||0)>=Number(r[1])).length;
 let checklistPct=requirements.reduce((sum,r)=>sum+Math.min(1,Math.max(0,Number(d.vals[r[0]]||0)/Number(r[1]))),0)/requirements.length*100;
@@ -179,7 +205,7 @@ function saveProfile(){d.character=$('character').value;d.checkpoint=$('checkpoi
 ['character','checkpoint','notes'].forEach(id=>$(id).addEventListener('change',saveProfile));
 $('save').onclick=()=>{saveProfile();$('saveStatus').textContent='Gespeichert ✓'};
 $('resetAll').onclick=()=>{if(confirm('Wirklich alle lokal gespeicherten GTA-VI-Daten und Erfolge löschen? Exportiere vorher ein Backup.')){localStorage.removeItem(KEY);localStorage.removeItem('gta6-achievements-v06');localStorage.removeItem('gta6-own-places-v19');localStorage.removeItem('gta6-custom-content-v1');d=fresh();awardState=[];location.reload()}};
-$('export').onclick=()=>{d.character=$('character').value;d.checkpoint=$('checkpoint').value;d.notes=$('notes').value;const backup={app:'GTA VI Companion',version:'4.3',savedAt:new Date().toISOString(),progress:d,achievements:awardState,mapPins:JSON.parse(localStorage.getItem('gta6-map3d-pins')||'[]'),ownPlaces:JSON.parse(localStorage.getItem('gta6-own-places-v19')||'[]'),customContent:JSON.parse(localStorage.getItem('gta6-custom-content-v1')||'[]')};let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));a.href=u;a.download='GTA-VI-Companion-Komplettbackup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('export').onclick=()=>{d.character=$('character').value;d.checkpoint=$('checkpoint').value;d.notes=$('notes').value;const backup={app:'GTA VI Companion',version:'4.4',savedAt:new Date().toISOString(),progress:d,achievements:awardState,mapPins:JSON.parse(localStorage.getItem('gta6-map3d-pins')||'[]'),ownPlaces:JSON.parse(localStorage.getItem('gta6-own-places-v19')||'[]'),customContent:JSON.parse(localStorage.getItem('gta6-custom-content-v1')||'[]'),screenshotArchive:JSON.parse(localStorage.getItem('kyren361-screenshot-archive-v1')||'[]'),community:JSON.parse(localStorage.getItem(COMMUNITY_KEY)||'{"rating":null,"comments":[]}')};let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));a.href=u;a.download='GTA-VI-Companion-Komplettbackup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('exportCsv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';let rows=[['Bereich','Eintrag','Fortschritt','Ziel','Status','Notiz']];requirements.forEach(r=>{let v=Number(d.vals[r[0]]||0);rows.push([r[2],r[0],v,r[1],v>=r[1]?'Erledigt':'Offen',d.reqNotes?.[r[0]]||''])});d.missions.forEach(m=>rows.push(['Story',m.name,m.status==='done'?1:0,1,m.status==='done'?'Abgeschlossen':m.status==='watch'?'Vorher prüfen':'Aktuell',m.note||'']));(d.storyDiary||[]).forEach(x=>rows.push(['Story-Tagebuch',x.title,x.date,x.character,x.next||'',x.summary||'']));(d.warnings||[]).forEach(w=>rows.push(['Warnung',w.name,'','',w.when||'',w.note||'']));awards.forEach((a,i)=>rows.push(['Xbox-Erfolg',a[0],awardState[i]?1:0,1,awardState[i]?'Freigeschaltet':'Offen',a[2]]));JSON.parse(localStorage.getItem('gta6-own-places-v19')||'[]').forEach(x=>rows.push(['Fundort',x.name,x.status,'',x.cat,(x.loc||'')+' '+(x.char||'')+' '+(x.note||'')]));JSON.parse(localStorage.getItem('gta6-custom-content-v1')||'[]').forEach(x=>rows.push(['Eigener Inhalt',x.name,x.status,'',x.group||'',x.note||'']));(d.databaseItems||[]).forEach(x=>rows.push([x.category,x.name,'','',x.status,(x.character||'')+' '+(x.location||'')+' '+(x.note||'')]));let csv='\\ufeff'+rows.map(r=>r.map(q).join(';')).join('\\r\\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='GTA-VI-Companion-Fortschritt.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('import').onclick=()=>$('file').click();
 $('file').onchange=async e=>{
@@ -195,6 +221,8 @@ $('file').onchange=async e=>{
   if(full&&raw.ownPlaces!==undefined&&!Array.isArray(raw.ownPlaces))throw new Error('Die Fundortdaten sind beschädigt.');
   if(full&&raw.mapPins!==undefined&&!Array.isArray(raw.mapPins))throw new Error('Die Kartenmarkierungen sind beschädigt.');
   if(full&&raw.customContent!==undefined&&!Array.isArray(raw.customContent))throw new Error('Die Daten eigener Inhalte sind beschädigt.');
+  if(full&&raw.screenshotArchive!==undefined&&!Array.isArray(raw.screenshotArchive))throw new Error('Das Screenshot-Archiv ist beschädigt.');
+  if(full&&raw.community!==undefined&&(typeof raw.community!=='object'||raw.community===null||Array.isArray(raw.community)))throw new Error('Die Community-Daten sind beschädigt.');
   if(incoming.databaseItems!==undefined&&!Array.isArray(incoming.databaseItems))throw new Error('Die Leonida-Datenbank ist beschädigt.');
   if(!confirm('Backup wirklich importieren? Deine aktuell gespeicherten Daten werden durch den Inhalt der Datei ersetzt. Exportiere vorher bei Bedarf ein aktuelles Backup.'))return;
   const next={...fresh(),...incoming};
@@ -211,7 +239,12 @@ $('file').onchange=async e=>{
   if(nextPlaces!==null)localStorage.setItem('gta6-own-places-v19',JSON.stringify(nextPlaces));
   if(nextMapPins!==null)localStorage.setItem('gta6-map3d-pins',JSON.stringify(nextMapPins));
   if(full)localStorage.setItem('gta6-custom-content-v1',JSON.stringify(Array.isArray(raw.customContent)?raw.customContent.filter(x=>x&&typeof x==='object'&&typeof x.name==='string'):[]));
-  d=next;awardState=nextAwards;render();$('saveStatus').textContent='Backup geladen ✓';
+  d=next;awardState=nextAwards;
+  if(full){
+   if(Array.isArray(raw.screenshotArchive))localStorage.setItem('kyren361-screenshot-archive-v1',JSON.stringify(raw.screenshotArchive));
+   if(raw.community&&typeof raw.community==='object')localStorage.setItem(COMMUNITY_KEY,JSON.stringify({rating:raw.community.rating??null,comments:Array.isArray(raw.community.comments)?raw.community.comments:[]}));
+  }
+  render();$('saveStatus').textContent='Backup geladen ✓';
   alert('Backup wurde geladen.');
  }catch(err){alert('Import nicht möglich: '+(err?.message||'Datei ungültig oder beschädigt.'));}
  finally{e.target.value='';}
@@ -245,7 +278,7 @@ render();
  $('customList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.customEdit||b.dataset.customDelete,i=entries.findIndex(x=>x.id===id);if(i<0)return;if(b.dataset.customDelete!==undefined){if(confirm('Diesen eigenen Eintrag wirklich löschen?')){entries.splice(i,1);if(editingId===id)clear();if(save())render()}return}const x=entries[i];editingId=id;$('customGroup').value=x.group||'';$('customName').value=x.name||'';$('customStatus').value=x.status||'open';$('customNote').value=x.note||'';$('customSave').textContent='Änderungen speichern';$('customCancel').classList.remove('hidden');$('customName').focus()};
  render();
  // Small, documented extension surface for future first-party modules.
- window.GTACompanion=Object.freeze({version:'4.3',getCustomEntries:()=>entries.map(x=>({...x})),registerModule:module=>{if(!module||typeof module.id!=='string'||typeof module.title!=='string'||typeof module.render!=='function')throw new Error('Module benötigen id, title und render().');window.dispatchEvent(new CustomEvent('gta-companion-module-registered',{detail:{id:module.id,title:module.title,render:module.render}}));return true}});
+ window.GTACompanion=Object.freeze({version:'4.4',getCustomEntries:()=>entries.map(x=>({...x})),registerModule:module=>{if(!module||typeof module.id!=='string'||typeof module.title!=='string'||typeof module.render!=='function')throw new Error('Module benötigen id, title und render().');window.dispatchEvent(new CustomEvent('gta-companion-module-registered',{detail:{id:module.id,title:module.title,render:module.render}}));return true}});
 })();
 </script><script>
 // Independent classic-script watchdog: remains active even if the ES-module engine never starts.
@@ -256,8 +289,8 @@ render();
  window.addEventListener('error',e=>{if(!window.__KYREN_MAP_READY__)show('Kartenmodul hat einen Fehler','Die Karten-Engine konnte nicht gestartet werden: '+(e.message||'Unbekannter JavaScript-Fehler'));});
  window.addEventListener('unhandledrejection',e=>{if(!window.__KYREN_MAP_READY__)show('Kartenstart fehlgeschlagen',String(e.reason?.message||e.reason||'Fehler beim Laden der Karten-Engine'));});
  const loadButton=document.getElementById('load');
- loadButton?.addEventListener('click',()=>{if(!window.__KYREN_MAP_READY__)show('3D-Engine noch nicht bereit','Der Start der Karten-Engine ist fehlgeschlagen oder hängt. Bitte Seite neu laden. Wenn diese Meldung bleibt, ist die externe Engine nicht erreichbar.');},true);
- setTimeout(()=>{if(!window.__KYREN_MAP_READY__)show('3D-Engine startet nicht','Nach 25 Sekunden ist die Karten-Engine noch nicht bereit. Prüfe die Internetverbindung oder sende diesen Screenshot zur Fehlersuche.');},25000);
+ loadButton?.addEventListener('click',()=>{if(!window.__KYREN_MAP_READY__)show('Kartenrenderer noch nicht bereit','Der Start der Karten-Engine ist fehlgeschlagen oder hängt. Bitte Seite neu laden. Wenn diese Meldung bleibt, ist die externe Engine nicht erreichbar.');},true);
+ setTimeout(()=>{if(!window.__KYREN_MAP_READY__)show('Kartenrenderer startet nicht','Nach 25 Sekunden ist die Karten-Engine noch nicht bereit. Prüfe die Internetverbindung oder sende diesen Screenshot zur Fehlersuche.');},25000);
 })();
 </script><script>
 // KYREN361 native canvas map renderer: no CDN, WebGL, imports or remote map requests.
@@ -272,7 +305,7 @@ render();
  const cities=[['VICE CITY',770,275],['PORT GELLHORN',345,610],['AMBROSIA',575,430],['GRASSRIVERS',790,665],['KEYS',900,780],['NORDKÜSTE',390,170]];
  const roads=[[[220,190],[360,260],[500,310],[650,300],[790,275],[930,330]],[[300,650],[410,560],[550,480],[700,420],[850,390],[955,450]],[[390,150],[430,290],[500,430],[610,570],[710,700]],[[250,420],[410,430],[570,430],[740,480],[900,570]],[[550,105],[590,250],[640,400],[700,560],[790,740]],[[180,320],[320,360],[470,380],[620,360],[770,310]]];
  const rail=[[[300,650],[410,560],[550,480],[700,420],[850,390]],[[390,150],[430,290],[500,430],[610,570]]];
- function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));draw()}
+ function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;draw();window.__KYREN_MAP_READY__=true;}
  function tr(p){return [(p[0]-W/2)*state.scale+canvas.width/(devicePixelRatio||1)/2+state.x,(p[1]-H/2)*state.scale+canvas.height/(devicePixelRatio||1)/2+state.y]}
  function path(points,close=false){ctx.beginPath();points.forEach((p,i)=>{const [x,y]=tr(p);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});if(close)ctx.closePath()}
  function draw(){if(!ctx)return;const d=Math.min(devicePixelRatio||1,2),cw=canvas.width/d,ch=canvas.height/d;ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle=state.night?'#07131d':'#123746';ctx.fillRect(0,0,cw,ch);
@@ -304,10 +337,82 @@ render();
  canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.offsetX,e.offsetY]);if(pointers.size===1&&last){state.x+=e.offsetX-last[0];state.y+=e.offsetY-last[1];last=[e.offsetX,e.offsetY];draw()}else if(pointers.size===2){const a=[...pointers.values()],dist=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(startDist>0)state.scale=clamp(startScale*dist/startDist,.55,3.8);draw()}});
  const end=e=>{pointers.delete(e.pointerId);last=null;if(pointers.size<2)startDist=0};canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);
  canvas.addEventListener('wheel',e=>{e.preventDefault();state.scale=clamp(state.scale*(e.deltaY<0?1.12:.89),.55,3.8);draw()},{passive:false});
- new ResizeObserver(resize).observe($('viewport'));document.querySelector('[data-tab="map"]')?.addEventListener('click',()=>requestAnimationFrame(resize));
- renderPins();resize();setMsg('Eigener Kartenrenderer bereit ✓');$('info').textContent='Die Karte wird vollständig lokal gezeichnet. Die geografische Form ist vorläufig schematisch.';
+ if('ResizeObserver' in window)new ResizeObserver(()=>requestAnimationFrame(resize)).observe($('viewport'));else window.addEventListener('resize',resize);document.querySelector('[data-tab="map"]')?.addEventListener('click',()=>{requestAnimationFrame(()=>requestAnimationFrame(resize));});
+ renderPins();requestAnimationFrame(resize);setMsg('Eigener Kartenrenderer bereit ✓');$('info').textContent='Die Karte wird vollständig lokal gezeichnet. Die geografische Form ist vorläufig schematisch.';
 })();
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+// KYREN361 Screenshot archive: local, reviewable records; no false claim of AI/OCR.
+(()=>{
+ const $=id=>document.getElementById(id); if(!$('scanFile'))return;
+ const key='kyren361-screenshot-archive-v1'; let entries=[]; let currentFile=null;
+ try{entries=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(entries))entries=[]}catch{}
+ let previewUrl='';
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function save(){try{localStorage.setItem(key,JSON.stringify(entries))}catch(e){alert('Speicher voll. Bitte entferne ältere Einträge oder kleinere Bilder verwenden.');}render()}
+ function render(){
+  const q=($('scanSearch').value||'').toLowerCase(),f=$('scanFilter').value;
+  const list=entries.filter(x=>(f==='all'||x.status===f)&&[x.name,x.category,x.location,x.route,x.ocrText].join(' ').toLowerCase().includes(q));
+  $('scanCount').textContent=entries.length+' Einträge';
+  $('scanEntries').innerHTML=list.map(x=>`<div class="req"><div class="row"><b>${esc(x.name)}</b><span class="pill">${x.status==='done'?'Gefunden ✓':x.status==='open'?'Noch offen':'Noch prüfen'}</span></div><div class="muted">${esc(x.category)} · ${esc(x.location||'Fundort offen')}</div>${x.route?`<p>${esc(x.route)}</p>`:''}${x.ocrText?`<details><summary>Erkannter Text</summary><pre>${esc(x.ocrText)}</pre></details>`:''}<div class="btnrow"><button data-scan-status="${esc(x.id)}" data-next="${x.status==='done'?'open':'done'}">${x.status==='done'?'Als offen markieren':'Als gefunden markieren'}</button><button data-scan-del="${esc(x.id)}">Entfernen</button></div></div>`).join('')||'<p class="muted">Keine passenden Einträge.</p>';
+ }
+
+ function suggestOCR(){
+  const raw=$('scanOCRText').value||'';
+  const lines=raw.split(/\r?\n/).map(x=>x.replace(/[|¦]/g,'I').trim()).filter(x=>x.length>=3);
+  const unique=[...new Set(lines)].slice(0,20);
+  $('ocrSuggestions').innerHTML=unique.length?'<b>Textvorschläge – antippen zum Übernehmen:</b><div class="btnrow" style="flex-wrap:wrap;margin-top:6px">'+unique.map((x,i)=>`<button type="button" data-ocr-line="${i}">${esc(x.slice(0,70))}</button>`).join('')+'</div><small>Die Vorschläge stammen nur aus der Texterkennung, nicht aus einer geprüften GTA-VI-Datenbank.</small>':'Keine verwertbaren Textzeilen gefunden.';
+  $('ocrSuggestions').dataset.lines=JSON.stringify(unique);
+  const words=[...new Set((raw.toLowerCase().match(/[a-zäöüß0-9]{4,}/g)||[]).filter(w=>!['eine','einer','eines','diese','dieser','dieses','screenshot','mission','fundort','gegenstand'].includes(w)))];
+  const scored=entries.map(x=>{const hay=[x.name,x.location,x.route,x.ocrText].join(' ').toLowerCase();const hits=words.filter(w=>hay.includes(w));return {x,hits}}).filter(z=>z.hits.length).sort((a,b)=>b.hits.length-a.hits.length).slice(0,5);
+  $('scanMatches').innerHTML='<b>Abgleich mit deinem Archiv</b>'+(scored.length?'<p class="muted">Ähnliche bereits gespeicherte Einträge (Textübereinstimmung, keine Bilderkennung):</p>'+scored.map(z=>`<div class="req"><b>${esc(z.x.name)}</b><div class="muted">${esc(z.x.category)} · ${esc(z.x.location||'Fundort offen')} · ${z.hits.length} Texttreffer</div></div>`).join(''):'<p class="muted">Keine ähnlichen gespeicherten Einträge gefunden.</p>')+'<small class="muted">Der Abgleich nutzt nur OCR-Text und dein lokales Archiv. Er bestätigt keine GTA-VI-Fundorte.</small>';
+ }
+ $('scanOCRText').addEventListener('input',suggestOCR);
+ $('ocrSuggestions').addEventListener('click',e=>{
+  const b=e.target.closest('[data-ocr-line]');if(!b)return;
+  let lines=[];try{lines=JSON.parse($('ocrSuggestions').dataset.lines||'[]')}catch{}
+  const value=lines[Number(b.dataset.ocrLine)]||'';
+  if(!$('scanName').value.trim())$('scanName').value=value;
+  else if(!$('scanLocation').value.trim())$('scanLocation').value=value;
+  else $('scanRoute').value=($('scanRoute').value?$('scanRoute').value+'\\n':'')+value;
+ });
+ $('scanFile').addEventListener('change',e=>{
+  const file=e.target.files?.[0]; if(!file)return; currentFile=file;
+  if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);
+  $('scanPreview').innerHTML=`<img src="${previewUrl}" alt="Ausgewählter Spiel-Screenshot" style="display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:10px"><small class="muted">${esc(file.name)} · ${(file.size/1024/1024).toFixed(1)} MB</small>`;
+ });
+
+ $('runOCR').addEventListener('click',async()=>{
+  if(!currentFile){alert('Bitte zuerst einen Screenshot auswählen.');return}
+  if(!window.Tesseract){$('ocrState').textContent='OCR-Bibliothek konnte nicht geladen werden. Bitte Internetverbindung prüfen.';return}
+  const btn=$('runOCR');btn.disabled=true;$('ocrState').textContent='Texterkennung wird geladen …';
+  try{
+   const worker=await Tesseract.createWorker('deu+eng',1,{logger:m=>{
+    if(m.status==='recognizing text')$('ocrState').textContent='Text wird erkannt: '+Math.round((m.progress||0)*100)+' %';
+    else if(m.status)$('ocrState').textContent=m.status;
+   }});
+   const result=await worker.recognize(currentFile);
+   await worker.terminate();
+   const text=(result.data.text||'').trim();
+   $('scanOCRText').value=text;suggestOCR();
+   $('ocrState').textContent=text?'Erkennung abgeschlossen. Bitte Text prüfen; OCR kann sich verlesen.':'Kein lesbarer Text gefunden.';
+   if(text&&!$('scanName').value.trim())$('scanName').value=text.split(/\r?\n/).map(x=>x.trim()).find(x=>x.length>2)||'';
+  }catch(err){$('ocrState').textContent='Texterkennung fehlgeschlagen: '+(err?.message||'Unbekannter Fehler');}
+  finally{btn.disabled=false}
+ });
+ $('saveScan').addEventListener('click',()=>{
+  const name=$('scanName').value.trim();if(!name){alert('Bitte zuerst einen Namen oder Gegenstand eintragen.');return}
+  entries.unshift({id:'sc_'+Date.now().toString(36),name,category:$('scanCategory').value,location:$('scanLocation').value.trim(),route:$('scanRoute').value.trim(),ocrText:$('scanOCRText').value.trim(),status:$('scanStatus').value,created:new Date().toISOString()});
+  ['scanName','scanLocation','scanRoute'].forEach(id=>$(id).value='');$('scanFile').value='';$('scanPreview').textContent='Screenshot wurde nicht dauerhaft gespeichert; Angaben wurden im Archiv gespeichert.';save();
+ });
+ $('scanSearch').addEventListener('input',render);$('scanFilter').addEventListener('change',render);
+ $('scanEntries').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=entries.find(x=>x.id===b.dataset.scanStatus||x.id===b.dataset.scanDel);if(!x)return;if(b.dataset.scanDel){entries=entries.filter(y=>y!==x)}else{x.status=b.dataset.next}save()});
+ render();
+})();
+</script>
+<script type="module" src="./map3d.js"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
