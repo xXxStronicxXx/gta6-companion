@@ -18,7 +18,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   document.head.append(style);
   const button = document.createElement("button");
   button.type = "button"; button.id = "kyAuthButton"; button.textContent = "Anmelden";
-  document.querySelector("nav")?.append(button);
+  const header = document.querySelector(".ky-app-header");\n  const actions = document.getElementById("kyHeaderAccount")?.parentElement;\n  if (actions) { const wrap = document.createElement("div"); wrap.className = "ky-header-actions"; actions.replaceWith(wrap); wrap.append(actions, button); } else if (header) { header.append(button); }
   const panel = document.createElement("div"); panel.id = "kyAuthPanel"; panel.hidden = true;
   panel.innerHTML = `<section id="kyAuthCard" role="dialog" aria-modal="true" aria-labelledby="kyAuthTitle">
     <button id="kyAuthClose" type="button" aria-label="Schließen">Schließen</button>
