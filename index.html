@@ -185,10 +185,22 @@ label{color:#b8bdc4}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
-</style></head><body><main>
+</style>
+<style>
+#kySoundPanel{position:relative;margin:0 0 14px;padding:13px 15px;border:1px solid #393d45;border-radius:16px;background:#171a20}
+#kySoundPanel label{display:block;margin:7px 0 4px}
+#kySoundPanel input[type=range]{margin:4px 0 0;padding:0;accent-color:#e5b875}
+#kySoundButton{white-space:nowrap}
+</style>
+</head><body><main>
 <div class="tag">KYREN361 · PERSONAL EDITION · VERSION 4.5</div><h1>KYREN361</h1><div class="muted">GTA VI COMPANION · LEONIDA · 100-%- & XBOX-TRACKER · AUTOSAVE</div>
 <div class="hero"><b style="font-size:22px">Story zuerst.</b><div style="margin-top:5px;color:#f4e3e7">Wir spielen die Hauptgeschichte. Alles Nachholbare kommt danach.</div></div>
 <nav><button class="active" data-tab="home">Übersicht</button><button data-tab="diary">Story-Tagebuch</button><button data-tab="story">Story</button><button data-tab="missable">Achtung</button><button data-tab="hundred">100 %</button><button data-tab="ach">Xbox-Erfolge</button><button data-tab="scanner">Screenshot-Scanner</button><button data-tab="map">Leonida-Karte</button><button data-tab="places">Fundorte</button><button data-tab="custom">Eigene Inhalte</button><button data-tab="database">Datenbank</button><button data-tab="community">Community</button><button data-tab="backup">Backup</button></nav>
+<section id="kySoundPanel" class="hidden" aria-label="Soundeinstellungen">
+ <div class="row"><b>Soundeffekte</b><button type="button" id="kySoundToggle" aria-pressed="true">Sound an</button></div>
+ <label for="kySoundVolume">Lautstärke</label><input id="kySoundVolume" type="range" min="0" max="100" value="35">
+ <div class="muted">Acht dezente Effekte · Änderungen werden auf diesem Gerät gespeichert.</div>
+</section>
 <section id="home"><h2>100-%-Checkliste</h2><div class="row"><b id="overall">0 %</b><span class="muted" id="counts">0 / 35 Anforderungen erledigt</span></div><div class="bar"><div class="fill" id="overallbar"></div></div><p class="muted">Durchschnittlicher Fortschritt über alle 35 Anforderungen – nicht der offizielle Ingame-Prozentwert.</p><div class="card"><div class="row"><b>Automatik-Status</b><span class="pill" id="autoSaveState">Autospeicherung aktiv</span></div><p class="muted" style="margin:7px 0 0">Fortschritt, Kategorien, Story-Tagebuch und Statistiken werden aus deinen gespeicherten Angaben automatisch berechnet. Änderungen werden lokal gespeichert. Xbox-Missionen und Erfolge kann diese Web-App nicht selbst aus dem Spiel auslesen.</p></div><div class="card"><div class="row"><b>Xbox-Erfolge</b><b id="homeG">0 / 1.000 G</b></div><div class="row"><span class="muted" id="homeAchCount">0 / 55 freigeschaltet</span><span class="muted" id="homeAchPct">0 %</span></div><div class="bar"><div class="fill" id="homeAchBar"></div></div></div>
 <div class="card"><div class="muted">AKTUELLER CHECKPOINT</div><h2 id="current" style="margin:7px 0">Spielbeginn</h2><div class="muted" id="charlabel">Jason · Startphase</div></div>
 <h2>100-%-Bereiche</h2><div id="categorySummary"></div><div class="card"><b>Spielweise</b><p class="muted">Hauptstory hat Vorrang. Die Liste enthält 35 Anforderungen. Die Übersicht zeigt deren durchschnittlichen Einzel-Fortschritt und separat deine Xbox-Erfolge. Bereits erzielter Fortschritt kann rückwirkend zählen; verpassbare Erfolge/Szenen werden separat beachtet.</p></div></section>
@@ -546,4 +558,73 @@ render();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
-</script></body></html>
+</script>
+<script>
+// KYREN361 sound system · original Web Audio effects, no external audio assets.
+(()=>{
+ const KEY='kyren361-sound-settings-v1';
+ let settings={enabled:true,volume:35};
+ try{settings={...settings,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+ const panel=document.getElementById('kySoundPanel');
+ if(!panel)return;
+ const toggle=document.getElementById('kySoundToggle');
+ const volume=document.getElementById('kySoundVolume');
+ const button=document.createElement('button');
+ button.type='button';button.id='kySoundButton';button.textContent='♪ Sound';
+ button.setAttribute('aria-expanded','false');
+ document.querySelector('nav')?.appendChild(button);
+ panel.classList.add('hidden');
+ toggle.textContent=settings.enabled?'Sound an':'Sound aus';
+ toggle.setAttribute('aria-pressed',String(settings.enabled));
+ volume.value=String(settings.volume);
+ let ctx=null;
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(settings))}catch{}};
+ const patterns={
+  navigation:[[660,.055,'sine',0],[880,.075,'sine',.055]],
+  button:[[520,.045,'sine',0]],
+  toggle:[[420,.045,'triangle',0],[620,.06,'triangle',.045]],
+  map:[[300,.035,'sine',0],[390,.045,'sine',.035]],
+  success:[[523,.07,'sine',0],[659,.07,'sine',.075],[784,.12,'sine',.15]],
+  complete:[[523,.09,'sine',0],[659,.09,'sine',.1],[784,.09,'sine',.2],[1046,.2,'sine',.3]],
+  notification:[[740,.06,'sine',0],[988,.08,'sine',.075]],
+  warning:[[260,.11,'triangle',0],[190,.14,'triangle',.12]]
+ };
+ function play(name){
+  if(!settings.enabled||settings.volume<=0)return;
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+   ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();
+   const now=ctx.currentTime,amp=(settings.volume/100)*.11;
+   (patterns[name]||patterns.button).forEach(([freq,dur,type,delay])=>{
+    const osc=ctx.createOscillator(),gain=ctx.createGain(),start=now+delay;
+    osc.type=type;osc.frequency.setValueAtTime(freq,start);
+    gain.gain.setValueAtTime(.0001,start);
+    gain.gain.exponentialRampToValueAtTime(Math.max(.0002,amp),start+.012);
+    gain.gain.exponentialRampToValueAtTime(.0001,start+dur);
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+dur+.02);
+   });
+  }catch{}
+ }
+ button.addEventListener('click',()=>{panel.classList.toggle('hidden');button.setAttribute('aria-expanded',String(!panel.classList.contains('hidden')));play('toggle')});
+ toggle.addEventListener('click',()=>{settings.enabled=!settings.enabled;toggle.textContent=settings.enabled?'Sound an':'Sound aus';toggle.setAttribute('aria-pressed',String(settings.enabled));save();if(settings.enabled)play('toggle')});
+ volume.addEventListener('input',()=>{settings.volume=Number(volume.value);save();if(settings.enabled&&settings.volume>0)play('button')});
+ document.addEventListener('click',e=>{
+  const nav=e.target.closest('nav button');if(nav&&nav!==button){play('navigation');return}
+  if(e.target.closest('#kySoundPanel'))return;
+  const target=e.target.closest('button');if(target){if(target.dataset.sound==='success')play('success');else if(target.dataset.sound==='complete')play('complete');else play('button');return}
+  if(e.target.closest('#map #viewport'))play('map');
+ },true);
+ document.addEventListener('change',e=>{
+  if(e.target.matches('input[type=checkbox],select'))play('toggle');
+ },true);
+ const overall=document.getElementById('overall');
+ if(overall&&'MutationObserver'in window){
+  let completed=false;
+  new MutationObserver(()=>{const n=parseFloat(overall.textContent)||0;if(n>=100&&!completed){completed=true;play('complete')}if(n<100)completed=false}).observe(overall,{childList:true,characterData:true,subtree:true});
+ }
+ const nativeAlert=window.alert.bind(window);
+ window.alert=(message)=>{const s=String(message||'').toLowerCase();play(/warn|fehler|fehlgeschlagen|bitte zuerst|nicht möglich/.test(s)?'warning':'notification');nativeAlert(message)};
+ window.KYREN361Sounds=Object.freeze({play,patterns:Object.keys(patterns)});
+})();
+</script>
+</body></html>
