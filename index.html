@@ -253,6 +253,55 @@ nav button.active{background:#eeeef0;color:#17181b;border-color:#eeeef0}
 .ky-foot{color:#eee0e5}
 @media(max-width:520px){main{padding-left:14px;padding-right:14px}.ky-welcome h1{font-size:36px}.hero{min-height:138px}.ky-start-inner{padding:20px 18px}}
 
+
+/* KYREN361 complete app-wide visual system */
+:root{--bg:#090b12;--surface:#141923;--surface2:#1a202b;--stroke:#303846;--ink:#f4f5f8;--sub:#aab2c0;--peach:#ffb77d;--rose:#ec819e;--aqua:#83d2d0}
+html{background:var(--bg);color-scheme:dark}
+body{min-height:100vh;background:radial-gradient(ellipse at 85% -5%,#5a3448 0,transparent 30%),radial-gradient(ellipse at 5% 22%,#173344 0,transparent 28%),#090b12;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;letter-spacing:0}
+main{width:100%;max-width:760px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom))}
+.ky-app-header{position:relative;margin:0 -16px 20px;padding:7px 16px 13px;border-bottom:1px solid #ffffff12}
+.ky-brand strong{font-size:18px;letter-spacing:-.04em}.ky-brand small{font-size:9px;letter-spacing:.16em;color:#9da8b7}
+.ky-brand-icon{width:40px;height:40px;border-radius:13px}
+#kyHeaderAccount{width:42px;height:42px;border-radius:50%;background:#1b222d;border:1px solid #394251;color:#f5f6f8}
+.ky-welcome{padding:0 2px 3px}.ky-eyebrow{font-size:9px;letter-spacing:.2em;color:#f0a98e}
+.ky-welcome h1{font-size:clamp(31px,8vw,42px);line-height:1.04;letter-spacing:-.055em;font-weight:780;margin:9px 0}
+.ky-welcome p{font-size:13px;line-height:1.55;color:#aeb6c3;max-width:440px}
+.hero{min-height:140px;padding:19px 18px;margin:17px 0 17px;border-radius:21px;border:1px solid #8a5a70;background:radial-gradient(ellipse at 82% 0,#e9a07970,transparent 38%),linear-gradient(135deg,#493349,#342e43 53%,#182c3a);box-shadow:0 14px 32px #0005}
+.hero:before{content:"KYREN361  /  LEONIDA";font-size:9px;letter-spacing:.2em;color:#f7c5ad;margin-bottom:12px}
+.hero:after{font-size:130px;right:13px;bottom:-28px;color:#ffffff0b}
+.hero b{display:block;font-size:22px!important;margin:0 0 5px;text-shadow:none}
+.hero>div{max-width:83%;font-size:12px;line-height:1.5;color:#e8e4eb;text-shadow:none}
+nav{position:sticky;top:0;z-index:20;margin:0 -16px 18px;padding:10px 16px;background:#0b0e16ed;border-top:1px solid #ffffff0b;border-bottom:1px solid #303541;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);gap:7px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;min-height:37px;padding:8px 13px;border-radius:999px;background:#1a2029;border:1px solid #303744;color:#c3cad4;font-size:11px;font-weight:700;letter-spacing:0}
+nav button.active{background:#f0eff0;border-color:#f0eff0;color:#17191e;box-shadow:none}
+h1,h2,h3{letter-spacing:-.025em}h2{font-size:20px;font-weight:760;margin:20px 0 10px;color:#f5f6f8}
+h3{font-size:16px;font-weight:720}
+.tag{background:#19232e;border:1px solid #384451;color:#d4dce4;box-shadow:none;font-size:9px;letter-spacing:.14em}
+.muted{color:var(--sub);font-size:13px;line-height:1.55}
+.card{margin:11px 0;padding:16px;border:1px solid var(--stroke);border-radius:18px;background:linear-gradient(145deg,#1a202a,#131821);box-shadow:0 7px 22px #0003}
+.card h2:first-child,.card h3:first-child{margin-top:0}
+button{min-height:42px;padding:10px 14px;border:1px solid #3b4350;border-radius:13px;background:linear-gradient(145deg,#242b36,#1a2029);color:#f3f4f6;font-size:13px;font-weight:680;box-shadow:none}
+button.gold,.gold{background:linear-gradient(110deg,var(--peach),var(--rose));border:0;color:#21191d;font-weight:800;box-shadow:0 5px 16px #e9879230}
+button:active{transform:scale(.98)}
+.btnrow{gap:8px}.btnrow button{min-width:0}
+input,textarea,select{width:100%;min-height:43px;padding:11px 12px;margin:6px 0 13px;border:1px solid #394352;border-radius:12px;background:#0d121a;color:#f3f5f8;font:inherit;font-size:14px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #83d2d055;border-color:var(--aqua)}
+label{display:block;margin:7px 0 2px;color:#b8c0cc;font-size:12px;font-weight:600}
+.bar{height:9px;border:0;border-radius:99px;background:#303744}.fill{border-radius:99px;background:linear-gradient(90deg,#e9b77d,#eb819e)}
+.req,.mission{padding:12px 0;border-color:#2b323e}
+.req input[type=checkbox]{width:19px;height:19px;accent-color:var(--rose)}
+.pill{color:#f2b58e;font-size:11px;font-weight:750}
+.notice{border-top:1px solid #2c333e;color:#929baa}
+#map #viewport{border-radius:18px;border:1px solid #42606a;box-shadow:0 8px 24px #0004}
+#map .pin{border-radius:12px;background:#1a2430;border-color:#354554}
+#kyAuthCard{border-radius:22px;background:#151d29;border-color:#3a4656;box-shadow:0 25px 80px #000b}
+#kyAuthCard input{min-height:48px}
+#kyAuthButton{background:#202631;border:1px solid #3b4655;color:#f4f5f8}
+section[id]:not(#kyStartup):not(#kySoundPanel){scroll-margin-top:70px}
+@media(max-width:520px){main{padding-left:14px;padding-right:14px}.ky-app-header{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.hero{min-height:132px;padding:17px}.card{padding:14px;border-radius:16px}nav{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}nav button{font-size:11px;padding:8px 12px}.btnrow button{flex:1 1 calc(50% - 5px)}}
+
 </style></head><body class="ky-booting"><section id="kyStartup" aria-label="KYREN361 Startbildschirm">
  <div class="ky-start-scene" aria-hidden="true"><span class="ky-palm">♣</span><span class="ky-sun"></span><span class="ky-skyline"></span></div>
  <div class="ky-start-inner"><div class="ky-start-logo"><span class="ky-start-icon">🌴</span><div><div class="ky-mark">KYREN361</div><div class="ky-app-name">GTA VI COMPANION</div></div></div><div class="ky-rule"></div><div class="ky-sub">YOUR JOURNEY THROUGH LEONIDA</div><p class="ky-start-copy">Erkunde Leonida. Verfolge deinen Fortschritt.<br>Dein persönlicher Begleiter für GTA VI.</p><div class="ky-options"><button type="button" id="kyStartupSound">♪ Soundeffekte: AN</button><button type="button" id="kyStartupMusic">♫ Hintergrundmusik: AN</button></div><button type="button" id="kyStartupGo">COMPANION STARTEN <span>→</span></button><div class="ky-foot">A PERSONAL COMPANION BY KYREN361</div></div>
