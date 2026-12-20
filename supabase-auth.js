@@ -9,7 +9,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   const style = document.createElement("style");
   style.textContent = `
     #kyAuthButton{border-color:#6d577e;background:linear-gradient(120deg,#26394f,#49304c);color:#fff}
-    #kyAuthPanel{position:fixed;z-index:30;inset:0;background:#030711d9;display:grid;place-items:center;padding:18px;backdrop-filter:blur(12px)}
+    #kyAuthPanel{position:fixed;z-index:10001;inset:0;background:#030711d9;display:grid;place-items:center;padding:18px;backdrop-filter:blur(12px)}
     #kyAuthPanel[hidden]{display:none}
     #kyAuthCard{width:min(100%,430px);max-height:90vh;overflow:auto;background:#111c2b;border:1px solid #53627a;border-radius:20px;padding:20px;box-shadow:0 24px 80px #000b}
     #kyAuthCard h2{margin-top:0}#kyAuthCard label{display:block;margin-top:8px}#kyAuthCard input{width:100%}
@@ -45,7 +45,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     panel.hidden = false;
     status("Dieser private Bereich ist nur mit einem kostenlosen Konto verfügbar. Bitte anmelden oder Konto erstellen.");
   }, true);
-  document.getElementById("kyStartupLogin")?.addEventListener("click", () => { panel.hidden = false; });
+  document.getElementById("kyStartupLogin")?.addEventListener("click", () => { panel.hidden = false; status("Melde dich an oder erstelle dein kostenloses Konto."); });
   $("kyAuthClose").addEventListener("click", () => { panel.hidden = true; });
   panel.addEventListener("click", e => { if (e.target === panel) panel.hidden = true; });
   $("kyAuthLogin").addEventListener("click", async () => {
@@ -67,6 +67,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     window.KYREN361_GUEST = !session?.user;
     const user = session?.user;
     button.textContent = user ? "Konto" : "Anmelden";
+    document.body.classList.toggle("ky-guest", !user);
     $("kyAuthLogout").hidden = !user;
     if (user) { status("Angemeldet als " + user.email); document.body.classList.remove("ky-guest"); }
     else { status("Gastmodus: öffentliche Bereiche sind verfügbar."); document.body.classList.add("ky-guest"); }
