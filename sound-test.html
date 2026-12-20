@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111214"><title>KYREN361 – Sound-Test</title>
+<style>
+:root{color-scheme:dark;--bg:#111214;--panel:#1b1c1f;--line:#303136;--text:#f4f1eb;--muted:#a5a39e;--accent:#d9a66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#39302a 0,transparent 55%),var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:28px 18px 56px}.brand{font-size:12px;letter-spacing:.22em;color:var(--accent);font-weight:700}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:clamp(30px,7vw,46px);letter-spacing:-.05em;margin:12px 0 6px}.sub{color:var(--muted);margin:0 0 24px;line-height:1.5}.tools,.sound{background:rgba(28,29,32,.88);border:1px solid var(--line);border-radius:18px;padding:16px}.tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}.tools label{color:var(--muted);font-size:13px}.tools input{flex:1;min-width:120px;accent-color:var(--accent)}.group{margin:24px 0 10px;color:var(--accent);font-size:12px;letter-spacing:.16em;text-transform:uppercase}.sound{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0}.sound h3{font-size:16px;margin:0 0 4px}.sound p{font-size:13px;color:var(--muted);margin:0;line-height:1.4}.play{border:1px solid #6d5945;background:#30271f;color:#f8e7d2;border-radius:12px;padding:11px 16px;font-weight:650;min-width:78px}.play:active{transform:scale(.97)}.note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:22px}
+</style></head>
+<body><main>
+<div class="top"><div class="brand">KYREN361 · GTA VI COMPANION</div><div style="font-size:12px;color:#a5a39e">SOUND LAB / 01</div></div>
+<h1>Sound-Test</h1><p class="sub">Hör dir jeden Sound einzeln an. Die Sounds sind eigens synthetisiert – keine Original-Audios aus GTA.</p>
+<section class="tools"><label for="vol">Lautstärke</label><input id="vol" type="range" min="0" max="100" value="65"><strong id="pct">65 %</strong></section>
+<div class="group">Navigation & Bedienung</div>
+<div class="sound"><div><h3>01 · Navigation</h3><p>Kurzer, weicher Klick beim Seitenwechsel.</p></div><button class="play" data-sound="nav">▶ Test</button></div>
+<div class="sound"><div><h3>02 · Button</h3><p>Dezente Bestätigung einer normalen Aktion.</p></div><button class="play" data-sound="button">▶ Test</button></div>
+<div class="sound"><div><h3>03 · Umschalter</h3><p>Leiser, heller Ton beim Ein- oder Ausschalten.</p></div><button class="play" data-sound="toggle">▶ Test</button></div>
+<div class="sound"><div><h3>04 · Karte</h3><p>Kleiner Impuls für Karten-Interaktionen.</p></div><button class="play" data-sound="map">▶ Test</button></div>
+<div class="group">Rückmeldungen</div>
+<div class="sound"><div><h3>05 · Erfolg</h3><p>Kurzer positiver Ton, z. B. beim Freischalten.</p></div><button class="play" data-sound="success">▶ Test</button></div>
+<div class="sound"><div><h3>06 · 100 % abgeschlossen</h3><p>Etwas besonderer, mehrstufiger Abschluss-Sound.</p></div><button class="play" data-sound="complete">▶ Test</button></div>
+<div class="sound"><div><h3>07 · Hinweis</h3><p>Sanfte Benachrichtigung ohne Alarmgefühl.</p></div><button class="play" data-sound="notice">▶ Test</button></div>
+<div class="sound"><div><h3>08 · Warnung</h3><p>Deutlicher, aber nicht schriller Warnhinweis.</p></div><button class="play" data-sound="warning">▶ Test</button></div>
+<p class="note">Tipp: Am iPhone Medienlautstärke etwas reduzieren. Tippe die Sounds mehrfach an und vergleiche sie. Diese Testseite ändert noch nichts an den Sounds oder Einstellungen der eigentlichen App.</p>
+</main>
+<script>
+let ctx;const vol=document.querySelector('#vol'),pct=document.querySelector('#pct');vol.addEventListener('input',()=>pct.textContent=vol.value+' %');
+function tone(freq,start,dur,type='sine',gain=.12,endFreq){const osc=ctx.createOscillator(),amp=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,start);if(endFreq)osc.frequency.exponentialRampToValueAtTime(endFreq,start+dur);amp.gain.setValueAtTime(.0001,start);amp.gain.exponentialRampToValueAtTime(Math.max(.0002,gain*Number(vol.value)/100),start+.012);amp.gain.exponentialRampToValueAtTime(.0001,start+dur);osc.connect(amp);amp.connect(ctx.destination);osc.start(start);osc.stop(start+dur+.03)}
+function play(kind){ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime;
+const seq=(notes)=>notes.forEach(([f,dt,d=.13,g=.1,type='sine',end])=>tone(f,t+dt,d,type,g,end));
+switch(kind){
+case'nav':seq([[660,0,.07,.07,'sine'],[880,.055,.09,.055,'sine']]);break;
+case'button':seq([[520,0,.11,.08,'triangle']]);break;
+case'toggle':seq([[430,0,.07,.06,'sine'],[720,.07,.1,.07,'sine']]);break;
+case'map':seq([[310,0,.08,.07,'sine',470]]);break;
+case'success':seq([[523,0,.16,.09],[659,.11,.18,.09],[784,.23,.25,.085]]);break;
+case'complete':seq([[392,0,.22,.1],[523,.16,.22,.1],[659,.32,.24,.1],[784,.49,.42,.11],[1046,.72,.55,.09]]);break;
+case'notice':seq([[740,0,.12,.07,'sine'],[988,.14,.18,.065,'sine']]);break;
+case'warning':seq([[440,0,.17,.1,'triangle'],[370,.21,.2,.1,'triangle']]);break;
+}}
+document.querySelectorAll('[data-sound]').forEach(b=>b.addEventListener('click',()=>play(b.dataset.sound)));
+</script></body></html>
