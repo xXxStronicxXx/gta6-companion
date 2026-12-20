@@ -1,0 +1,64 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+(() => {
+  const config = window.KYREN361_SUPABASE_CONFIG;
+  if (!config?.url || !config?.publishableKey) return;
+  const supabase = createClient(config.url, config.publishableKey);
+  window.KYREN361Supabase = supabase;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #kyAuthButton{border-color:#6d577e;background:linear-gradient(120deg,#26394f,#49304c);color:#fff}
+    #kyAuthPanel{position:fixed;z-index:30;inset:0;background:#030711d9;display:grid;place-items:center;padding:18px;backdrop-filter:blur(12px)}
+    #kyAuthPanel[hidden]{display:none}
+    #kyAuthCard{width:min(100%,430px);max-height:90vh;overflow:auto;background:#111c2b;border:1px solid #53627a;border-radius:20px;padding:20px;box-shadow:0 24px 80px #000b}
+    #kyAuthCard h2{margin-top:0}#kyAuthCard label{display:block;margin-top:8px}#kyAuthCard input{width:100%}
+    #kyAuthStatus{font-size:13px;color:#a9bac8;min-height:20px}#kyAuthClose{float:right}
+  `;
+  document.head.append(style);
+  const button = document.createElement("button");
+  button.type = "button"; button.id = "kyAuthButton"; button.textContent = "Anmelden";
+  document.querySelector("nav")?.append(button);
+  const panel = document.createElement("div"); panel.id = "kyAuthPanel"; panel.hidden = true;
+  panel.innerHTML = `<section id="kyAuthCard" role="dialog" aria-modal="true" aria-labelledby="kyAuthTitle">
+    <button id="kyAuthClose" type="button" aria-label="Schließen">Schließen</button>
+    <h2 id="kyAuthTitle">KYREN361 Konto</h2>
+    <p class="muted">Melde dich an oder erstelle ein Konto für deine persönlichen Companion-Daten.</p>
+    <label for="kyAuthEmail">E-Mail</label><input id="kyAuthEmail" type="email" autocomplete="email" placeholder="name@example.com">
+    <label for="kyAuthPassword">Passwort</label><input id="kyAuthPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Mindestens 8 Zeichen">
+    <div class="btnrow"><button id="kyAuthLogin" class="gold" type="button">Anmelden</button><button id="kyAuthSignup" type="button">Konto erstellen</button></div>
+    <p id="kyAuthStatus" aria-live="polite"></p><button id="kyAuthLogout" type="button" hidden>Abmelden</button>
+  </section>`;
+  document.body.append(panel);
+  const $ = id => document.getElementById(id);
+  const status = message => $("kyAuthStatus").textContent = message;
+  const email = () => $("kyAuthEmail").value.trim();
+  const password = () => $("kyAuthPassword").value;
+  button.addEventListener("click", () => { panel.hidden = false; });
+  $("kyAuthClose").addEventListener("click", () => { panel.hidden = true; });
+  panel.addEventListener("click", e => { if (e.target === panel) panel.hidden = true; });
+  $("kyAuthLogin").addEventListener("click", async () => {
+    if (!email() || !password()) return status("Bitte E-Mail und Passwort eingeben.");
+    status("Anmeldung läuft …");
+    const { error } = await supabase.auth.signInWithPassword({ email: email(), password: password() });
+    status(error ? error.message : "Erfolgreich angemeldet.");
+  });
+  $("kyAuthSignup").addEventListener("click", async () => {
+    if (!email() || password().length < 8) return status("Bitte E-Mail und ein Passwort mit mindestens 8 Zeichen eingeben.");
+    status("Konto wird erstellt …");
+    const { data, error } = await supabase.auth.signUp({ email: email(), password: password() });
+    status(error ? error.message : (data.session ? "Konto erstellt und angemeldet." : "Konto erstellt. Bitte bestätige deine E-Mail-Adresse."));
+  });
+  $("kyAuthLogout").addEventListener("click", async () => {
+    const { error } = await supabase.auth.signOut(); status(error ? error.message : "Du bist abgemeldet.");
+  });
+  const render = session => {
+    const user = session?.user;
+    button.textContent = user ? "Konto" : "Anmelden";
+    $("kyAuthLogout").hidden = !user;
+    if (user) status("Angemeldet als " + user.email);
+    else status("Nicht angemeldet. Öffentliche App-Funktionen bleiben verfügbar.");
+  };
+  supabase.auth.onAuthStateChange((_event, session) => render(session));
+  supabase.auth.getSession().then(({ data }) => render(data.session));
+})();

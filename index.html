@@ -663,4 +663,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
  sync();
  $('kyStartupGo').addEventListener('click',()=>{if(s.on)start();$('kyStartup').classList.add('ky-exit');document.body.classList.remove('ky-booting');setTimeout(()=>$('kyStartup')?.remove(),850);window.KYREN361Sounds?.play('success')});
 })();
-</script></body></html>
+</script><script src="./supabase-config.js"></script>
+<script type="module" src="./supabase-auth.js"></script>
+</body></html>
