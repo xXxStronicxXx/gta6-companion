@@ -1,2 +1,0 @@
-KYREN361 GitHub write-access probe
-Temporary permission test.
