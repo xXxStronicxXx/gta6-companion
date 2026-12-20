@@ -29,7 +29,7 @@ async function buildWorld(){
  status('Baue detaillierte 3D-Welt …');
  const geom={land:[],water:[],building:[],vegetation:[],farmland:[],industrial:[],urban:[],beach:[]},poiPositions=[],poiColors=[];
  for(const k of Object.keys(groups))groups[k].length=0;
- featureStats={building:0,road:0,rail:0,water:0,land:0,poi:0,unreviewed:0};
+ featureStats={building:0,road:0,rail:0,water:0,land:0,poi:0,vegetation:0,farmland:0,industrial:0,urban:0,beach:0,unreviewed:0};
  let used=0;
  const addLayerObject=(key,obj)=>{let group=layerObjects[key];if(!group){group=new THREE.Group();group.userData.layer=key;world.add(group);layerObjects[key]=group}group.add(obj)};
  const flushGeometry=()=>{
@@ -71,31 +71,53 @@ async function buildWorld(){
 }
 async function fetchGeoJSON(){const response=await fetch(DATA_URL,{cache:'no-store'});if(!response.ok)throw new Error('Datenquelle antwortet mit HTTP '+response.status);const buffer=await response.arrayBuffer();const bytes=new Uint8Array(buffer);let text;if(bytes[0]===0x1f&&bytes[1]===0x8b){if(typeof DecompressionStream==='undefined')throw new Error('Dieser Browser unterstützt das Entpacken der Kartendatei nicht.');const stream=new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'));text=await new Response(stream).text()}else{text=new TextDecoder().decode(buffer)}return JSON.parse(text)}
 async function loadData(){if(loaded)return;status('Lade Daten …');$('loading').querySelector('b').textContent='OpenGTAMap wird geladen …';try{const data=await fetchGeoJSON();if(!Array.isArray(data.features)||!data.features.length)throw new Error('Die GeoJSON-Datei enthält keine Kartenelemente.');const bounds={minLon:Infinity,maxLon:-Infinity,minLat:Infinity,maxLat:-Infinity};for(const f of data.features)if(f.geometry)scanCoords(f.geometry.coordinates,bounds);if(!Number.isFinite(bounds.minLon))throw new Error('Keine gültigen Koordinaten gefunden.');project=projectFactory(bounds);features=data.features;await buildWorld();}catch(e){console.error(e);status('Laden fehlgeschlagen');$('loading').querySelector('b').textContent='Kartendaten nicht geladen';$('loading').querySelector('small').textContent=e.message+' – Internetverbindung und Browserzugriff prüfen.';$('info').textContent='Die 3D-Engine läuft, aber die externe Kartendatei konnte nicht verarbeitet werden.'}}
+async function decodeGray16PNG(buffer){
+ const bytes=new Uint8Array(buffer),sig=[137,80,78,71,13,10,26,10];
+ if(sig.some((v,i)=>bytes[i]!==v))throw new Error('Höhenmodell ist keine gültige PNG-Datei');
+ const view=new DataView(buffer);let width=0,height=0,depth=0,colorType=0,interlace=0;const chunks=[];
+ for(let p=8;p+12<=bytes.length;){const n=view.getUint32(p);const type=String.fromCharCode(...bytes.slice(p+4,p+8));const data=bytes.subarray(p+8,p+8+n);if(type==='IHDR'){width=view.getUint32(p+8);height=view.getUint32(p+12);depth=bytes[p+16];colorType=bytes[p+17];interlace=bytes[p+20]}else if(type==='IDAT')chunks.push(data);else if(type==='IEND')break;p+=12+n}
+ if(depth!==16||colorType!==0||interlace!==0)throw new Error('Erwartet wird ein nicht-interlaced 16-Bit-Graustufen-PNG');
+ const total=chunks.reduce((n,a)=>n+a.length,0),packed=new Uint8Array(total);let at=0;for(const a of chunks){packed.set(a,at);at+=a.length}
+ const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate'));const raw=new Uint8Array(await new Response(stream).arrayBuffer()),stride=width*2,bpp=2,decoded=new Uint8Array(height*stride);let src=0;
+ for(let y=0;y<height;y++){const filter=raw[src++],row=y*stride,prev=row-stride;for(let x=0;x<stride;x++){const v=raw[src++],a=x>=bpp?decoded[row+x-bpp]:0,b=y?decoded[prev+x]:0,cc=y&&x>=bpp?decoded[prev+x-bpp]:0;let q=v;if(filter===1)q=(v+a)&255;else if(filter===2)q=(v+b)&255;else if(filter===3)q=(v+Math.floor((a+b)/2))&255;else if(filter===4){const p=a+b-cc,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-cc),pr=pa<=pb&&pa<=pc?a:pb<=pc?b:cc;q=(v+pr)&255}else if(filter!==0)throw new Error('Unbekannter PNG-Filter '+filter);decoded[row+x]=q}}
+ const values=new Uint16Array(width*height);for(let i=0;i<values.length;i++)values[i]=(decoded[i*2]<<8)|decoded[i*2+1];return{width,height,values};
+}
 async function loadTerrain(){
  if(terrainMesh){terrainMesh.visible=true;$('layer-terrain').checked=true;status('Gelände bereit');return}
  if(!project){status('Zuerst Kartendaten laden');$('info').textContent='Bitte zuerst die Leonida-Kartendaten laden, damit das Höhenmodell korrekt ausgerichtet werden kann.';return}
- status('Lade Höhenmodell …');$('info').textContent='Das 16-Bit-Höhenmodell wird geladen. Für die Browserdarstellung wird die Bildhöhe derzeit auf 8 Bit reduziert; feine Höhenstufen sind daher vereinfacht.';
+ status('Lade 16-Bit-Höhenmodell …');$('info').textContent='Lese das originale 16-Bit-Höhenmodell direkt aus den PNG-Rasterwerten – ohne verlustreiche 8-Bit-Canvas-Konvertierung.';
  try{
-  const response=await fetch(DEM_URL);if(!response.ok)throw new Error('Höhenmodell antwortet mit HTTP '+response.status);
-  const blob=await response.blob(),bitmap=await createImageBitmap(blob),canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;
-  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);const pixels=ctx.getImageData(0,0,bitmap.width,bitmap.height).data;
-  // Georeferenzierung laut Leonida-GIS: EPSG:4087, Rasterursprung und Pixelgröße in Metern.
+  const response=await fetch(DEM_URL,{cache:'force-cache'});if(!response.ok)throw new Error('Höhenmodell antwortet mit HTTP '+response.status);
+  const dem=await decodeGray16PNG(await response.arrayBuffer());
   const X0=-13318.10,Y0=11265.42,DX=12.0165,DY=-12.0165;
-  const cols=Math.min(180,bitmap.width-1),rows=Math.min(220,bitmap.height-1),positions=[],indices=[],colors=[];
   const xStart=-10721.65,xEnd=3876.15,yStart=-8557.13,yEnd=9704.21;
-  const minCol=Math.max(0,Math.floor((xStart-X0)/DX)),maxCol=Math.min(bitmap.width-1,Math.ceil((xEnd-X0)/DX));
-  const minRow=Math.max(0,Math.floor((yEnd-Y0)/DY)),maxRow=Math.min(bitmap.height-1,Math.ceil((yStart-Y0)/DY));
-  for(let r=0;r<=rows;r++)for(let c=0;c<=cols;c++){
-   const gx=minCol+(maxCol-minCol)*c/cols,gy=minRow+(maxRow-minRow)*r/rows,ix=Math.min(bitmap.width-1,Math.round(gx)),iy=Math.min(bitmap.height-1,Math.round(gy)),idx=(iy*bitmap.width+ix)*4;
-   const gray=pixels[idx],raw=28150+(gray/255)*(65358-28150),elevation=Math.max(0,(raw-28150)/46.51);
-   const metricX=X0+gx*DX,metricY=Y0+gy*DY,local=project.metric(metricX,metricY);
-   positions.push(local.x,elevation*project.factor,local.y);
-   let color;if(gray<3){color=[.035,.25,.36]}else if(elevation<8){color=[.72,.68,.48]}else if(elevation<35){color=[.28,.43,.25]}else if(elevation<120){color=[.22,.39,.23]}else if(elevation<300){color=[.36,.38,.27]}else if(elevation<550){color=[.43,.39,.32]}else{color=[.62,.61,.56]}const shade=.88+(gray%7)*.018;colors.push(color[0]*shade,color[1]*shade,color[2]*shade);
+  const minCol=Math.max(0,Math.floor((xStart-X0)/DX)),maxCol=Math.min(dem.width-1,Math.ceil((xEnd-X0)/DX));
+  const minRow=Math.max(0,Math.floor((yEnd-Y0)/DY)),maxRow=Math.min(dem.height-1,Math.ceil((yStart-Y0)/DY));
+  const cols=320,rows=400,positions=[],indices=[],colors=[],elevations=[];
+  for(let r=0;r<=rows;r++)for(let col=0;col<=cols;col++){
+   const gx=minCol+(maxCol-minCol)*col/cols,gy=minRow+(maxRow-minRow)*r/rows,ix=Math.min(dem.width-1,Math.round(gx)),iy=Math.min(dem.height-1,Math.round(gy));
+   const raw=dem.values[iy*dem.width+ix],elevation=(raw-28150)/46.51,metricX=X0+gx*DX,metricY=Y0+gy*DY,local=project.metric(metricX,metricY);
+   positions.push(local.x,elevation*project.factor,local.y);elevations.push(elevation);
+   let color,shade;
+   if(elevation< -250){color=[.012,.055,.16];shade=.9}
+   else if(elevation< -80){color=[.018,.12,.27];shade=.94}
+   else if(elevation< -15){color=[.025,.27,.39];shade=.98}
+   else if(elevation<0){color=[.10,.43,.53];shade=1}
+   else if(elevation<3){color=[.79,.73,.56];shade=1}
+   else if(elevation<20){color=[.48,.57,.34];shade=1}
+   else if(elevation<60){color=[.30,.46,.27];shade=1}
+   else if(elevation<150){color=[.24,.39,.25];shade=1}
+   else if(elevation<350){color=[.39,.38,.29];shade=1}
+   else if(elevation<600){color=[.51,.47,.38];shade=1}
+   else{color=[.72,.70,.65];shade=1}
+   colors.push(color[0]*shade,color[1]*shade,color[2]*shade);
   }
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const a=r*(cols+1)+c,b=a+1,d=(r+1)*(cols+1)+c,e=d+1;indices.push(a,d,b,b,d,e)}
+  for(let r=0;r<rows;r++)for(let col=0;col<cols;col++){const a=r*(cols+1)+col,b=a+1,d=(r+1)*(cols+1)+col,e=d+1;indices.push(a,d,b,b,d,e)}
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setIndex(indices);geometry.computeVertexNormals();
-  terrainMesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,side:THREE.DoubleSide}));terrainMesh.userData.layer='terrain';world.add(terrainMesh);bitmap.close();$('layer-terrain').checked=true;applyLayers();drawPins();status('Gelände geladen');$('info').textContent+=` Höhenmodell: ${bitmap.width} × ${bitmap.height} Pixel, auf ${cols} × ${rows} Geländeflächen reduziert. Höhenangaben stammen aus dem Leonida-GIS-Projekt; die Browserdarstellung ist eine vereinfachte 8-Bit-Abtastung.`;
- }catch(e){console.error(e);status('Gelände nicht geladen');$('info').textContent='Das Höhenmodell konnte nicht geladen werden: '+e.message+' Prüfe Internetverbindung und GitHub-Rohdatenzugriff.'}
+  terrainMesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.98,side:THREE.DoubleSide,flatShading:false}));terrainMesh.userData.layer='terrain';terrainMesh.frustumCulled=true;world.add(terrainMesh);
+  dem.values=null;$('layer-terrain').checked=true;applyLayers();drawPins();status('16-Bit-Gelände geladen');
+  const min=Math.min(...elevations),max=Math.max(...elevations);$('info').textContent+=' · Echtes 16-Bit-DEM: '+dem.width+' × '+dem.height+' Pixel; gerendert mit '+cols+' × '+rows+' Geländezellen; Höhenbereich '+Math.round(min)+' bis '+Math.round(max)+' m. Meerestiefen und Küstenbereiche sind im Relief farblich abgestuft.';
+ }catch(e){console.error(e);status('Gelände nicht geladen');$('info').textContent='Das 16-Bit-Höhenmodell konnte nicht geladen werden: '+e.message}
 }
 function applyLayers(){if(terrainMesh)terrainMesh.visible=$('layer-terrain').checked;for(const key of ['building','rail','water','land','poi','vegetation','farmland','industrial','urban','beach',...roadKinds,'waterway']){const base=key.startsWith('road_')?'road':key==='waterway'?'water':key,el=$('layer-'+base);if(layerObjects[key])layerObjects[key].visible=el?el.checked:true}}
 function groundHeight(x,z){if(!terrainMesh)return 5;const ray=new THREE.Raycaster(new THREE.Vector3(x,2500,z),new THREE.Vector3(0,-1,0));const hit=ray.intersectObject(terrainMesh,false)[0];return hit?hit.point.y+3:5}
