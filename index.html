@@ -710,4 +710,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 })();
 </script><script src="./supabase-config.js"></script>
 <script type="module" src="./supabase-auth.js"></script>
+<script>
+document.getElementById('kyHeaderAccount')?.addEventListener('click',()=>document.getElementById('kyAuthButton')?.click());
+</script>
 </body></html>
