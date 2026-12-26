@@ -588,7 +588,7 @@ html{min-height:100%;background:#090a0f}body{min-height:100svh;padding-top:env(s
 <div id="viewport" style="height:62vh;min-height:360px;position:relative;overflow:hidden;border:1px solid #397080;border-radius:14px;background:#102633;touch-action:none"><div id="loading" style="position:absolute;left:10px;right:10px;bottom:10px;background:#0c1722e8;border:1px solid #43818b;border-radius:10px;padding:9px;font-size:12px;pointer-events:none"><b>3D-Karte wird geladen</b><small style="display:block;color:#a9bac8;margin-top:3px">Die Karte startet automatisch, sobald du diesen Bereich öffnest.</small></div></div>
 <div class="ky-map-float"><button id="reset" aria-label="Ansicht zurücksetzen">➤</button><button id="terrain" aria-label="Gelände">▱</button><button id="night" aria-label="Nachtmodus">☾</button><button id="load" class="gold">Karte laden</button></div>
 <p class="muted">Die Karte nutzt externe Gemeinschafts-Geodaten und benötigt Internet. Filter blenden Kartenelemente ein oder aus; nicht verifizierte Spiel-Fundorte werden nicht erfunden.</p><div class="card"><b>Kartenebenen</b><div class="btnrow" style="margin-top:8px;gap:12px;flex-wrap:wrap"><label><input id="layer-terrain" type="checkbox" style="width:auto;margin:0 5px 0 0">Relief</label><label><input id="layer-building" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Stadtflächen</label><label><input id="layer-road" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Straßen</label><label><input id="layer-rail" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Schienen</label><label><input id="layer-water" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Wasser</label><label><input id="layer-poi" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Sehenswürdigkeiten</label><label><input id="layer-vegetation" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Wälder & Parks</label><label><input id="layer-farmland" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Felder</label><label><input id="layer-urban" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Stadtgebiete</label><label><input id="layer-industrial" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Industrie & Häfen</label><label><input id="layer-beach" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Strände</label><label><input id="layer-land" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Land</label></div><p class="muted" style="margin:8px 0 0">Straßenfarben: Autobahn gold · Hauptstraßen sandfarben · Nebenstraßen grau · Wege grün. Sehenswürdigkeiten sind farblich nach Kategorie markiert.</p></div>
-<div class="card"><label for="markerName">Eigene Markierung</label><input id="markerName" placeholder="Name des Fundorts"><div class="btnrow"><button id="addMarker">Markierung in Kartenmitte setzen</button></div><p class="muted">Markierungen bleiben auf diesem Gerät gespeichert. Tippe auf die Karte, um eine Markierung an dieser Stelle zu setzen, wenn ein Name eingetragen ist.</p><div id="pins"></div></div>
+<div class="card"><label for="markerName">Eigene Markierung</label><input id="markerName" placeholder="Name des Fundorts"><div class="btnrow"><button id="addMarker">Markierung in Kartenmitte setzen</button></div><p class="muted">Markierungen bleiben auf diesem Gerät gespeichert. Tippe auf die Karte, um eine Markierung an dieser Stelle zu setzen, wenn ein Name eingetragen ist.</p><div class="btnrow" style="margin:10px 0;flex-wrap:wrap"><button type="button" id="exportMapPins">Fundorte sichern</button><button type="button" id="importMapPins">Sicherung importieren</button><input id="importMapPinsFile" type="file" accept="application/json,.json" hidden></div><div id="pins"></div>
 <p id="state" class="muted">Warte auf 3D-Kartenmodul</p><p id="info" class="muted">Gemeinschaft-Geodaten: OpenGTAMap · ODbL 1.0 · © OpenGTAMap contributors</p><div class="card"><b>Genauigkeit</b><p class="muted">Die Karte basiert auf Gemeinschaft-Geodaten. Modellgenerierte Objekte und geschätzte Gebäudehöhen können ungenau sein. Die Karte ist keine offizielle Rockstar-Karte und garantiert keine exakten Ingame-Fundorte. Quellenangabe: © OpenGTAMap contributors; Datenbank unter ODbL 1.0.</p></div></section>
 <section id="places" class="hidden"><h2>Eigene Fundorte</h2><p class="muted">Dein persönliches Fundort-Journal – unabhängig von externen Karten.</p><div class="card"><label>Kategorie</label><select id="pCat"><option>Sammelobjekt</option><option>Aktivität</option><option>Stunt</option><option>Waffe</option><option>Fahrzeug</option><option>Tier</option><option>Geheimnis</option><option>Sonstiges</option></select><label>Name / Fundort</label><input id="pName" placeholder="Fundort eintragen"><label>Region / Beschreibung</label><input id="pLoc" placeholder="Region oder Beschreibung"><label>Status</label><select id="pStatus"><option value="open">Noch offen</option><option value="found">Gefunden</option><option value="check">Im Spiel prüfen</option></select><label>Charakter</label><select id="pChar"><option>Beide</option><option>Jason</option><option>Lucia</option></select><label>Notiz</label><textarea id="pNote" rows="2"></textarea><div class="btnrow"><button class="gold" id="pAdd">Fundort speichern</button><button id="pCancel" class="hidden">Abbrechen</button></div></div><input id="pSearch" placeholder="Fundorte suchen"><div class="btnrow"><select id="pCategoryFilter" aria-label="Fundorte nach Kategorie filtern"><option value="all">Alle Kategorien</option><option>Sammelobjekt</option><option>Aktivität</option><option>Stunt</option><option>Waffe</option><option>Fahrzeug</option><option>Tier</option><option>Geheimnis</option><option>Sonstiges</option></select><select id="pStatusFilter" aria-label="Fundorte nach Status filtern"><option value="all">Alle Status</option><option value="open">Noch offen</option><option value="found">Gefunden</option><option value="check">Im Spiel prüfen</option></select></div><div class="row"><b id="pSummary">0 Fundorte</b><span class="muted" id="pFoundSummary">0 gefunden</span></div><div id="pList"></div></section>
 <section id="custom" class="hidden"><h2>Eigene Inhalte & Erweiterungen</h2><p class="muted">Ein flexibler Bereich für neue Inhalte, die wir später ergänzen: Fahrzeuge, Immobilien, Aktivitäten, Sammlungen oder eigene Ziele. Deine Einträge werden separat gespeichert und in Komplettbackups übernommen.</p><div class="card"><label>Bereich</label><input id="customGroup" maxlength="60" placeholder="z. B. Immobilien, Fahrzeuge, Nebenjobs"><label>Eintrag</label><input id="customName" maxlength="100" placeholder="Name des Inhalts"><label>Status</label><select id="customStatus"><option value="open">Offen</option><option value="progress">In Arbeit</option><option value="done">Erledigt</option><option value="check">Noch prüfen</option></select><label>Notiz / Details</label><textarea id="customNote" rows="2" maxlength="1000" placeholder="Fundort, Voraussetzung, Belohnung oder eigene Notiz"></textarea><div class="btnrow"><button class="gold" id="customSave">Eintrag hinzufügen</button><button id="customCancel" class="hidden">Abbrechen</button></div></div><input id="customSearch" placeholder="Eigene Inhalte durchsuchen…"><select id="customFilter"><option value="all">Alle Status</option><option value="open">Offen</option><option value="progress">In Arbeit</option><option value="done">Erledigt</option><option value="check">Noch prüfen</option></select><div class="row"><b id="customSummary">0 eigene Einträge</b><span class="muted" id="customDone">0 erledigt</span></div><div id="customList"></div><div class="card"><b>Ausbau-Basis</b><p class="muted">Neue Module können künftig eigene Bereiche und Daten ergänzen. Die bestehenden Bereiche bleiben davon getrennt. Für neue Funktionen verwenden wir eine gemeinsame Erweiterungsschnittstelle und die zentrale Backup-Struktur.</p></div></section>
@@ -895,6 +895,46 @@ render();
  render();
 })();
 </script>
+
+<script>
+/* KYREN361: export/import local map pins; imports are validated and merged. */
+(()=> {
+ const key='gta6-map3d-pins';
+ const $=id=>document.getElementById(id);
+ const read=()=>{try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch{return []}};
+ $('exportMapPins')?.addEventListener('click',()=>{
+  const pins=read();
+  const backup={format:'KYREN361-map-pins',version:1,exportedAt:new Date().toISOString(),pins};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='KYREN361-Fundorte-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const info=$('info');if(info)info.textContent=pins.length+' Fundort-Markierungen wurden als JSON-Sicherung exportiert.';
+ });
+ $('importMapPins')?.addEventListener('click',()=>$('importMapPinsFile')?.click());
+ $('importMapPinsFile')?.addEventListener('change',async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  try{
+   if(file.size>5*1024*1024)throw new Error('Die Sicherungsdatei ist größer als 5 MB.');
+   const parsed=JSON.parse(await file.text()),incoming=Array.isArray(parsed)?parsed:parsed?.pins;
+   if(!Array.isArray(incoming))throw new Error('Die Datei enthält keine Fundortliste.');
+   const valid=incoming.filter(p=>p&&typeof p.name==='string'&&p.name.trim()&&(
+    (Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon)))||
+    (Number.isFinite(Number(p.x))&&Number.isFinite(Number(p.z)))
+   )).map(p=>({name:p.name.trim(),created:typeof p.created==='string'?p.created:new Date().toISOString(),...(Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))?{lat:Number(p.lat),lon:Number(p.lon)}:{x:Number(p.x),z:Number(p.z)})}));
+   if(!valid.length)throw new Error('Keine gültigen Fundorte in der Datei gefunden.');
+   const existing=read(),signature=p=>[p.name,p.created,p.lat??'',p.lon??'',p.x??'',p.z??''].join('|');
+   const known=new Set(existing.map(signature)),merged=[...existing];
+   for(const p of valid)if(!known.has(signature(p))){merged.push(p);known.add(signature(p))}
+   localStorage.setItem(key,JSON.stringify(merged));
+   if(typeof window.KYREN361RefreshMapPins==='function')window.KYREN361RefreshMapPins();
+   const info=$('info');if(info)info.textContent=(merged.length-existing.length)+' neue Fundorte importiert; vorhandene Einträge blieben erhalten.';
+  }catch(err){const info=$('info');if(info)info.textContent='Import nicht möglich: '+err.message}
+  finally{e.target.value=''}
+ });
+})();
+</script>
+
 <script type="module" src="./map3d.js"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
