@@ -13,6 +13,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     #kyAuthPanel[hidden]{display:none}
     #kyAuthCard{width:min(100%,430px);max-height:90vh;overflow:auto;background:#111c2b;border:1px solid #53627a;border-radius:20px;padding:20px;box-shadow:0 24px 80px #000b}
     #kyAuthCard h2{margin-top:0}#kyAuthCard label{display:block;margin-top:8px}#kyAuthCard input{width:100%}
+    .ky-auth-password-row{display:flex;gap:8px;align-items:stretch}.ky-auth-password-row input{min-width:0;flex:1}.ky-auth-password-row button{white-space:nowrap}
     #kyAuthStatus{font-size:13px;color:#a9bac8;min-height:20px}#kyAuthClose{float:right}
   `;
   document.head.append(style);
@@ -28,7 +29,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     <p class="muted">Melde dich an oder erstelle ein Konto für deine persönlichen Companion-Daten.</p>
     <label for="kyAuthName">Spielername (optional)</label><input id="kyAuthName" type="text" autocomplete="nickname" maxlength="32" placeholder="Dein Name im Companion">
     <label for="kyAuthEmail">E-Mail</label><input id="kyAuthEmail" type="email" autocomplete="email" placeholder="name@example.com">
-    <label for="kyAuthPassword">Passwort</label><input id="kyAuthPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Mindestens 8 Zeichen">
+    <label for="kyAuthPassword">Passwort</label><div class="ky-auth-password-row"><input id="kyAuthPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Mindestens 8 Zeichen"><button id="kyAuthPasswordToggle" type="button" aria-controls="kyAuthPassword" aria-pressed="false">Anzeigen</button></div>
     <div class="btnrow"><button id="kyAuthLogin" class="gold" type="button">Anmelden</button><button id="kyAuthSignup" type="button">Konto erstellen</button></div>
     <p id="kyAuthStatus" aria-live="polite"></p><button id="kyAuthLogout" type="button" hidden>Abmelden</button>
   </section>`;
@@ -69,6 +70,13 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     openPanel("Dieser persönliche Bereich ist nur mit einem kostenlosen Konto verfügbar. Bitte anmelden oder Konto erstellen.");
   }, true);
   document.getElementById("kyStartupLogin")?.addEventListener("click", () => openPanel("Melde dich an oder erstelle dein kostenloses Konto."));
+  $("kyAuthPasswordToggle").addEventListener("click", () => {
+    const field = $("kyAuthPassword");
+    const visible = field.type === "password";
+    field.type = visible ? "text" : "password";
+    $("kyAuthPasswordToggle").textContent = visible ? "Verbergen" : "Anzeigen";
+    $("kyAuthPasswordToggle").setAttribute("aria-pressed", String(visible));
+  });
   $("kyAuthClose").addEventListener("click", closePanel);
   panel.addEventListener("click", e => { if (e.target === panel) closePanel(); });
   document.addEventListener("keydown", event => {
