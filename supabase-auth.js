@@ -37,6 +37,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   const status = message => $("kyAuthStatus").textContent = message;
   const email = () => $("kyAuthEmail").value.trim();
   const password = () => $("kyAuthPassword").value;
+  const displayName = () => $("kyAuthName").value.trim().slice(0, 32);
   button.addEventListener("click", () => { panel.hidden = false; });
   document.addEventListener("click", event => {
     const restricted = event.target.closest('[data-tab="places"],[data-tab="database"],[data-tab="diary"],[data-tab="missable"],[data-tab="scanner"],[data-tab="custom"],[data-tab="backup"]');
