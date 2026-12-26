@@ -38,18 +38,26 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   const email = () => $("kyAuthEmail").value.trim();
   const password = () => $("kyAuthPassword").value;
   const displayName = () => $("kyAuthName").value.trim().slice(0, 32);
-  button.addEventListener("click", () => { panel.hidden = false; });
+  const openPanel = message => {
+    panel.hidden = false;
+    if (message) status(message);
+    requestAnimationFrame(() => $("kyAuthEmail").focus());
+  };
+  const closePanel = () => { panel.hidden = true; button.focus(); };
+  button.addEventListener("click", () => openPanel());
   document.addEventListener("click", event => {
     const restricted = event.target.closest('[data-tab="places"],[data-tab="database"],[data-tab="diary"],[data-tab="missable"],[data-tab="scanner"],[data-tab="custom"],[data-tab="backup"]');
     if (!restricted || !document.body.classList.contains("ky-guest")) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    panel.hidden = false;
-    status("Dieser persönliche Bereich ist nur mit einem kostenlosen Konto verfügbar. Bitte anmelden oder Konto erstellen.");
+    openPanel("Dieser persönliche Bereich ist nur mit einem kostenlosen Konto verfügbar. Bitte anmelden oder Konto erstellen.");
   }, true);
-  document.getElementById("kyStartupLogin")?.addEventListener("click", () => { panel.hidden = false; status("Melde dich an oder erstelle dein kostenloses Konto."); });
-  $("kyAuthClose").addEventListener("click", () => { panel.hidden = true; });
-  panel.addEventListener("click", e => { if (e.target === panel) panel.hidden = true; });
+  document.getElementById("kyStartupLogin")?.addEventListener("click", () => openPanel("Melde dich an oder erstelle dein kostenloses Konto."));
+  $("kyAuthClose").addEventListener("click", closePanel);
+  panel.addEventListener("click", e => { if (e.target === panel) closePanel(); });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !panel.hidden) closePanel();
+  });
   $("kyAuthLogin").addEventListener("click", async () => {
     if (!email() || !password()) return status("Bitte E-Mail und Passwort eingeben.");
     status("Anmeldung läuft …");
@@ -66,12 +74,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     const { error } = await supabase.auth.signOut(); status(error ? error.message : "Du bist abgemeldet.");
   });
   document.getElementById("kyProfileAccount")?.addEventListener("click", () => {
-    panel.hidden = false;
-    status("Hier verwaltest du deine Anmeldung und Kontosicherheit.");
+    openPanel("Hier verwaltest du deine Anmeldung und Kontosicherheit.");
   });
   document.getElementById("kyProfileLogout")?.addEventListener("click", async () => {
-    panel.hidden = false;
-    status("Abmeldung läuft …");
+    openPanel("Abmeldung läuft …");
     const { error } = await supabase.auth.signOut();
     status(error ? "Abmeldung fehlgeschlagen: " + error.message : "Du bist jetzt abgemeldet.");
   });
