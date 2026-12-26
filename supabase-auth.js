@@ -79,6 +79,15 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     button.textContent = user ? "Konto" : "Anmelden";
     document.body.classList.toggle("ky-guest", !user);
     $("kyAuthLogout").hidden = !user;
+    const profileName = user?.user_metadata?.display_name || (user?.email ? user.email.split("@")[0] : "Gast");
+    const welcome = document.querySelector(".ky-welcome-copy h1");
+    const profileTitle = document.querySelector("#profile .ky-profile-cover h2");
+    const profileMeta = document.querySelector("#profile .ky-profile-cover p");
+    if (welcome) welcome.textContent = profileName;
+    if (profileTitle) profileTitle.textContent = profileName;
+    if (profileMeta) profileMeta.textContent = user?.email || "Gastmodus · KYREN361 GTA VI Companion";
+    const profileLogout = $("kyProfileLogout");
+    if (profileLogout) profileLogout.hidden = !user;
     if (user) { status("Angemeldet als " + user.email); document.body.classList.remove("ky-guest"); }
     else { status("Gastmodus: öffentliche Bereiche sind verfügbar."); document.body.classList.add("ky-guest"); }
   };
