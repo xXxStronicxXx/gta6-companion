@@ -16,28 +16,24 @@ const roadColors={motorway:0xf2b65d,trunk:0xe4a36a,primary:0xd9c18c,secondary:0x
 const mats={land:new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.10,depthWrite:false}),water:new THREE.MeshStandardMaterial({color:0x167ca0,roughness:.42,metalness:.08}),building:new THREE.MeshStandardMaterial({color:0x858b8e,roughness:.92}),rail:new THREE.LineBasicMaterial({color:0xd1d7df}),waterway:new THREE.LineBasicMaterial({color:0x4d9bb5}),vegetation:new THREE.MeshStandardMaterial({color:0x477b49,roughness:1}),farmland:new THREE.MeshStandardMaterial({color:0xb0a16a,roughness:1}),industrial:new THREE.MeshStandardMaterial({color:0x777d82,roughness:1}),urban:new THREE.MeshStandardMaterial({color:0x9a9287,roughness:1}),beach:new THREE.MeshStandardMaterial({color:0xd9c18a,roughness:1})};
 for(const [kind,color] of Object.entries(roadColors))mats['road_'+kind]=new THREE.LineBasicMaterial({color});
 const roadKinds=Object.keys(roadColors).map(k=>'road_'+k);
-let loaded=false,loadingData=false,night=false,features=[],project=null,terrainMesh=null,terrainGrid=null,baseMapMesh=null;let featureStats={building:0,road:0,rail:0,water:0,land:0,poi:0,vegetation:0,farmland:0,industrial:0,urban:0,beach:0,unreviewed:0};const layerObjects={};const groups={land:[],water:[],building:[],rail:[],waterway:[],poi:[],...Object.fromEntries(roadKinds.map(k=>[k,[]]))};
+let loaded=false,loadingData=false,night=false,features=[],project=null,terrainMesh=null,terrainGrid=null,baseMapMesh=null,baseMapTexture=null,baseMapBounds=null;let featureStats={building:0,road:0,rail:0,water:0,land:0,poi:0,vegetation:0,farmland:0,industrial:0,urban:0,beach:0,unreviewed:0};const layerObjects={};const groups={land:[],water:[],building:[],rail:[],waterway:[],poi:[],...Object.fromEntries(roadKinds.map(k=>[k,[]]))};
 const safePins=()=>{try{return JSON.parse(localStorage.getItem('gta6-map3d-pins')||'[]')}catch{return[]}};
 function status(s){$('state').textContent=s}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function scanCoords(c,b){if(Array.isArray(c)&&typeof c[0]==='number'&&typeof c[1]==='number'){b.minLon=Math.min(b.minLon,c[0]);b.maxLon=Math.max(b.maxLon,c[0]);b.minLat=Math.min(b.minLat,c[1]);b.maxLat=Math.max(b.maxLat,c[1]);return}if(Array.isArray(c))for(const x of c)scanCoords(x,b)}
 function projectFactory(b){const R=6378137,span=Math.max((b.maxLon-b.minLon)*R*Math.PI/180,(b.maxLat-b.minLat)*R*Math.PI/180),factor=1200/span,lon0=(b.minLon+b.maxLon)/2,lat0=(b.minLat+b.maxLat)/2;const fn=([lon,lat])=>new THREE.Vector2((lon-lon0)*R*Math.PI/180*factor,-(lat-lat0)*R*Math.PI/180*factor);fn.invert=(x,z)=>[lon0+x/(R*Math.PI/180*factor),lat0-z/(R*Math.PI/180*factor)];fn.metric=(x,y)=>new THREE.Vector2((x-lon0*R*Math.PI/180)*factor,-(y-lat0*R*Math.PI/180)*factor);fn.factor=factor;fn.worldWidth=(b.maxLon-b.minLon)*R*Math.PI/180*factor;fn.worldDepth=(b.maxLat-b.minLat)*R*Math.PI/180*factor;fn.bounds=b;fn.originMetric={x:lon0*R*Math.PI/180,y:lat0*R*Math.PI/180};return fn}
 async function addSatelliteBasemap(){
- const R=6378137,pixel=5.63621607,width=2590,height=3240;
+ const pixel=5.63621607,width=2590,height=3240;
  const left=-10718.8318919650-pixel/2,top=9701.3928919650+pixel/2;
  const right=left+width*pixel,bottom=top-height*pixel;
  const toWorld=(x,y)=>new THREE.Vector2((x-project.originMetric.x)*project.factor,-(y-project.originMetric.y)*project.factor);
- const nw=toWorld(left,top),se=toWorld(right,bottom);
- const w=Math.abs(se.x-nw.x),d=Math.abs(se.y-nw.y),cx=(nw.x+se.x)/2,cz=(nw.y+se.y)/2;
  try{
   const texture=await new THREE.TextureLoader().loadAsync(BASEMAP_URL);
   texture.colorSpace=THREE.SRGBColorSpace;
   texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-  const material=new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,depthWrite:false});
-  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,d),material);
-  mesh.rotation.x=-Math.PI/2;mesh.position.set(cx,-.35,cz);mesh.renderOrder=0;mesh.userData.layer='basemap';
-  world.add(mesh);baseMapMesh=mesh;
-  status('Ingame-Kartenbild geladen');
+  baseMapTexture=texture;
+  baseMapBounds={left,top,right,bottom,toWorld};
+  status('Kartenbild geladen – verbinde es mit dem 3D-Gelände …');
  }catch(error){console.warn('Satelliten-Grundkarte konnte nicht geladen werden',error);$('info').textContent='Das Ingame-Kartenbild konnte nicht geladen werden. Die Vektorkarte bleibt verfügbar.'}
 }
 
@@ -48,6 +44,28 @@ function frameWorld(center,size){
  const distance=Math.max(vertical/(2*Math.tan(vFov/2)),Math.max(size.x,size.z)/(2*Math.tan(hFov/2)))*1.18;
  const direction=new THREE.Vector3(.28,.62,.68).normalize();
  controls.target.copy(center);camera.position.copy(center).addScaledVector(direction,distance);camera.near=Math.max(.1,distance/5000);camera.far=Math.max(6000,distance*5);camera.updateProjectionMatrix();controls.update();
+}
+function drapeSatelliteBasemap(){
+ if(!baseMapTexture||!baseMapBounds||!terrainGrid||!project)return;
+ if(baseMapMesh){world.remove(baseMapMesh);baseMapMesh.geometry.dispose();baseMapMesh.material.dispose();baseMapMesh=null}
+ const {left,top,right,bottom}=baseMapBounds,pixel=5.63621607;
+ const toWorld=(x,y)=>new THREE.Vector2((x-project.originMetric.x)*project.factor,-(y-project.originMetric.y)*project.factor);
+ const nw=toWorld(left,top),se=toWorld(right,bottom);
+ const minX=Math.max(-project.worldWidth/2,Math.min(nw.x,se.x)),maxX=Math.min(project.worldWidth/2,Math.max(nw.x,se.x));
+ const minZ=Math.max(-project.worldDepth/2,Math.min(nw.y,se.y)),maxZ=Math.min(project.worldDepth/2,Math.max(nw.y,se.y));
+ if(maxX<=minX||maxZ<=minZ)return;
+ const cols=120,rows=150,positions=[],uvs=[],indices=[];
+ for(let r=0;r<=rows;r++)for(let c=0;c<=cols;c++){
+  const x=minX+(maxX-minX)*c/cols,z=minZ+(maxZ-minZ)*r/rows;
+  const metricX=x/project.factor+project.originMetric.x,metricY=-z/project.factor+project.originMetric.y;
+  positions.push(x,sampleGround(x,z)+.08,z);
+  uvs.push((metricX-left)/(right-left),(top-metricY)/(top-bottom));
+ }
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const a=r*(cols+1)+c,b=a+1,d=(r+1)*(cols+1)+c,e=d+1;indices.push(a,d,b,b,d,e)}
+ const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geometry.setIndex(indices);geometry.computeVertexNormals();
+ const material=new THREE.MeshBasicMaterial({map:baseMapTexture,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+ baseMapMesh=new THREE.Mesh(geometry,material);baseMapMesh.userData.layer='basemap';baseMapMesh.renderOrder=0;world.add(baseMapMesh);
+ status('Satellitenbild liegt jetzt direkt auf dem 3D-Gelände');
 }
 function sampleGround(x,z){if(!terrainGrid)return 0;const {values,cols,rows}=terrainGrid,u=Math.max(0,Math.min(cols,(x/Math.max(1,project.worldWidth)+.5)*cols)),v=Math.max(0,Math.min(rows,(z/Math.max(1,project.worldDepth)+.5)*rows)),ix=Math.min(cols-1,Math.floor(u)),iz=Math.min(rows-1,Math.floor(v)),fx=u-ix,fz=v-iz,a=values[iz*(cols+1)+ix],b=values[iz*(cols+1)+ix+1],d=values[(iz+1)*(cols+1)+ix],e=values[(iz+1)*(cols+1)+ix+1];return (a*(1-fx)*(1-fz)+b*fx*(1-fz)+d*(1-fx)*fz+e*fx*fz)*project.factor}
 function drapeGeometry(geometry,offset=0){if(!geometry)return geometry;const p=geometry.getAttribute('position');for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,sampleGround(x,z)+p.getY(i)+offset)}p.needsUpdate=true;geometry.computeVertexNormals();return geometry}
@@ -158,7 +176,7 @@ async function loadTerrain(autoFrame=false){
   }
   for(let r=0;r<rows;r++)for(let col=0;col<cols;col++){const a=r*(cols+1)+col,b=a+1,d=(r+1)*(cols+1)+col,e=d+1;indices.push(a,d,b,b,d,e)}
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setIndex(indices);geometry.computeVertexNormals();
-  terrainGrid={values:ground,cols,rows};for(const group of Object.values(layerObjects))group.traverse(obj=>{if(obj.geometry)drapeGeometry(obj.geometry)});terrainMesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.98,side:THREE.DoubleSide,flatShading:false}));terrainMesh.userData.layer='terrain';terrainMesh.frustumCulled=true;world.add(terrainMesh);
+  terrainGrid={values:ground,cols,rows};drapeSatelliteBasemap();for(const group of Object.values(layerObjects))group.traverse(obj=>{if(obj.geometry)drapeGeometry(obj.geometry)});terrainMesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.98,side:THREE.DoubleSide,flatShading:false}));terrainMesh.userData.layer='terrain';terrainMesh.frustumCulled=true;world.add(terrainMesh);
   dem.values=null;$('layer-terrain').checked=true;applyLayers();drawPins();if(autoFrame){const box=new THREE.Box3().setFromObject(world);frameWorld(box.getCenter(new THREE.Vector3()),box.getSize(new THREE.Vector3()))}status('16-Bit-Gelände geladen');$('loading').querySelector('b').textContent='Leonida-3D-Karte bereit';$('loading').querySelector('small').textContent='Ein Finger: drehen · zwei Finger: zoomen und verschieben.';
   let min=Infinity,max=-Infinity;for(const value of elevations){if(value<min)min=value;if(value>max)max=value}$('info').textContent+=' · Echtes 16-Bit-DEM: '+dem.width+' × '+dem.height+' Pixel; gerendert mit '+cols+' × '+rows+' Geländezellen; Höhenbereich '+Math.round(min)+' bis '+Math.round(max)+' m. Meerestiefen und Küstenbereiche sind im Relief farblich abgestuft.';
  }catch(e){console.error(e);status('Gelände nicht geladen');$('info').textContent='Das 16-Bit-Höhenmodell konnte nicht geladen werden: '+e.message}
