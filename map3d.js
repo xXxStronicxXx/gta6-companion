@@ -21,7 +21,7 @@ const safePins=()=>{try{return JSON.parse(localStorage.getItem('gta6-map3d-pins'
 function status(s){$('state').textContent=s}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function scanCoords(c,b){if(Array.isArray(c)&&typeof c[0]==='number'&&typeof c[1]==='number'){b.minLon=Math.min(b.minLon,c[0]);b.maxLon=Math.max(b.maxLon,c[0]);b.minLat=Math.min(b.minLat,c[1]);b.maxLat=Math.max(b.maxLat,c[1]);return}if(Array.isArray(c))for(const x of c)scanCoords(x,b)}
-function projectFactory(b){const mid=(b.minLat+b.maxLat)/2,sx=111320*Math.cos(mid*Math.PI/180),sz=111320,span=Math.max((b.maxLon-b.minLon)*sx,(b.maxLat-b.minLat)*sz),factor=1200/span,lon0=(b.minLon+b.maxLon)/2,lat0=(b.minLat+b.maxLat)/2;const fn=([lon,lat])=>new THREE.Vector2((lon-lon0)*sx*factor,-(lat-lat0)*sz*factor);fn.invert=(x,z)=>[lon0+x/(sx*factor),lat0-z/(sz*factor)];fn.metric=(x,y)=>new THREE.Vector2((x-lon0*111319.49079327358)*factor,-(y-lat0*111319.49079327358)*factor);fn.factor=factor;fn.worldWidth=(b.maxLon-b.minLon)*sx*factor;fn.worldDepth=(b.maxLat-b.minLat)*sz*factor;fn.bounds=b;return fn}
+function projectFactory(b){const R=6378137,span=Math.max((b.maxLon-b.minLon)*R*Math.PI/180,(b.maxLat-b.minLat)*R*Math.PI/180),factor=1200/span,lon0=(b.minLon+b.maxLon)/2,lat0=(b.minLat+b.maxLat)/2;const fn=([lon,lat])=>new THREE.Vector2((lon-lon0)*R*Math.PI/180*factor,-(lat-lat0)*R*Math.PI/180*factor);fn.invert=(x,z)=>[lon0+x/(R*Math.PI/180*factor),lat0-z/(R*Math.PI/180*factor)];fn.metric=(x,y)=>new THREE.Vector2((x-lon0*R*Math.PI/180)*factor,-(y-lat0*R*Math.PI/180)*factor);fn.factor=factor;fn.worldWidth=(b.maxLon-b.minLon)*R*Math.PI/180*factor;fn.worldDepth=(b.maxLat-b.minLat)*R*Math.PI/180*factor;fn.bounds=b;fn.originMetric={x:lon0*R*Math.PI/180,y:lat0*R*Math.PI/180};return fn}
 async function addSatelliteBasemap(){
  const R=6378137,pixel=5.63621607,width=2590,height=3240;
  const left=-10718.8318919650-pixel/2,top=9701.3928919650+pixel/2;
@@ -112,9 +112,12 @@ async function loadTerrain(){
   const response=await fetch(DEM_URL,{cache:'force-cache'});if(!response.ok)throw new Error('Höhenmodell antwortet mit HTTP '+response.status);
   const dem=await decodeGray16PNG(await response.arrayBuffer());
   const cols=320,rows=400,positions=[],indices=[],colors=[],elevations=[],ground=[];
+  const demPixel=12.0165,demX0=-13318.10,demY0=11265.42;
+  const sampleDEM=(x,y)=>{const gx=Math.max(0,Math.min(dem.width-1,(x-demX0)/demPixel)),gy=Math.max(0,Math.min(dem.height-1,(demY0-y)/demPixel)),x0=Math.floor(gx),y0=Math.floor(gy),x1=Math.min(dem.width-1,x0+1),y1=Math.min(dem.height-1,y0+1),fx=gx-x0,fy=gy-y0,a=dem.values[y0*dem.width+x0],b=dem.values[y0*dem.width+x1],c=dem.values[y1*dem.width+x0],d=dem.values[y1*dem.width+x1];return (a*(1-fx)*(1-fy)+b*fx*(1-fy)+c*(1-fx)*fy+d*fx*fy)};
   for(let r=0;r<=rows;r++)for(let col=0;col<=cols;col++){
-   const ix=Math.round(col/cols*(dem.width-1)),iy=Math.round(r/rows*(dem.height-1));
-   const raw=dem.values[iy*dem.width+ix],elevation=(raw-28150)/46.51,localX=(col/cols-.5)*project.worldWidth,localZ=(r/rows-.5)*project.worldDepth;
+   const localX=(col/cols-.5)*project.worldWidth,localZ=(r/rows-.5)*project.worldDepth;
+   const metricX=localX/project.factor+project.originMetric.x,metricY=-localZ/project.factor+project.originMetric.y;
+   const raw=sampleDEM(metricX,metricY),elevation=(raw-28150)/46.51;
    positions.push(localX,elevation*project.factor,localZ);elevations.push(elevation);ground.push(elevation);
    let color,shade;
    if(elevation< -250){color=[.012,.055,.16];shade=.9}
