@@ -4,7 +4,7 @@ import { mergeGeometries } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/exam
 
 const DATA_URL='https://opengtamap.org/db/latest/leonida.geojson.gz';
 const DEM_URL='https://raw.githubusercontent.com/wpenistone/leonida_gis/master/rasters/heightmap_16bit.png';
-const BASEMAP_URL='https://raw.githubusercontent.com/wpenistone/leonida_gis/main/rasters/background_map.png';
+const BASEMAP_URL='https://raw.githubusercontent.com/wpenistone/leonida_gis/master/rasters/background_map.png';
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x101820);scene.fog=new THREE.Fog(0x101820,650,2200);
 const camera=new THREE.PerspectiveCamera(48,1,.1,6000);camera.position.set(0,420,620);
