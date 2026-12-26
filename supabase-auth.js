@@ -116,6 +116,12 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     document.body.classList.toggle("ky-guest", !user);
     $("kyAuthLogout").hidden = !user;
     const profileName = user?.user_metadata?.display_name || (user?.email ? user.email.split("@")[0] : "Gast");
+    const avatar = document.querySelector("#profile .ky-profile-avatar");
+    if (avatar) {
+      const initials = profileName.trim().split(/\\s+/).filter(Boolean).slice(0, 2).map(part => Array.from(part)[0] || "").join("").toLocaleUpperCase("de-DE");
+      avatar.textContent = initials || "G";
+      avatar.setAttribute("aria-label", "Profilbild für " + profileName);
+    }
     const welcome = document.querySelector(".ky-welcome-copy h1");
     const profileTitle = document.querySelector("#profile .ky-profile-cover h2");
     const profileMeta = document.querySelector("#profile .ky-profile-cover p");
