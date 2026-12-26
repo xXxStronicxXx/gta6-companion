@@ -63,6 +63,16 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   $("kyAuthLogout").addEventListener("click", async () => {
     const { error } = await supabase.auth.signOut(); status(error ? error.message : "Du bist abgemeldet.");
   });
+  document.getElementById("kyProfileAccount")?.addEventListener("click", () => {
+    panel.hidden = false;
+    status("Hier verwaltest du deine Anmeldung und Kontosicherheit.");
+  });
+  document.getElementById("kyProfileLogout")?.addEventListener("click", async () => {
+    panel.hidden = false;
+    status("Abmeldung läuft …");
+    const { error } = await supabase.auth.signOut();
+    status(error ? "Abmeldung fehlgeschlagen: " + error.message : "Du bist jetzt abgemeldet.");
+  });
   const render = session => {
     window.KYREN361_GUEST = !session?.user;
     const user = session?.user;
