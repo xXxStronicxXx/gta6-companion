@@ -26,7 +26,7 @@ async function addSatelliteBasemap(){
  const R=6378137,pixel=5.63621607,width=2590,height=3240;
  const left=-10718.8318919650-pixel/2,top=9701.3928919650+pixel/2;
  const right=left+width*pixel,bottom=top-height*pixel;
- const toWorld=(x,y)=>project([x/R*180/Math.PI,y/R*180/Math.PI]);
+ const toWorld=(x,y)=>new THREE.Vector2((x-project.originMetric.x)*project.factor,-(y-project.originMetric.y)*project.factor);
  const nw=toWorld(left,top),se=toWorld(right,bottom);
  const w=Math.abs(se.x-nw.x),d=Math.abs(se.y-nw.y),cx=(nw.x+se.x)/2,cz=(nw.y+se.y)/2;
  try{
