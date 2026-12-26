@@ -38,6 +38,22 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   const email = () => $("kyAuthEmail").value.trim();
   const password = () => $("kyAuthPassword").value;
   const displayName = () => $("kyAuthName").value.trim().slice(0, 32);
+  const setBusy = busy => {
+    $("kyAuthLogin").disabled = busy;
+    $("kyAuthSignup").disabled = busy;
+    $("kyAuthLogin").textContent = busy ? "Bitte warten …" : "Anmelden";
+    $("kyAuthSignup").textContent = busy ? "Bitte warten …" : "Konto erstellen";
+  };
+  const authError = error => {
+    const message = error?.message || "Unbekannter Fehler.";
+    const lower = message.toLowerCase();
+    if (lower.includes("invalid login credentials")) return "E-Mail-Adresse oder Passwort ist nicht richtig.";
+    if (lower.includes("email not confirmed")) return "Bitte bestätige zuerst deine E-Mail-Adresse.";
+    if (lower.includes("user already registered")) return "Für diese E-Mail-Adresse besteht bereits ein Konto. Bitte anmelden.";
+    if (lower.includes("password should be at least")) return "Das Passwort muss mindestens 8 Zeichen lang sein.";
+    if (lower.includes("rate limit")) return "Zu viele Versuche. Bitte warte kurz und versuche es erneut.";
+    return message;
+  };
   const openPanel = message => {
     panel.hidden = false;
     if (message) status(message);
@@ -60,15 +76,27 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   });
   $("kyAuthLogin").addEventListener("click", async () => {
     if (!email() || !password()) return status("Bitte E-Mail und Passwort eingeben.");
+    setBusy(true);
     status("Anmeldung läuft …");
-    const { error } = await supabase.auth.signInWithPassword({ email: email(), password: password() });
-    status(error ? error.message : "Erfolgreich angemeldet."); if (!error) { window.KYREN361_GUEST=false; document.body.classList.remove("ky-guest"); }
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email: email(), password: password() });
+      status(error ? authError(error) : "Erfolgreich angemeldet.");
+      if (!error) { window.KYREN361_GUEST=false; document.body.classList.remove("ky-guest"); }
+    } catch (error) {
+      status("Verbindung fehlgeschlagen. Bitte prüfe deine Internetverbindung.");
+    } finally { setBusy(false); }
   });
   $("kyAuthSignup").addEventListener("click", async () => {
     if (!email() || password().length < 8) return status("Bitte E-Mail und ein Passwort mit mindestens 8 Zeichen eingeben.");
+    setBusy(true);
     status("Konto wird erstellt …");
-    const { data, error } = await supabase.auth.signUp({ email: email(), password: password(), options: { data: { display_name: displayName() || email().split("@")[0] } } });
-    status(error ? error.message : (data.session ? "Konto erstellt und angemeldet." : "Konto erstellt. Bitte bestätige deine E-Mail-Adresse.")); if (data.session) { window.KYREN361_GUEST=false; document.body.classList.remove("ky-guest"); }
+    try {
+      const { data, error } = await supabase.auth.signUp({ email: email(), password: password(), options: { data: { display_name: displayName() || email().split("@")[0] } } });
+      status(error ? authError(error) : (data.session ? "Konto erstellt und angemeldet." : "Konto erstellt. Bitte bestätige deine E-Mail-Adresse."));
+      if (data.session) { window.KYREN361_GUEST=false; document.body.classList.remove("ky-guest"); }
+    } catch (error) {
+      status("Verbindung fehlgeschlagen. Bitte prüfe deine Internetverbindung.");
+    } finally { setBusy(false); }
   });
   $("kyAuthLogout").addEventListener("click", async () => {
     const { error } = await supabase.auth.signOut(); status(error ? error.message : "Du bist abgemeldet.");
