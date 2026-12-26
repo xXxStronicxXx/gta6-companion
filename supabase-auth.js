@@ -26,6 +26,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     <button id="kyAuthClose" type="button" aria-label="Schließen">Schließen</button>
     <h2 id="kyAuthTitle">KYREN361 Konto</h2>
     <p class="muted">Melde dich an oder erstelle ein Konto für deine persönlichen Companion-Daten.</p>
+    <label for="kyAuthName">Spielername (optional)</label><input id="kyAuthName" type="text" autocomplete="nickname" maxlength="32" placeholder="Dein Name im Companion">
     <label for="kyAuthEmail">E-Mail</label><input id="kyAuthEmail" type="email" autocomplete="email" placeholder="name@example.com">
     <label for="kyAuthPassword">Passwort</label><input id="kyAuthPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Mindestens 8 Zeichen">
     <div class="btnrow"><button id="kyAuthLogin" class="gold" type="button">Anmelden</button><button id="kyAuthSignup" type="button">Konto erstellen</button></div>
@@ -57,7 +58,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
   $("kyAuthSignup").addEventListener("click", async () => {
     if (!email() || password().length < 8) return status("Bitte E-Mail und ein Passwort mit mindestens 8 Zeichen eingeben.");
     status("Konto wird erstellt …");
-    const { data, error } = await supabase.auth.signUp({ email: email(), password: password() });
+    const { data, error } = await supabase.auth.signUp({ email: email(), password: password(), options: { data: { display_name: displayName() || email().split("@")[0] } } });
     status(error ? error.message : (data.session ? "Konto erstellt und angemeldet." : "Konto erstellt. Bitte bestätige deine E-Mail-Adresse.")); if (data.session) { window.KYREN361_GUEST=false; document.body.classList.remove("ky-guest"); }
   });
   $("kyAuthLogout").addEventListener("click", async () => {
