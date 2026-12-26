@@ -154,7 +154,7 @@ async function loadTerrain(autoFrame=false){
   const dem=await decodeGray16PNG(await response.arrayBuffer());
   const cols=320,rows=400,positions=[],indices=[],colors=[],elevations=[],ground=[];
   const demPixel=12.0165,demX0=-13318.10,demY0=11265.42;
-  const sampleDEM=(x,y)=>{const gx=Math.max(0,Math.min(dem.width-1,(x-demX0)/demPixel)),gy=Math.max(0,Math.min(dem.height-1,(demY0-y)/demPixel)),x0=Math.floor(gx),y0=Math.floor(gy),x1=Math.min(dem.width-1,x0+1),y1=Math.min(dem.height-1,y0+1),fx=gx-x0,fy=gy-y0,a=dem.values[y0*dem.width+x0],b=dem.values[y0*dem.width+x1],c=dem.values[y1*dem.width+x0],d=dem.values[y1*dem.width+x1];return (a*(1-fx)*(1-fy)+b*fx*(1-fy)+c*(1-fx)*fy+d*fx*fy)};
+  const sampleDEM=(x,y)=>{const gx=(x-demX0)/demPixel,gy=(demY0-y)/demPixel,x0=Math.floor(gx),y0=Math.floor(gy),fx=gx-x0,fy=gy-y0,at=(ix,iy)=>ix<0||iy<0||ix>=dem.width||iy>=dem.height?28150:dem.values[iy*dem.width+ix],a=at(x0,y0),b=at(x0+1,y0),c=at(x0,y0+1),d=at(x0+1,y0+1);return a*(1-fx)*(1-fy)+b*fx*(1-fy)+c*(1-fx)*fy+d*fx*fy};
   for(let r=0;r<=rows;r++)for(let col=0;col<=cols;col++){
    const localX=(col/cols-.5)*project.worldWidth,localZ=(r/rows-.5)*project.worldDepth;
    const metricX=localX/project.factor+project.originMetric.x,metricY=-localZ/project.factor+project.originMetric.y;
