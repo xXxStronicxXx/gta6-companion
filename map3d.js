@@ -59,6 +59,39 @@ function drapeSatelliteBasemap(){
  status('Satellitenbild liegt jetzt direkt auf dem 3D-Gelände');
 }
 function sampleGround(x,z){if(!terrainGrid)return 0;const {values,cols,rows}=terrainGrid,u=Math.max(0,Math.min(cols,(x/Math.max(1,project.worldWidth)+.5)*cols)),v=Math.max(0,Math.min(rows,(z/Math.max(1,project.worldDepth)+.5)*rows)),ix=Math.min(cols-1,Math.floor(u)),iz=Math.min(rows-1,Math.floor(v)),fx=u-ix,fz=v-iz,a=values[iz*(cols+1)+ix],b=values[iz*(cols+1)+ix+1],d=values[(iz+1)*(cols+1)+ix],e=values[(iz+1)*(cols+1)+ix+1];return (a*(1-fx)*(1-fz)+b*fx*(1-fz)+d*(1-fx)*fz+e*fx*fz)*project.factor}
+function addSeaSurface(){
+ if(!terrainGrid||!project)return;
+ const {values,cols,rows}=terrainGrid,positions=[];
+ const threshold=.25,seaY=.10*project.factor;
+ const point=(col,row)=>({x:(col/cols-.5)*project.worldWidth,z:(row/rows-.5)*project.worldDepth,h:values[row*(cols+1)+col]});
+ const clipTriangle=triangle=>{
+  let polygon=triangle;
+  const clipped=[];
+  for(let i=0;i<polygon.length;i++){
+   const current=polygon[i],previous=polygon[(i+polygon.length-1)%polygon.length];
+   const currentInside=current.h<=threshold,previousInside=previous.h<=threshold;
+   if(currentInside!==previousInside){
+    const t=(threshold-previous.h)/(current.h-previous.h);
+    clipped.push({x:previous.x+(current.x-previous.x)*t,z:previous.z+(current.z-previous.z)*t,h:threshold});
+   }
+   if(currentInside)clipped.push(current);
+  }
+  if(clipped.length<3)return;
+  for(let i=1;i<clipped.length-1;i++)for(const p of [clipped[0],clipped[i],clipped[i+1]])positions.push(p.x,seaY,p.z);
+ };
+ for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+  const a=point(col,row),b=point(col+1,row),d=point(col,row+1),e=point(col+1,row+1);
+  clipTriangle([a,d,b]);clipTriangle([b,d,e]);
+ }
+ if(!positions.length)return;
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ geometry.computeVertexNormals();
+ let group=layerObjects.water;
+ if(!group){group=new THREE.Group();group.userData.layer='water';world.add(group);layerObjects.water=group}
+ const material=new THREE.MeshBasicMaterial({color:0x147fa4,transparent:true,opacity:.96,depthWrite:false,side:THREE.DoubleSide});
+ const sea=new THREE.Mesh(geometry,material);sea.renderOrder=2;sea.userData.layer='water';group.add(sea);
+}
 function drapeGeometry(geometry,offset=0){if(!geometry)return geometry;const p=geometry.getAttribute('position');for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,sampleGround(x,z)+p.getY(i)+offset)}p.needsUpdate=true;geometry.computeVertexNormals();return geometry}
 function polygonGeometry(rings,height=0){if(!rings?.length)return null;const shape=new THREE.Shape();rings[0].forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();for(const ring of rings.slice(1)){const p=new THREE.Path();ring.forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y));p.closePath();shape.holes.push(p)}const g=height>0?new THREE.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false,curveSegments:1}):new THREE.ShapeGeometry(shape);g.rotateX(-Math.PI/2);return drapeGeometry(g,height>0?0.35:0.18)}
 function addGeometry(target,g){if(g){g.computeVertexNormals();target.push(g)}}
@@ -158,7 +191,7 @@ async function loadTerrain(autoFrame=false){
   }
   for(let r=0;r<rows;r++)for(let col=0;col<cols;col++){const a=r*(cols+1)+col,b=a+1,d=(r+1)*(cols+1)+col,e=d+1;indices.push(a,d,b,b,d,e)}
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setIndex(indices);geometry.computeVertexNormals();
-  terrainGrid={values:ground,cols,rows};drapeSatelliteBasemap();for(const group of Object.values(layerObjects))group.traverse(obj=>{if(obj.geometry)drapeGeometry(obj.geometry)});terrainMesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.98,side:THREE.DoubleSide,flatShading:false}));terrainMesh.userData.layer='terrain';terrainMesh.frustumCulled=true;world.add(terrainMesh);
+  terrainGrid={values:ground,cols,rows};addSeaSurface();drapeSatelliteBasemap();for(const group of Object.values(layerObjects))group.traverse(obj=>{if(obj.geometry)drapeGeometry(obj.geometry)});terrainMesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.98,side:THREE.DoubleSide,flatShading:false}));terrainMesh.userData.layer='terrain';terrainMesh.frustumCulled=true;world.add(terrainMesh);
   dem.values=null;$('layer-terrain').checked=true;applyLayers();drawPins();if(autoFrame){const box=new THREE.Box3().setFromObject(world);frameWorld(box.getCenter(new THREE.Vector3()),box.getSize(new THREE.Vector3()))}status('16-Bit-Gelände geladen');$('loading').classList.remove('map-loading','map-error');$('loading').classList.add('hidden');$('loading').querySelector('b').textContent='Leonida-3D-Karte bereit';$('loading').querySelector('small').textContent='Ein Finger: drehen · zwei Finger: zoomen und verschieben.';
   let min=Infinity,max=-Infinity;for(const value of elevations){if(value<min)min=value;if(value>max)max=value}$('info').textContent+=' · Echtes 16-Bit-DEM: '+dem.width+' × '+dem.height+' Pixel; gerendert mit '+cols+' × '+rows+' Geländezellen; Höhenbereich '+Math.round(min)+' bis '+Math.round(max)+' m. Unterwasser-Tiefen sind auf Meereshöhe abgeflacht, damit keine künstlichen Steilwände an Küsten und Kartenrändern entstehen.';
  }catch(e){console.error(e);status('Gelände nicht geladen');$('loading').classList.remove('map-loading','hidden');$('loading').classList.add('map-error');$('loading').querySelector('b').textContent='Gelände konnte nicht geladen werden';$('loading').querySelector('small').textContent=e.message;$('info').textContent='Das 16-Bit-Höhenmodell konnte nicht geladen werden: '+e.message}
