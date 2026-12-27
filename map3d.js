@@ -103,7 +103,7 @@ async function buildWorld(){
 for(const k of Object.keys(groups)){
   const positions=groups[k];if(!positions.length)continue;
   const isRoad=k.startsWith('road_'),widths={motorway:2.8,trunk:2.3,primary:1.9,secondary:1.45,tertiary:1.1,unclassified:.9,residential:.72,living_street:.68,service:.55,track:.62,pedestrian:.58,footway:.42,cycleway:.48};
-  const width=isRoad?(widths[k.slice(5)]||.65):k==='rail'?.72:k==='waterway'?1.1:.6;
+  const width=isRoad?Math.max(.62,(widths[k.slice(5)]||.65)*1.18):k==='rail'?.9:k==='waterway'?1.65:.6;
   const makeRibbon=(w,extend)=>{const verts=[];for(let i=0;i+5<positions.length;i+=6){
    const ax=positions[i],ay=positions[i+1]+.18,az=positions[i+2],bx=positions[i+3],by=positions[i+4]+.18,bz=positions[i+5],dx=bx-ax,dz=bz-az,len=Math.hypot(dx,dz);if(len<.0001)continue;
    const ux=dx/len,uz=dz/len,half=w/2,ex=Math.min(len*.45,extend);
@@ -111,7 +111,7 @@ for(const k of Object.keys(groups)){
    verts.push(sx+ox,ay,sz+oz,sx-ox,ay,sz-oz,tx+ox,by,tz+oz,tx+ox,by,tz+oz,sx-ox,ay,sz-oz,tx-ox,by,tz-oz);
   }const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.computeVertexNormals();return geo};
   const group=layerObjects[k]||new THREE.Group();if(!layerObjects[k]){group.userData.layer=k;world.add(group);layerObjects[k]=group}
-  if(isRoad){const casing=new THREE.Mesh(makeRibbon(width+.58,width*.72),new THREE.MeshBasicMaterial({color:0x26323a,transparent:true,opacity:.9,depthWrite:false,side:THREE.DoubleSide}));casing.renderOrder=3;group.add(casing)}
+  if(isRoad){const casing=new THREE.Mesh(makeRibbon(width+.72,width*.9),new THREE.MeshBasicMaterial({color:0x202c34,transparent:true,opacity:.96,depthWrite:false,side:THREE.DoubleSide}));casing.renderOrder=3;group.add(casing)}
   const source=mats[k],material=new THREE.MeshBasicMaterial({color:source.color,transparent:true,opacity:k==='rail'?.98:k==='waterway'?.94:.98,depthWrite:false,side:THREE.DoubleSide});
   const ribbon=new THREE.Mesh(makeRibbon(width,isRoad?width*.55:width*.25),material);ribbon.renderOrder=isRoad?4:3;group.add(ribbon);
  }
