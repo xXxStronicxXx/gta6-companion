@@ -960,7 +960,7 @@ render();
 })();
 </script>
 
-<script type="module" src="./map3d.js?v=63"></script>
+<script type="module" src="./map3d.js?v=64"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
@@ -1056,7 +1056,39 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 document.getElementById('kyHeaderAccount')?.addEventListener('click',()=>document.getElementById('kyAuthButton')?.click());
 </script>
 <script>
-/* Automatischer Kartenstart beim ersten Öffnen des Kartenbereichs */
-(()=>{let requested=false;const startMap=()=>{const map=document.getElementById('map');if(!map||map.classList.contains('hidden')||requested)return;requested=true;const go=()=>{if(window.KYREN361LoadMap)window.KYREN361LoadMap();else if(!window.__kyMapWait){window.__kyMapWait=true;setTimeout(()=>{window.__kyMapWait=false;go()},350)}};go()};document.addEventListener('click',e=>{if(e.target.closest('[data-tab="map"]'))setTimeout(startMap,80)},true);const mo=new MutationObserver(startMap);const map=document.getElementById('map');if(map)mo.observe(map,{attributes:true,attributeFilter:['class']});})();
+/* Zuverlässiger Kartenstart: begrenztes Warten auf das 3D-Modul und erneuter Versuch nach Fehlern. */
+(()=>{
+ let waiting=false;
+ const startMap=()=>{
+  const map=document.getElementById('map');
+  if(!map||map.classList.contains('hidden')||waiting)return;
+  waiting=true;
+  const started=Date.now();
+  const go=()=>{
+   if(typeof window.KYREN361LoadMap==='function'){
+    waiting=false;
+    try{window.KYREN361LoadMap()}catch(err){
+     const state=document.getElementById('state');
+     const info=document.getElementById('info');
+     if(state)state.textContent='3D-Kartenmodul konnte nicht gestartet werden';
+     if(info)info.textContent=err?.message||'Bitte Internetverbindung prüfen und Karte erneut öffnen.';
+    }
+    return;
+   }
+   if(Date.now()-started<15000){setTimeout(go,250);return}
+   waiting=false;
+   const state=document.getElementById('state');
+   const info=document.getElementById('info');
+   if(state)state.textContent='3D-Kartenmodul nicht erreichbar';
+   if(info)info.textContent='Das Kartenmodul wurde nicht geladen. Bitte Internetverbindung prüfen und den Kartenbereich erneut öffnen.';
+  };
+  go();
+ };
+ document.addEventListener('click',e=>{
+  if(e.target.closest('[data-tab="map"]'))setTimeout(startMap,80);
+ },true);
+ const map=document.getElementById('map');
+ if(map)new MutationObserver(startMap).observe(map,{attributes:true,attributeFilter:['class']});
+})();
 </script>
 </body></html>
