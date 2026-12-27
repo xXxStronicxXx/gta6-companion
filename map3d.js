@@ -151,19 +151,10 @@ async function loadTerrain(autoFrame=false){
    const metricX=localX/project.factor+project.originMetric.x,metricY=-localZ/project.factor+project.originMetric.y;
    const raw=sampleDEM(metricX,metricY),elevation=Math.max(-35,(raw-28150)/46.51);
    positions.push(localX,elevation*project.factor,localZ);elevations.push(elevation);ground.push(elevation);
-   let color,shade;
-   if(elevation< -25){color=[.018,.085,.19];shade=.94}
-   else if(elevation< -10){color=[.025,.16,.28];shade=.97}
-   else if(elevation<0){color=[.035,.25,.35];shade=1}
-   else if(elevation<2){color=[.76,.70,.53];shade=1}
-   else if(elevation<12){color=[.43,.56,.34];shade=1}
-   else if(elevation<20){color=[.40,.53,.33];shade=1}
-   else if(elevation<60){color=[.34,.49,.29];shade=1}
-   else if(elevation<150){color=[.27,.42,.27];shade=1}
-   else if(elevation<350){color=[.42,.40,.31];shade=1}
-   else if(elevation<600){color=[.56,.51,.41];shade=1}
-   else{color=[.76,.73,.67];shade=1}
-   colors.push(color[0]*shade,color[1]*shade,color[2]*shade);
+   const ramp=[[-35,[.018,.085,.19]],[-10,[.025,.16,.28]],[0,[.035,.25,.35]],[1,[.76,.70,.53]],[8,[.48,.58,.36]],[20,[.40,.53,.33]],[60,[.34,.49,.29]],[150,[.27,.42,.27]],[350,[.42,.40,.31]],[600,[.56,.51,.41]],[900,[.76,.73,.67]]];
+   let color=ramp[ramp.length-1][1];
+   for(let j=0;j<ramp.length-1;j++){const [h0,c0]=ramp[j],[h1,c1]=ramp[j+1];if(elevation<=h1){const t=Math.max(0,Math.min(1,(elevation-h0)/(h1-h0)));const smooth=t*t*(3-2*t);color=c0.map((v,k)=>v+(c1[k]-v)*smooth);break}}
+   colors.push(color[0],color[1],color[2]);
   }
   for(let r=0;r<rows;r++)for(let col=0;col<cols;col++){const a=r*(cols+1)+col,b=a+1,d=(r+1)*(cols+1)+col,e=d+1;indices.push(a,d,b,b,d,e)}
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setIndex(indices);geometry.computeVertexNormals();
