@@ -4,7 +4,7 @@ import { mergeGeometries } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/exam
 
 const DATA_URL='https://opengtamap.org/db/latest/leonida.geojson.gz';
 const DEM_URL='https://raw.githubusercontent.com/wpenistone/leonida_gis/master/rasters/heightmap_16bit.png';
-const BASEMAP_URL='https://raw.githubusercontent.com/wpenistone/leonida_gis/master/rasters/background_map.png';
+const BASEMAP_URL=null; // Eingebrannte Fremdschriftzüge: Rasterkarte deaktiviert, bis eine saubere Quelle vorliegt.
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x101820);scene.fog=new THREE.Fog(0x101820,650,2200);
 const camera=new THREE.PerspectiveCamera(48,1,.1,6000);camera.position.set(0,420,620);
@@ -23,18 +23,9 @@ function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function scanCoords(c,b){if(Array.isArray(c)&&typeof c[0]==='number'&&typeof c[1]==='number'){b.minLon=Math.min(b.minLon,c[0]);b.maxLon=Math.max(b.maxLon,c[0]);b.minLat=Math.min(b.minLat,c[1]);b.maxLat=Math.max(b.maxLat,c[1]);return}if(Array.isArray(c))for(const x of c)scanCoords(x,b)}
 function projectFactory(b){const R=6378137,span=Math.max((b.maxLon-b.minLon)*R*Math.PI/180,(b.maxLat-b.minLat)*R*Math.PI/180),factor=1200/span,lon0=(b.minLon+b.maxLon)/2,lat0=(b.minLat+b.maxLat)/2;const fn=([lon,lat])=>new THREE.Vector2((lon-lon0)*R*Math.PI/180*factor,-(lat-lat0)*R*Math.PI/180*factor);fn.invert=(x,z)=>[lon0+x/(R*Math.PI/180*factor),lat0-z/(R*Math.PI/180*factor)];fn.metric=(x,y)=>new THREE.Vector2((x-lon0*R*Math.PI/180)*factor,-(y-lat0*R*Math.PI/180)*factor);fn.factor=factor;fn.worldWidth=(b.maxLon-b.minLon)*R*Math.PI/180*factor;fn.worldDepth=(b.maxLat-b.minLat)*R*Math.PI/180*factor;fn.bounds=b;fn.originMetric={x:lon0*R*Math.PI/180,y:lat0*R*Math.PI/180};return fn}
 async function addSatelliteBasemap(){
- const pixel=5.63621607,width=2590,height=3240;
- const left=-10718.8318919650-pixel/2,top=9701.3928919650+pixel/2;
- const right=left+width*pixel,bottom=top-height*pixel;
- const toWorld=(x,y)=>new THREE.Vector2((x-project.originMetric.x)*project.factor,-(y-project.originMetric.y)*project.factor);
- try{
-  const texture=await new THREE.TextureLoader().loadAsync(BASEMAP_URL);
-  texture.colorSpace=THREE.SRGBColorSpace;
-  texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-  baseMapTexture=texture;
-  baseMapBounds={left,top,right,bottom,toWorld};
-  status('Kartenbild geladen – verbinde es mit dem 3D-Gelände …');
- }catch(error){console.warn('Satelliten-Grundkarte konnte nicht geladen werden',error);$('info').textContent='Das Ingame-Kartenbild konnte nicht geladen werden. Die Vektorkarte bleibt verfügbar.'}
+ baseMapTexture=null;baseMapBounds=null;
+ status('Saubere Vektorkarte wird aufgebaut');
+ $('info').textContent='Beschriftete Raster-Grundkarte deaktiviert: Ortsnamen und Werbeeinblendungen waren fest ins Bild eingebrannt. Die Karte nutzt jetzt ausschließlich Geländemodell und getrennte Vektorebenen.';
 }
 
 function frameWorld(center,size){
