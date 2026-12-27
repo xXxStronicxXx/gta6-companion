@@ -9,7 +9,7 @@ const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x101820);scene.fog=new THREE.Fog(0x101820,650,2200);
 const camera=new THREE.PerspectiveCamera(48,1,.1,6000);camera.position.set(0,420,620);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;$('viewport').appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);let saved3DView=null;controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=1.18;controls.minPolarAngle=.12;controls.minDistance=18;controls.maxDistance=5000;controls.target.set(0,0,0);
+const controls=new OrbitControls(camera,renderer.domElement);let saved3DView=null;controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=1.02;controls.minPolarAngle=.20;controls.minDistance=18;controls.maxDistance=5000;controls.target.set(0,0,0);
 scene.add(new THREE.HemisphereLight(0xb9d7e8,0x26312b,1.35));const sun=new THREE.DirectionalLight(0xffe2b2,1.35);sun.position.set(-300,600,250);scene.add(sun);
 const world=new THREE.Group();scene.add(world);const pinGroup=new THREE.Group();scene.add(pinGroup);const placeLabelGroup=new THREE.Group();scene.add(placeLabelGroup);
 const roadColors={motorway:0xf2b65d,trunk:0xe4a36a,primary:0xd9c18c,secondary:0xbeb7a2,tertiary:0x9ca6a3,unclassified:0x89979a,residential:0x788890,living_street:0x788890,service:0x647780,track:0x849b78,pedestrian:0xb2a58c,footway:0x8ca78a,cycleway:0x77a9a0};
