@@ -515,7 +515,21 @@ html{min-height:100%;background:#090a0f}body{min-height:100svh;padding-top:env(s
 #map .ky-map-legend .ky-legend-water{background:#4d9bb5}
 #map .ky-map-legend .ky-legend-poi{flex-basis:7px;width:7px;height:7px;border-radius:50%;background:#f0bd62}
 </style>
-</head><body class="ky-booting"><section id="kyStartup" aria-label="KYREN361 Startbildschirm">
+<style id="ky-map-polish-v62">
+#map .ky-map-legend{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:9px 16px!important;padding:12px 14px!important;margin:10px 0 14px!important;border:1px solid #3b5964!important;border-radius:14px!important;background:linear-gradient(135deg,#171d24,#10171d)!important;color:#d0d7dc!important;font-size:12px!important;line-height:1.45!important}
+#map .ky-map-legend span{display:inline-flex!important;align-items:center!important;gap:7px!important;white-space:nowrap!important}
+#map .ky-map-legend i{display:inline-block!important;flex:0 0 19px!important;width:19px!important;height:4px!important;border-radius:5px!important}
+#map .ky-map-legend .ky-legend-road{background:#f2b65d!important}
+#map .ky-map-legend .ky-legend-minor{background:#89979a!important}
+#map .ky-map-legend .ky-legend-rail{height:3px!important;background:repeating-linear-gradient(90deg,#d1d7df 0 5px,transparent 5px 8px)!important}
+#map .ky-map-legend .ky-legend-water{height:5px!important;background:#4d9bb5!important}
+#map .ky-map-legend .ky-legend-poi{flex:0 0 8px!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#f0bd62!important}
+#map .ky-map-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#map .ky-map-tabs button{flex:1 1 auto;min-height:38px;padding:8px 12px;border:1px solid #34434c;border-radius:12px;background:#171d24;color:#cbd2d8;font-size:12px}
+#map .ky-map-tabs button.active{border-color:#e879a8;background:#33212c;color:#ffd2e2}
+#map #viewport{box-shadow:0 14px 36px #0005}
+@media(max-width:520px){#map .ky-map-legend{gap:8px 12px!important;font-size:11px!important}#map .ky-map-tabs button{flex:1 1 calc(50% - 8px)}}
+</style></head><body class="ky-booting"><section id="kyStartup" aria-label="KYREN361 Startbildschirm">
  <div class="ky-start-scene" aria-hidden="true"><span class="ky-palm">♣</span><span class="ky-sun"></span><span class="ky-skyline"></span></div>
  <div class="ky-start-inner"><div class="ky-start-logo"><span class="ky-start-icon">🌴</span><div><div class="ky-mark">KYREN361</div><div class="ky-app-name">GTA VI COMPANION</div></div></div><div class="ky-rule"></div><div class="ky-sub">DEIN ABENTEUER IN LEONIDA</div><p class="ky-start-copy">Erkunde Leonida. Verfolge deinen Fortschritt.<br>Dein persönlicher Begleiter für GTA VI.</p><div class="ky-options"><button type="button" id="kyStartupSound">♪ Soundeffekte: AN</button><button type="button" id="kyStartupMusic">♫ Hintergrundmusik: AN</button></div><div class="ky-start-actions"><button type="button" id="kyStartupLogin">Anmelden / Konto erstellen</button><button type="button" id="kyStartupGo">Als Gast fortfahren <span>→</span></button></div><p class="ky-guest-note">Als Gast kannst du die öffentlichen Funktionen nutzen. Persönliche Bereiche benötigen ein Konto.</p><div class="ky-foot">DEIN PERSÖNLICHER BEGLEITER · KYREN361</div></div>
 </section><main>
@@ -946,7 +960,7 @@ render();
 })();
 </script>
 
-<script type="module" src="./map3d.js?v=61"></script>
+<script type="module" src="./map3d.js?v=62"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
