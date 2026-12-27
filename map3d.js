@@ -10,7 +10,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x101820);scene.f
 const camera=new THREE.PerspectiveCamera(48,1,.1,6000);camera.position.set(0,420,620);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;$('viewport').appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);let saved3DView=null;controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=1.18;controls.minPolarAngle=.12;controls.minDistance=18;controls.maxDistance=5000;controls.target.set(0,0,0);
-scene.add(new THREE.HemisphereLight(0xb9d7e8,0x26312b,2));const sun=new THREE.DirectionalLight(0xffe2b2,2);sun.position.set(-300,600,250);scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xb9d7e8,0x26312b,1.35));const sun=new THREE.DirectionalLight(0xffe2b2,1.35);sun.position.set(-300,600,250);scene.add(sun);
 const world=new THREE.Group();scene.add(world);const pinGroup=new THREE.Group();scene.add(pinGroup);const placeLabelGroup=new THREE.Group();scene.add(placeLabelGroup);
 const roadColors={motorway:0xf2b65d,trunk:0xe4a36a,primary:0xd9c18c,secondary:0xbeb7a2,tertiary:0x9ca6a3,unclassified:0x89979a,residential:0x788890,living_street:0x788890,service:0x647780,track:0x849b78,pedestrian:0xb2a58c,footway:0x8ca78a,cycleway:0x77a9a0};
 const mats={land:new THREE.MeshStandardMaterial({color:0xaeb99d,roughness:1,transparent:true,opacity:.72,depthWrite:false}),water:new THREE.MeshStandardMaterial({color:0x267f9e,roughness:.5,metalness:0}),building:new THREE.MeshStandardMaterial({color:0xb0aaa0,roughness:1}),rail:new THREE.LineBasicMaterial({color:0xd5d9d2}),waterway:new THREE.LineBasicMaterial({color:0x3d9db4}),vegetation:new THREE.MeshStandardMaterial({color:0x477b58,roughness:1}),farmland:new THREE.MeshStandardMaterial({color:0xb8a66e,roughness:1}),industrial:new THREE.MeshStandardMaterial({color:0x858b8b,roughness:1}),urban:new THREE.MeshStandardMaterial({color:0xc0b8a4,roughness:1}),beach:new THREE.MeshStandardMaterial({color:0xe1cf9d,roughness:1})};
@@ -145,18 +145,19 @@ async function loadTerrain(autoFrame=false){
   const dem=await decodeGray16PNG(await response.arrayBuffer());
   const cols=320,rows=400,positions=[],indices=[],colors=[],elevations=[],ground=[];
   const demPixel=12.0165,demX0=-13318.10,demY0=11265.42;
-  const sampleDEM=(x,y)=>{const gx=(x-demX0)/demPixel,gy=(demY0-y)/demPixel,x0=Math.floor(gx),y0=Math.floor(gy),fx=gx-x0,fy=gy-y0,at=(ix,iy)=>dem.values[Math.max(0,Math.min(dem.height-1,iy))*dem.width+Math.max(0,Math.min(dem.width-1,ix))],a=at(x0,y0),b=at(x0+1,y0),c=at(x0,y0+1),d=at(x0+1,y0+1);return a*(1-fx)*(1-fy)+b*fx*(1-fy)+c*(1-fx)*fy+d*fx*fy};
+  const sampleDEM=(x,y)=>{const gx=(x-demX0)/demPixel,gy=(demY0-y)/demPixel;if(gx<0||gy<0||gx>dem.width-1||gy>dem.height-1)return 27200;const x0=Math.floor(gx),y0=Math.floor(gy),fx=gx-x0,fy=gy-y0,at=(ix,iy)=>dem.values[Math.max(0,Math.min(dem.height-1,iy))*dem.width+Math.max(0,Math.min(dem.width-1,ix))],a=at(x0,y0),b=at(x0+1,y0),c=at(x0,y0+1),d=at(x0+1,y0+1);return a*(1-fx)*(1-fy)+b*fx*(1-fy)+c*(1-fx)*fy+d*fx*fy};
   for(let r=0;r<=rows;r++)for(let col=0;col<=cols;col++){
    const localX=(col/cols-.5)*project.worldWidth,localZ=(r/rows-.5)*project.worldDepth;
    const metricX=localX/project.factor+project.originMetric.x,metricY=-localZ/project.factor+project.originMetric.y;
    const raw=sampleDEM(metricX,metricY),elevation=Math.max(-35,(raw-28150)/46.51);
    positions.push(localX,elevation*project.factor,localZ);elevations.push(elevation);ground.push(elevation);
    let color,shade;
-   if(elevation< -25){color=[.025,.105,.22];shade=.94}
-   else if(elevation< -10){color=[.035,.19,.31];shade=.97}
-   else if(elevation<0){color=[.055,.31,.40];shade=1}
-   else if(elevation<3){color=[.78,.72,.55];shade=1}
-   else if(elevation<20){color=[.49,.58,.36];shade=1}
+   if(elevation< -25){color=[.018,.085,.19];shade=.94}
+   else if(elevation< -10){color=[.025,.16,.28];shade=.97}
+   else if(elevation<0){color=[.035,.25,.35];shade=1}
+   else if(elevation<2){color=[.76,.70,.53];shade=1}
+   else if(elevation<12){color=[.43,.56,.34];shade=1}
+   else if(elevation<20){color=[.40,.53,.33];shade=1}
    else if(elevation<60){color=[.34,.49,.29];shade=1}
    else if(elevation<150){color=[.27,.42,.27];shade=1}
    else if(elevation<350){color=[.42,.40,.31];shade=1}
