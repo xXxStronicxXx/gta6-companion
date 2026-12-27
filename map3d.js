@@ -149,10 +149,13 @@ async function loadTerrain(autoFrame=false){
   for(let r=0;r<=rows;r++)for(let col=0;col<=cols;col++){
    const localX=(col/cols-.5)*project.worldWidth,localZ=(r/rows-.5)*project.worldDepth;
    const metricX=localX/project.factor+project.originMetric.x,metricY=-localZ/project.factor+project.originMetric.y;
-   const raw=sampleDEM(metricX,metricY),elevation=Math.max(0,(raw-28150)/46.51);
+   const raw=sampleDEM(metricX,metricY),elevation=Math.max(-35,(raw-28150)/46.51);
    positions.push(localX,elevation*project.factor,localZ);elevations.push(elevation);ground.push(elevation);
    let color,shade;
-   if(elevation<2){color=[.73,.69,.52];shade=1}
+   if(elevation< -25){color=[.025,.105,.22];shade=.94}
+   else if(elevation< -10){color=[.035,.19,.31];shade=.97}
+   else if(elevation<0){color=[.055,.31,.40];shade=1}
+   else if(elevation<3){color=[.78,.72,.55];shade=1}
    else if(elevation<20){color=[.49,.58,.36];shade=1}
    else if(elevation<60){color=[.34,.49,.29];shade=1}
    else if(elevation<150){color=[.27,.42,.27];shade=1}
