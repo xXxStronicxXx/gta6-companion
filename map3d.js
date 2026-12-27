@@ -151,7 +151,7 @@ async function loadTerrain(autoFrame=false){
    const metricX=localX/project.factor+project.originMetric.x,metricY=-localZ/project.factor+project.originMetric.y;
    const raw=sampleDEM(metricX,metricY),elevation=Math.max(-35,(raw-28150)/46.51);
    positions.push(localX,elevation*project.factor,localZ);elevations.push(elevation);ground.push(elevation);
-   const ramp=[[-35,[.018,.085,.19]],[-10,[.025,.16,.28]],[0,[.035,.25,.35]],[1,[.76,.70,.53]],[8,[.48,.58,.36]],[20,[.40,.53,.33]],[60,[.34,.49,.29]],[150,[.27,.42,.27]],[350,[.42,.40,.31]],[600,[.56,.51,.41]],[900,[.76,.73,.67]]];
+   const ramp=[[-35,[.018,.085,.19]],[-10,[.025,.16,.28]],[-2,[.025,.19,.29]],[0,[.035,.25,.35]],[.35,[.30,.43,.43]],[1,[.68,.64,.52]],[3,[.66,.68,.53]],[8,[.48,.58,.36]],[20,[.40,.53,.33]],[60,[.34,.49,.29]],[150,[.27,.42,.27]],[350,[.42,.40,.31]],[600,[.56,.51,.41]],[900,[.76,.73,.67]]];
    let color=ramp[ramp.length-1][1];
    for(let j=0;j<ramp.length-1;j++){const [h0,c0]=ramp[j],[h1,c1]=ramp[j+1];if(elevation<=h1){const t=Math.max(0,Math.min(1,(elevation-h0)/(h1-h0)));const smooth=t*t*(3-2*t);color=c0.map((v,k)=>v+(c1[k]-v)*smooth);break}}
    colors.push(color[0],color[1],color[2]);
