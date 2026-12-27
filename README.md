@@ -47,3 +47,6 @@ Der Bereich „Eigene Inhalte“ ist ein generischer Tracker für zusätzliche K
 - HTML-IDs auf Duplikate sowie Navigation auf fehlende Zielbereiche geprüft.
 - Manifest-JSON, ZIP-Integrität und PWA-Icon-Abmessungen geprüft.
 - Browser-Interaktion in der Erstellungsumgebung war wegen einer lokalen Browserzugriffssperre nicht ausführbar; deshalb bitte den ersten echten Bedienungstest im Safari auf dem iPhone durchführen.
+
+## Kartendaten und Quellen
+- Leonida-Kartendaten: © OpenGTAMap contributors, Open Database License 1.0 (ODbL). Abgeleitete Datenbanken müssen unter derselben Lizenz geteilt werden.
