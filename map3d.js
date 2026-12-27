@@ -149,27 +149,23 @@ async function loadTerrain(autoFrame=false){
   for(let r=0;r<=rows;r++)for(let col=0;col<=cols;col++){
    const localX=(col/cols-.5)*project.worldWidth,localZ=(r/rows-.5)*project.worldDepth;
    const metricX=localX/project.factor+project.originMetric.x,metricY=-localZ/project.factor+project.originMetric.y;
-   const raw=sampleDEM(metricX,metricY),elevation=(raw-28150)/46.51;
+   const raw=sampleDEM(metricX,metricY),elevation=Math.max(0,(raw-28150)/46.51);
    positions.push(localX,elevation*project.factor,localZ);elevations.push(elevation);ground.push(elevation);
    let color,shade;
-   if(elevation< -250){color=[.012,.055,.16];shade=.9}
-   else if(elevation< -80){color=[.018,.12,.27];shade=.94}
-   else if(elevation< -15){color=[.025,.27,.39];shade=.98}
-   else if(elevation<0){color=[.10,.43,.53];shade=1}
-   else if(elevation<3){color=[.79,.73,.56];shade=1}
-   else if(elevation<20){color=[.48,.57,.34];shade=1}
-   else if(elevation<60){color=[.30,.46,.27];shade=1}
-   else if(elevation<150){color=[.24,.39,.25];shade=1}
-   else if(elevation<350){color=[.39,.38,.29];shade=1}
-   else if(elevation<600){color=[.51,.47,.38];shade=1}
-   else{color=[.72,.70,.65];shade=1}
+   if(elevation<2){color=[.73,.69,.52];shade=1}
+   else if(elevation<20){color=[.49,.58,.36];shade=1}
+   else if(elevation<60){color=[.34,.49,.29];shade=1}
+   else if(elevation<150){color=[.27,.42,.27];shade=1}
+   else if(elevation<350){color=[.42,.40,.31];shade=1}
+   else if(elevation<600){color=[.56,.51,.41];shade=1}
+   else{color=[.76,.73,.67];shade=1}
    colors.push(color[0]*shade,color[1]*shade,color[2]*shade);
   }
   for(let r=0;r<rows;r++)for(let col=0;col<cols;col++){const a=r*(cols+1)+col,b=a+1,d=(r+1)*(cols+1)+col,e=d+1;indices.push(a,d,b,b,d,e)}
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setIndex(indices);geometry.computeVertexNormals();
   terrainGrid={values:ground,cols,rows};drapeSatelliteBasemap();for(const group of Object.values(layerObjects))group.traverse(obj=>{if(obj.geometry)drapeGeometry(obj.geometry)});terrainMesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.98,side:THREE.DoubleSide,flatShading:false}));terrainMesh.userData.layer='terrain';terrainMesh.frustumCulled=true;world.add(terrainMesh);
   dem.values=null;$('layer-terrain').checked=true;applyLayers();drawPins();if(autoFrame){const box=new THREE.Box3().setFromObject(world);frameWorld(box.getCenter(new THREE.Vector3()),box.getSize(new THREE.Vector3()))}status('16-Bit-Gelände geladen');$('loading').querySelector('b').textContent='Leonida-3D-Karte bereit';$('loading').querySelector('small').textContent='Ein Finger: drehen · zwei Finger: zoomen und verschieben.';
-  let min=Infinity,max=-Infinity;for(const value of elevations){if(value<min)min=value;if(value>max)max=value}$('info').textContent+=' · Echtes 16-Bit-DEM: '+dem.width+' × '+dem.height+' Pixel; gerendert mit '+cols+' × '+rows+' Geländezellen; Höhenbereich '+Math.round(min)+' bis '+Math.round(max)+' m. Meerestiefen und Küstenbereiche sind im Relief farblich abgestuft.';
+  let min=Infinity,max=-Infinity;for(const value of elevations){if(value<min)min=value;if(value>max)max=value}$('info').textContent+=' · Echtes 16-Bit-DEM: '+dem.width+' × '+dem.height+' Pixel; gerendert mit '+cols+' × '+rows+' Geländezellen; Höhenbereich '+Math.round(min)+' bis '+Math.round(max)+' m. Unterwasser-Tiefen sind auf Meereshöhe abgeflacht, damit keine künstlichen Steilwände an Küsten und Kartenrändern entstehen.';
  }catch(e){console.error(e);status('Gelände nicht geladen');$('info').textContent='Das 16-Bit-Höhenmodell konnte nicht geladen werden: '+e.message}
 }
 function applyLayers(){placeLabelGroup.visible=$('layer-poi').checked;if(terrainMesh)terrainMesh.visible=$('layer-terrain').checked;for(const key of ['building','rail','water','land','poi','vegetation','farmland','industrial','urban','beach',...roadKinds,'waterway']){const base=key.startsWith('road_')?'road':key==='waterway'?'water':key,el=$('layer-'+base);if(layerObjects[key])layerObjects[key].visible=el?el.checked:true}}
