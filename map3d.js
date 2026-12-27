@@ -8,7 +8,7 @@ const BASEMAP_URL=null; // Eingebrannte Fremdschriftzüge: Rasterkarte deaktivie
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x101820);scene.fog=new THREE.Fog(0x101820,650,2200);
 const camera=new THREE.PerspectiveCamera(48,1,.1,6000);camera.position.set(0,420,620);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;$('viewport').appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;$('viewport').appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);let saved3DView=null;controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=1.02;controls.minPolarAngle=.20;controls.minDistance=18;controls.maxDistance=5000;controls.target.set(0,0,0);
 scene.add(new THREE.HemisphereLight(0xb9d7e8,0x26312b,1.35));const sun=new THREE.DirectionalLight(0xffe2b2,1.35);sun.position.set(-300,600,250);scene.add(sun);
 const world=new THREE.Group();scene.add(world);const pinGroup=new THREE.Group();scene.add(pinGroup);const placeLabelGroup=new THREE.Group();scene.add(placeLabelGroup);
@@ -143,7 +143,7 @@ async function loadTerrain(autoFrame=false){
  try{
   const response=await fetch(DEM_URL,{cache:'force-cache'});if(!response.ok)throw new Error('Höhenmodell antwortet mit HTTP '+response.status);
   const dem=await decodeGray16PNG(await response.arrayBuffer());
-  const cols=320,rows=400,positions=[],indices=[],colors=[],elevations=[],ground=[];
+  const cols=384,rows=480,positions=[],indices=[],colors=[],elevations=[],ground=[];
   const demPixel=12.0165,demX0=-13318.10,demY0=11265.42;
   const sampleDEM=(x,y)=>{const gx=(x-demX0)/demPixel,gy=(demY0-y)/demPixel;if(gx<0||gy<0||gx>dem.width-1||gy>dem.height-1)return 27200;const x0=Math.floor(gx),y0=Math.floor(gy),fx=gx-x0,fy=gy-y0,at=(ix,iy)=>dem.values[Math.max(0,Math.min(dem.height-1,iy))*dem.width+Math.max(0,Math.min(dem.width-1,ix))],a=at(x0,y0),b=at(x0+1,y0),c=at(x0,y0+1),d=at(x0+1,y0+1);return a*(1-fx)*(1-fy)+b*fx*(1-fy)+c*(1-fx)*fy+d*fx*fy};
   for(let r=0;r<=rows;r++)for(let col=0;col<=cols;col++){
