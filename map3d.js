@@ -145,7 +145,7 @@ async function loadTerrain(autoFrame=false){
   const dem=await decodeGray16PNG(await response.arrayBuffer());
   const cols=384,rows=480,positions=[],indices=[],colors=[],elevations=[],ground=[];
   const demPixel=12.0165,demX0=-13318.10,demY0=11265.42;
-  const sampleDEM=(x,y)=>{const gx=(x-demX0)/demPixel,gy=(demY0-y)/demPixel;if(gx<0||gy<0||gx>dem.width-1||gy>dem.height-1)return 27200;const x0=Math.floor(gx),y0=Math.floor(gy),fx=gx-x0,fy=gy-y0,at=(ix,iy)=>dem.values[Math.max(0,Math.min(dem.height-1,iy))*dem.width+Math.max(0,Math.min(dem.width-1,ix))],a=at(x0,y0),b=at(x0+1,y0),c=at(x0,y0+1),d=at(x0+1,y0+1);return a*(1-fx)*(1-fy)+b*fx*(1-fy)+c*(1-fx)*fy+d*fx*fy};
+  const sampleDEM=(x,y)=>{const gx=(x-demX0)/demPixel,gy=(demY0-y)/demPixel,outside=Math.max(0,-gx,gx-(dem.width-1),-gy,gy-(dem.height-1)),cx=Math.max(0,Math.min(dem.width-1,gx)),cy=Math.max(0,Math.min(dem.height-1,gy)),x0=Math.floor(cx),y0=Math.floor(cy),fx=cx-x0,fy=cy-y0,at=(ix,iy)=>dem.values[Math.max(0,Math.min(dem.height-1,iy))*dem.width+Math.max(0,Math.min(dem.width-1,ix))],a=at(x0,y0),b=at(x0+1,y0),c=at(x0,y0+1),d=at(x0+1,y0+1),edge=a*(1-fx)*(1-fy)+b*fx*(1-fy)+c*(1-fx)*fy+d*fx*fy;if(outside>=8)return 28150;const blend=outside<=0?1:1-(outside/8)*(outside/8)*(3-2*outside/8);return 28150+(edge-28150)*blend};
   for(let r=0;r<=rows;r++)for(let col=0;col<=cols;col++){
    const localX=(col/cols-.5)*project.worldWidth,localZ=(r/rows-.5)*project.worldDepth;
    const metricX=localX/project.factor+project.originMetric.x,metricY=-localZ/project.factor+project.originMetric.y;
