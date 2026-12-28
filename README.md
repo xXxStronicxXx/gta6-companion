@@ -158,3 +158,12 @@ Die Prozentwerte sind bewusst festgelegte Projekt-Meilensteine und keine Behaupt
 - Straßen, Bahnlinien, Wasserwege und Küstenlinien werden nicht mehr pauschal mit dem Maßstab der Gesamtkarte vergrößert. Die Geländedaten, Pins und gespeicherten Spielstände bleiben unverändert.
 - Kartenmodul auf `map3d.js?v=76` aktualisiert; Service-Worker-Cache auf `gta6-companion-v5-97` erhöht.
 - Technische Codeänderung veröffentlicht; ein echter Safari-/iPhone-Render muss noch geprüft werden. Die Karte bleibt eine Community-Rekonstruktion, keine offizielle Rockstar-Geodatenkarte.
+
+
+## Version 5.98 – Georeferenziertes Ingame-Luftbild
+- Die bislang deaktivierte Raster-Textur wird jetzt aus dem dokumentierten Ingame-Luftbild der Leonida-GIS-Quelle geladen (2.590 × 3.240 Pixel, 5,6362 m/Pixel).
+- Die Weltdatei-Georeferenzierung wurde übernommen: Pixelgröße 5,63621607 m; Rasterkanten X = −10.721,65 bis +3.876,15 m und Y = −8.557,13 bis +9.704,21 m. Die Textur wird auf das vorhandene 16-Bit-Höhenmodell gelegt, nicht als flache Karte dargestellt.
+- Das Textur-Mesh nutzt ein dichteres 240 × 300 Raster zur Gelände-Anpassung. Straßen, Vektorobjekte und persönliche Fundort-Pins bleiben getrennte Ebenen.
+- Bei nicht erreichbarer Bildquelle bleibt die bisherige Vektor-/DEM-Karte als Rückfall aktiv. Es werden keine Spielstände oder Pins verändert.
+- Kartenmodul auf `map3d.js?v=77` aktualisiert; Service-Worker-Cache auf `gta6-companion-v5-98` erhöht.
+- Die Datenquelle bezeichnet das Bild als Ingame-Satelliten-/Luftbild-Basemap. iPhone-Safari-Darstellung, Texturdetails und mögliche im Raster enthaltene Beschriftungen müssen noch visuell geprüft werden.
