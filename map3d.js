@@ -16,7 +16,7 @@ const roadColors={motorway:0xf2b65d,trunk:0xe4a36a,primary:0xd9c18c,secondary:0x
 const mats={land:new THREE.MeshStandardMaterial({color:0xaeb99d,roughness:1,transparent:true,opacity:.72,depthWrite:false}),water:new THREE.MeshStandardMaterial({color:0x267f9e,roughness:.5,metalness:0}),building:new THREE.MeshStandardMaterial({color:0xc2b9a8,roughness:.94,metalness:0}),rail:new THREE.LineBasicMaterial({color:0xd5d9d2}),waterway:new THREE.LineBasicMaterial({color:0x3d9db4}),coastline:new THREE.LineBasicMaterial({color:0xe6d6ad}),vegetation:new THREE.MeshStandardMaterial({color:0x477b58,roughness:1}),farmland:new THREE.MeshStandardMaterial({color:0xb8a66e,roughness:1}),industrial:new THREE.MeshStandardMaterial({color:0x747f82,roughness:.98}),urban:new THREE.MeshStandardMaterial({color:0xaaa394,roughness:1}),beach:new THREE.MeshStandardMaterial({color:0xe1cf9d,roughness:1})};
 for(const [kind,color] of Object.entries(roadColors))mats['road_'+kind]=new THREE.LineBasicMaterial({color});
 const roadKinds=Object.keys(roadColors).map(k=>'road_'+k);
-let loaded=false,loadingData=false,night=false,hasSeaPolygons=false,seaPolygonCount=0,features=[],project=null,terrainMesh=null,terrainGrid=null,baseMapMesh=null,baseMapTexture=null,baseMapBounds=null;let featureStats={building:0,road:0,rail:0,water:0,coastline:0,land:0,poi:0,vegetation:0,farmland:0,industrial:0,urban:0,beach:0,unreviewed:0};const layerObjects={};const groups={land:[],water:[],building:[],rail:[],waterway:[],coastline:[],poi:[],...Object.fromEntries(roadKinds.map(k=>[k,[]]))};
+let loaded=false,loadingData=false,night=false,hasSeaPolygons=false,seaPolygonCount=0,features=[],project=null,terrainMesh=null,terrainGrid=null,baseMapMesh=null,baseMapTexture=null,baseMapBounds=null,yanisRoadCorrections=[];let featureStats={building:0,road:0,rail:0,water:0,coastline:0,land:0,poi:0,vegetation:0,farmland:0,industrial:0,urban:0,beach:0,unreviewed:0};const layerObjects={};const groups={land:[],water:[],building:[],rail:[],waterway:[],coastline:[],poi:[],...Object.fromEntries(roadKinds.map(k=>[k,[]]))};
 const safePins=()=>{try{return JSON.parse(localStorage.getItem('gta6-map3d-pins')||'[]')}catch{return[]}};
 function status(s){$('state').textContent=s}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -118,25 +118,26 @@ function toLine(g,kind){const lines=g.type==='LineString'?[g.coordinates]:g.coor
 async function addYanisRoadCorrections(){
  const response=await fetch('https://www.gta6database.com/images/map-vector/v2/source.json',{cache:'no-store'});
  if(!response.ok)throw new Error('YANIS-Korrekturdaten HTTP '+response.status);
- const source=await response.json(),patches=source.corrections?.patches||[];
- let count=0;
+ const source=await response.json();
+ if(source.upstreamOrigin!==16384||source.source?.sourceZoom!==5||source.source?.sourcePixelsPerWorldUnit!==1)throw new Error('Unbekanntes YANIS-Koordinatenraster – Import sicherheitshalber abgebrochen.');
+ const patches=source.corrections?.patches||[];
+ yanisRoadCorrections=[];let count=0,pointCount=0;
  for(const patch of patches){
   const origin=patch.origin;if(!Array.isArray(origin)||origin.length!==2)continue;
   for(const road of patch.roads||[]){
    const points=road.points;if(!Array.isArray(points)||points.length<2)continue;
-   let previous=null;
+   const line=[];
    for(const point of points){
-    if(!Array.isArray(point)||point.length<2)continue;
+    if(!Array.isArray(point)||point.length<2||!Number.isFinite(point[0])||!Number.isFinite(point[1]))continue;
     const pixelX=origin[0]+point[0],pixelY=origin[1]+point[1];
-    const gameX=pixelX-16384,gameY=16384-pixelY;
+    const gameX=pixelX-source.upstreamOrigin,gameY=source.upstreamOrigin-pixelY;
     const current=project.metric(gameX,gameY);
-    if(previous)groups.road_unclassified.push(previous.x,.65,previous.y,current.x,.65,current.y);
-    previous=current;
+    line.push({x:current.x,z:current.y});pointCount++;
    }
-   if(previous)count++;
+   if(line.length>=2){yanisRoadCorrections.push({points:line,width:Number(road.width)||10,id:patch.id||'yanis-road'});count++}
   }
  }
- featureStats.roadCorrections=count;
+ featureStats.roadCorrections=count;featureStats.roadCorrectionVertices=pointCount;
  return count;
 }
 async function buildWorld(){
@@ -190,6 +191,20 @@ for(const k of Object.keys(groups)){
   if(isRoad){const casing=new THREE.Mesh(makeRibbon(width+.72,width*.9),new THREE.MeshBasicMaterial({color:0x202c34,transparent:true,opacity:.96,depthWrite:false,side:THREE.DoubleSide}));casing.renderOrder=3;group.add(casing)}
   const source=mats[k],material=new THREE.MeshBasicMaterial({color:source.color,transparent:true,opacity:k==='rail'?.98:k==='waterway'?.94:.98,depthWrite:false,side:THREE.DoubleSide});
   const ribbon=new THREE.Mesh(makeRibbon(width,isRoad?width*.55:width*.25),material);ribbon.renderOrder=isRoad?4:3;group.add(ribbon);
+ }
+ // YANIS widths are source-map pixels; a restrained 0.12 factor keeps them visually consistent with the stylized OGM roads.
+ for(const road of yanisRoadCorrections){
+  const verts=[],half=Math.max(.35,road.width*.12*project.visualScale)/2;
+  for(let i=0;i+1<road.points.length;i++){
+   const a=road.points[i],b=road.points[i+1],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<.001)continue;
+   const ox=-dz/len*half,oz=dx/len*half;
+   verts.push(a.x+ox,.65,a.z+oz,a.x-ox,.65,a.z-oz,b.x+ox,.65,b.z+oz,b.x+ox,.65,b.z+oz,a.x-ox,.65,a.z-oz,b.x-ox,.65,b.z-oz);
+  }
+  if(!verts.length)continue;
+  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geometry.computeVertexNormals();
+  const mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color:0xe4cfa0,side:THREE.DoubleSide,depthWrite:false}));
+  mesh.renderOrder=4;mesh.userData.layer='road';mesh.userData.yanisCorrection=road.id;
+  let group=layerObjects.road;if(!group){group=new THREE.Group();group.userData.layer='road';world.add(group);layerObjects.road=group}group.add(mesh);
  }
  if(poiPositions.length){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(poiPositions,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(poiColors,3));const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:8.5*project.visualScale,sizeAttenuation:true,vertexColors:true,transparent:true,opacity:1,depthWrite:false}));pts.userData.layer='poi';addLayerObject('poi',pts)}
   placeLabels.sort((a,b)=>a.priority-b.priority);const labelSeen=new Set(),placedLabels=[];let labelCount=0;for(const item of placeLabels){const key=item.name.toLocaleLowerCase('de-DE');if(labelSeen.has(key)||labelCount>=36)continue;if(item.priority>4)continue;const minDistance=(item.priority<=1?34:item.priority<=3?26:20)*project.visualScale;if(placedLabels.some(p=>Math.hypot(item.x-p.x,item.z-p.z)<minDistance))continue;labelSeen.add(key);placedLabels.push(item);labelCount++;const canvas=document.createElement('canvas');canvas.width=768;canvas.height=144;const ctx=canvas.getContext('2d');ctx.font='bold 38px -apple-system, BlinkMacSystemFont, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=10;ctx.strokeStyle='rgba(5,13,22,.96)';ctx.strokeText(item.name,384,72,720);ctx.fillStyle=item.priority<=1?'#fff1c8':'#f3f7fa';ctx.fillText(item.name,384,72,720);const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;const material=new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:true,depthWrite:false});const sprite=new THREE.Sprite(material);const h=(item.priority<=1?5.2:item.priority<=4?3.8:2.8)*project.visualScale;sprite.scale.set(h*5.33,h*1.5,1);sprite.position.set(item.x,sampleGround(item.x,item.z)+h*.8,item.z);sprite.renderOrder=20;sprite.userData.labelPriority=item.priority;placeLabelGroup.add(sprite)}
