@@ -61,3 +61,11 @@ Der Bereich „Eigene Inhalte“ ist ein generischer Tracker für zusätzliche K
 - Die interaktive 3D-Karte bleibt eine Fan-Rekonstruktion auf Basis von OpenGTAMap-Geodaten (ODbL 1.0), mit den dort dokumentierten GTADB- und Yanis-V18-Quellen. Ein separates Höhenmodell ergänzt das Relief. Modellgenerierte Bereiche und Höhen bleiben Näherungen.
 - Quellenhinweis: OpenGTAMap contributors (ODbL 1.0); GTADB-Kartenkacheln und Landmark-Daten (CC BY 4.0); Yanis GTA VI Community Map V18 als dokumentierte Teilquelle.
 - Die Rockstar-Referenz ist unter https://www.rockstargames.com/VI/media erreichbar.
+
+
+## Zusätzliche Vektor-Referenz – acht Kartenabschnitte
+- Externe Prüfansicht: https://www.gta6database.com/images/map-vector/v2/review.html
+- Quelldokumentation: https://www.gta6database.com/images/map-vector/v2/source.json
+- Die Prüfansicht beschreibt acht zusammenhängende SVG-Abschnitte der YANIS-V17-Rekonstruktion. Die Quelldokumentation nennt 1.123.693 Vektor-Eckpunkte, 8.570 Straßenkanten und CC BY 4.0.
+- Die Quelle weist selbst auf Näherungen hin: Text/Symbole können Geometrie verdecken; Gebäude und kleine Straßen sind teilweise approximiert; kleine Inseln können fehlen.
+- Diese SVG-Referenz ist derzeit nur ein externer Vergleich. Sie wurde noch nicht in die 3D-Karte importiert, weil ihr natives Koordinatensystem erst exakt auf die Projektion und das Höhenmodell der bestehenden Karte abgebildet und visuell geprüft werden muss.
