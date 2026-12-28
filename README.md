@@ -143,3 +143,10 @@ Die Prozentwerte sind bewusst festgelegte Projekt-Meilensteine und keine Behaupt
 - Dadurch wird sie beim späteren Auflegen der Vektorebenen auf das DEM nicht versehentlich ein zweites Mal auf die Geländehöhe verschoben. Die Wasserfläche bleibt auf ihrer vorgesehenen Meereshöhe.
 - Kartenmodul auf `map3d.js?v=74` aktualisiert; Service-Worker-Cache auf `gta6-companion-v5-95` erhöht.
 - Technische Codeprüfung durchgeführt; tatsächlicher Safari-/iPhone-Render muss weiterhin auf dem Gerät geprüft werden.
+
+
+## Version 5.96 – Kartensteuerung für Touchgeräte
+- Das Kartenmodul verwendet jetzt Three.js `MapControls` statt `OrbitControls`: Ein Finger verschiebt die Karte; zwei Finger zoomen und drehen. Damit entspricht die Grundgeste eher einer Karten-App statt einer frei rotierenden 3D-Szene.
+- Touch-/Zoom-/Drehgeschwindigkeit moderat angepasst; bestehende Kameraansicht, Ebenen und gespeicherte Fundort-Pins bleiben unverändert.
+- Kartenmodul auf `map3d.js?v=75` aktualisiert; Service-Worker-Cache auf `gta6-companion-v5-96` erhöht.
+- Die Änderung korrigiert nur die Bedienung. Die Geometrie und der visuelle Abstand zum Konzeptbild sind weiterhin offen; iPhone-Safari-Test steht aus.
