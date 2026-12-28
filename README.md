@@ -77,3 +77,9 @@ Der Bereich „Eigene Inhalte“ ist ein generischer Tracker für zusätzliche K
 - Gelände, Gebäudehöhen und Vektoren arbeiten dadurch in derselben metrischen Welt. Darstellungsgrößen (Straßenbreiten, Labels und Sichtweiten) werden an die neue Weltgröße angepasst.
 - Die achtteilige YANIS-V17-SVG bleibt weiterhin eine externe Referenz und wird nicht ungeprüft überlagert. Ein direkter visueller Abgleich auf dem iPhone steht noch aus.
 - Referenzschema: GTA6Help/GTADB-Koordinatenbeschreibung und OpenGTAMap-Dokumentation. YANIS-V17-Vektorrekonstruktion: CC BY 4.0; OpenGTAMap-Daten: ODbL 1.0.
+
+
+## Darstellung der großen Leonida-Welt – Version 5.89
+- Nebel-Nah- und Fernbereich werden anhand der tatsächlichen Weltgröße skaliert. Damit bleibt die komplette Karte bei der nativen Spielkoordinatengröße sichtbar, statt durch die alten 1.200-Einheiten-Einstellungen frühzeitig ausgeblendet zu werden.
+- Die Koordinatenumrechnung wurde gegen die dokumentierte GTADB-Formel geprüft: Weltursprung in der Mitte, X nach Osten, Y nach Norden; Zoomstufe 5 entspricht einem Meter pro Pixel.
+- Die YANIS-V17-Vektordaten sind laut source.json in nativen z5-Pixelkoordinaten mit abschnittsbezogenen Ursprüngen dokumentiert. Die SVG-Dateien sind in diesem Schritt weiterhin nicht eingebettet; der Abgleich der acht Abschnittsursprünge und ihrer Pfade steht noch aus.
