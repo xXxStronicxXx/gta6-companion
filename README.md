@@ -50,13 +50,14 @@ Der Bereich „Eigene Inhalte“ ist ein generischer Tracker für zusätzliche K
 
 ## Kartendaten und Quellen
 - Leonida-Vektordaten: © OpenGTAMap contributors, Open Database License 1.0 (ODbL). Abgeleitete Datenbanken müssen unter derselben Lizenz geteilt werden.
-- Quellenbasis von OpenGTAMap: Vektorisierung der offiziellen Leonida-Karte, veröffentlicht über GTADB.ORG; GTA VI Map Tiles (CC BY 4.0) – Yanis und GTA VI Mapping Community, gtadb.org und alle Mitwirkenden. Die OpenGTAMap-Datenbank steht zusätzlich unter ODbL 1.0.
+- Quellenbasis laut OpenGTAMap: ursprüngliche Vektorisierung der GTADB-Kartenkacheln (GTA VI Map Tiles, CC BY 4.0); Ortsnamen/POIs aus GTADB-Landmark-Daten (CC BY 4.0); weitere Relief-, Konturlinien-, Meerestiefen- und Landcover-Quellen umfassen das GTADB-Höhenraster und Yanis Community Map V18. Die OpenGTAMap-Datenbank selbst steht unter ODbL 1.0.
+- OpenGTAMap kennzeichnet noch nicht manuell geprüfte, modellgenerierte Elemente mit `ogm:review=model`. Die Kartenansicht berechnet deren Anteil dynamisch aus dem geladenen Datensatz. Diese Kennzeichnung ist ein Qualitätsindikator, keine Bestätigung der Spielgenauigkeit.
 - Höhenmodell: separates Community-Datenset; Genauigkeit und Lizenz sind unabhängig von der Vektorkarte zu bewerten.
 
 
 ## Kartenreferenz – Version 5.83
 - Die Kartenansicht enthält einen direkten Link zur offiziellen Leonida-Referenz auf der Rockstar-Medienseite.
 - Rockstar-Kartenkunst wird nicht in dieses Repository kopiert oder als eigene Kartendatei verteilt.
-- Die interaktive 3D-Karte bleibt eine Fan-Rekonstruktion auf Basis von OpenGTAMap-Geodaten (ODbL 1.0). Deren dokumentierte Kartenbasis ist die Vektorisierung der Yanis-/GTADB-Leonida-Karte (CC BY 4.0). Ein separates Höhenmodell ergänzt das Relief. Modellgenerierte Bereiche und Höhen bleiben Näherungen.
-- Quellenhinweis zur Community-Kartenbasis: YANIS V17 · gtadb.org und alle Mitwirkenden (CC BY 4.0). OpenGTAMap contributors (ODbL 1.0).
+- Die interaktive 3D-Karte bleibt eine Fan-Rekonstruktion auf Basis von OpenGTAMap-Geodaten (ODbL 1.0), mit den dort dokumentierten GTADB- und Yanis-V18-Quellen. Ein separates Höhenmodell ergänzt das Relief. Modellgenerierte Bereiche und Höhen bleiben Näherungen.
+- Quellenhinweis: OpenGTAMap contributors (ODbL 1.0); GTADB-Kartenkacheln und Landmark-Daten (CC BY 4.0); Yanis GTA VI Community Map V18 als dokumentierte Teilquelle.
 - Die Rockstar-Referenz ist unter https://www.rockstargames.com/VI/media erreichbar.
