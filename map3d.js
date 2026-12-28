@@ -115,6 +115,30 @@ function addGeometry(target,g){if(g){g.computeVertexNormals();target.push(g)}}
 function seaPolygonGeometry(rings){if(!rings?.length)return null;const shape=new THREE.Shape();rings[0].forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();for(const ring of rings.slice(1)){const hole=new THREE.Path();ring.forEach(([x,y],i)=>i?hole.lineTo(x,y):hole.moveTo(x,y));hole.closePath();shape.holes.push(hole)}const geometry=new THREE.ShapeGeometry(shape);geometry.rotateX(-Math.PI/2);geometry.translate(0,.10*project.factor,0);return geometry}
 function classify(f){const t=f.properties?.tags||f.properties||{},g=f.geometry;if(t.natural==='coastline')return 'coastline';if(t.building||t['building:part'])return 'building';if(t.natural==='water'||t.waterway||t.landuse==='reservoir'||t.water)return 'water';if(t.natural==='beach'||t.leisure==='beach'||t.surface==='sand'&&t.natural)return 'beach';if(t.landuse==='forest'||t.natural==='wood'||t.leisure==='park'||t.leisure==='nature_reserve'||t.landuse==='grass')return 'vegetation';if(['farmland','meadow','orchard','vineyard','allotments'].includes(t.landuse))return 'farmland';if(['industrial','port','railway'].includes(t.landuse)||t.industrial)return 'industrial';if(['residential','retail','commercial','construction'].includes(t.landuse))return 'urban';if(t.railway)return 'rail';if(t.highway)return 'road';if(g&&(g.type==='Point'||g.type==='MultiPoint')&&(t.name||t.amenity||t.tourism||t.shop||t.leisure||t.historic||t.place||t.public_transport||t.man_made||t.natural))return 'poi';return 'land'}
 function toLine(g,kind){const lines=g.type==='LineString'?[g.coordinates]:g.coordinates;for(const line of lines){let prev=null;const target=groups[kind];if(!target)continue;for(const c of line){const p=project(c);if(prev)target.push(prev.x,sampleGround(prev.x,prev.y)+.65,prev.y,p.x,sampleGround(p.x,p.y)+.65,p.y);prev=p}}}
+async function addYanisRoadCorrections(){
+ const response=await fetch('https://www.gta6database.com/images/map-vector/v2/source.json',{cache:'no-store'});
+ if(!response.ok)throw new Error('YANIS-Korrekturdaten HTTP '+response.status);
+ const source=await response.json(),patches=source.corrections?.patches||[];
+ let count=0;
+ for(const patch of patches){
+  const origin=patch.origin;if(!Array.isArray(origin)||origin.length!==2)continue;
+  for(const road of patch.roads||[]){
+   const points=road.points;if(!Array.isArray(points)||points.length<2)continue;
+   let previous=null;
+   for(const point of points){
+    if(!Array.isArray(point)||point.length<2)continue;
+    const pixelX=origin[0]+point[0],pixelY=origin[1]+point[1];
+    const gameX=pixelX-16384,gameY=16384-pixelY;
+    const current=project.metric(gameX,gameY);
+    if(previous)groups.road_unclassified.push(previous.x,.65,previous.y,current.x,.65,current.y);
+    previous=current;
+   }
+   if(previous)count++;
+  }
+ }
+ featureStats.roadCorrections=count;
+ return count;
+}
 async function buildWorld(){
  status('Baue detaillierte 3D-Welt …');
  const geom={land:[],water:[],building:[],vegetation:[],farmland:[],industrial:[],urban:[],beach:[]},poiPositions=[],poiColors=[],placeLabels=[];hasSeaPolygons=false;seaPolygonCount=0;
@@ -151,6 +175,7 @@ async function buildWorld(){
   if((i+1)%300===0){flushGeometry();status('Karte wird aufgebaut … '+(i+1).toLocaleString('de-DE')+' / '+features.length.toLocaleString('de-DE'));await new Promise(resolve=>setTimeout(resolve,0))}
  }
  flushGeometry();
+ let yanisCorrectionCount=0;try{yanisCorrectionCount=await addYanisRoadCorrections()}catch(error){console.warn('YANIS-V17-Straßenkorrekturen nicht geladen:',error)}
 for(const k of Object.keys(groups)){
   const positions=groups[k];if(!positions.length)continue;
   const isRoad=k.startsWith('road_'),widths={motorway:2.8,trunk:2.3,primary:1.9,secondary:1.45,tertiary:1.1,unclassified:.9,residential:.72,living_street:.68,service:.55,track:.62,pedestrian:.58,footway:.42,cycleway:.48};
@@ -171,7 +196,7 @@ for(const k of Object.keys(groups)){
  const box=new THREE.Box3().setFromObject(world),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
  frameWorld(center,size);loaded=true;
  $('loading').querySelector('b').textContent='3D-Karte aufgebaut';$('loading').querySelector('small').textContent='Ein Finger: drehen · zwei Finger: zoomen und verschieben.';
- $('info').textContent=`Kartendaten: © OpenGTAMap contributors (ODbL 1.0). Darstellung: ${used.toLocaleString('de-DE')} von ${features.length.toLocaleString('de-DE')} Elementen · Gebäude ${featureStats.building.toLocaleString('de-DE')} · Straßen ${featureStats.road.toLocaleString('de-DE')} · Schienen ${featureStats.rail.toLocaleString('de-DE')} · Wasser ${featureStats.water.toLocaleString('de-DE')} · Küstenlinien ${featureStats.coastline.toLocaleString('de-DE')} · Sehenswürdigkeiten ${featureStats.poi.toLocaleString('de-DE')} · Flächen ${featureStats.land.toLocaleString('de-DE')} · abgegrenzte Meeresflächen ${seaPolygonCount}. Noch als Modell markiert: ${featureStats.unreviewed.toLocaleString('de-DE')} (${features.length?((featureStats.unreviewed/features.length)*100).toFixed(1).replace('.',','):'0'} % aller Datenelemente). Diese Elemente sind Community-/Modellrekonstruktionen und nicht einzeln manuell geprüft; Straßen nach Typ eingefärbt, Gebäudehöhen teilweise geschätzt.`;
+ $('info').textContent=`Kartendaten: © OpenGTAMap contributors (ODbL 1.0). Darstellung: ${used.toLocaleString('de-DE')} von ${features.length.toLocaleString('de-DE')} Elementen · Gebäude ${featureStats.building.toLocaleString('de-DE')} · Straßen ${featureStats.road.toLocaleString('de-DE')} · Schienen ${featureStats.rail.toLocaleString('de-DE')} · Wasser ${featureStats.water.toLocaleString('de-DE')} · Küstenlinien ${featureStats.coastline.toLocaleString('de-DE')} · Sehenswürdigkeiten ${featureStats.poi.toLocaleString('de-DE')} · Flächen ${featureStats.land.toLocaleString('de-DE')} · abgegrenzte Meeresflächen ${seaPolygonCount} · YANIS-V17-Straßenkorrekturen ${yanisCorrectionCount}. Noch als Modell markiert: ${featureStats.unreviewed.toLocaleString('de-DE')} (${features.length?((featureStats.unreviewed/features.length)*100).toFixed(1).replace('.',','):'0'} % aller Datenelemente). Diese Elemente sind Community-/Modellrekonstruktionen und nicht einzeln manuell geprüft; Straßen nach Typ eingefärbt, Gebäudehöhen teilweise geschätzt.`;
  status('3D bereit');drawPins();applyLayers();
 }
 async function fetchGeoJSON(){const response=await fetch(DATA_URL,{cache:'no-store'});if(!response.ok)throw new Error('Datenquelle antwortet mit HTTP '+response.status);const buffer=await response.arrayBuffer();const bytes=new Uint8Array(buffer);let text;if(bytes[0]===0x1f&&bytes[1]===0x8b){if(typeof DecompressionStream==='undefined')throw new Error('Dieser Browser unterstützt das Entpacken der Kartendatei nicht.');const stream=new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'));text=await new Response(stream).text()}else{text=new TextDecoder().decode(buffer)}return JSON.parse(text)}
