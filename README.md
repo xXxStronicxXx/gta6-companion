@@ -49,11 +49,14 @@ Der Bereich „Eigene Inhalte“ ist ein generischer Tracker für zusätzliche K
 - Browser-Interaktion in der Erstellungsumgebung war wegen einer lokalen Browserzugriffssperre nicht ausführbar; deshalb bitte den ersten echten Bedienungstest im Safari auf dem iPhone durchführen.
 
 ## Kartendaten und Quellen
-- Leonida-Kartendaten: © OpenGTAMap contributors, Open Database License 1.0 (ODbL). Abgeleitete Datenbanken müssen unter derselben Lizenz geteilt werden.
+- Leonida-Vektordaten: © OpenGTAMap contributors, Open Database License 1.0 (ODbL). Abgeleitete Datenbanken müssen unter derselben Lizenz geteilt werden.
+- Quellenbasis von OpenGTAMap: Vektorisierung der offiziellen Leonida-Karte, veröffentlicht über GTADB.ORG; GTA VI Map Tiles (CC BY 4.0) – Yanis und GTA VI Mapping Community, gtadb.org und alle Mitwirkenden. Die OpenGTAMap-Datenbank steht zusätzlich unter ODbL 1.0.
+- Höhenmodell: separates Community-Datenset; Genauigkeit und Lizenz sind unabhängig von der Vektorkarte zu bewerten.
 
 
 ## Kartenreferenz – Version 5.83
 - Die Kartenansicht enthält einen direkten Link zur offiziellen Leonida-Referenz auf der Rockstar-Medienseite.
 - Rockstar-Kartenkunst wird nicht in dieses Repository kopiert oder als eigene Kartendatei verteilt.
-- Die interaktive 3D-Karte bleibt eine Fan-Rekonstruktion auf Basis von OpenGTAMap-Geodaten (ODbL 1.0) und einem separaten Höhenmodell. Modellgenerierte Bereiche und Höhen bleiben Näherungen.
+- Die interaktive 3D-Karte bleibt eine Fan-Rekonstruktion auf Basis von OpenGTAMap-Geodaten (ODbL 1.0). Deren dokumentierte Kartenbasis ist die Vektorisierung der Yanis-/GTADB-Leonida-Karte (CC BY 4.0). Ein separates Höhenmodell ergänzt das Relief. Modellgenerierte Bereiche und Höhen bleiben Näherungen.
+- Quellenhinweis zur Community-Kartenbasis: YANIS V17 · gtadb.org und alle Mitwirkenden (CC BY 4.0). OpenGTAMap contributors (ODbL 1.0).
 - Die Rockstar-Referenz ist unter https://www.rockstargames.com/VI/media erreichbar.
