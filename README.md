@@ -69,3 +69,11 @@ Der Bereich „Eigene Inhalte“ ist ein generischer Tracker für zusätzliche K
 - Die Prüfansicht beschreibt acht zusammenhängende SVG-Abschnitte der YANIS-V17-Rekonstruktion. Die Quelldokumentation nennt 1.123.693 Vektor-Eckpunkte, 8.570 Straßenkanten und CC BY 4.0.
 - Die Quelle weist selbst auf Näherungen hin: Text/Symbole können Geometrie verdecken; Gebäude und kleine Straßen sind teilweise approximiert; kleine Inseln können fehlen.
 - Diese SVG-Referenz ist derzeit nur ein externer Vergleich. Sie wurde noch nicht in die 3D-Karte importiert, weil ihr natives Koordinatensystem erst exakt auf die Projektion und das Höhenmodell der bestehenden Karte abgebildet und visuell geprüft werden muss.
+
+
+## Kartenprojektion – Version 5.88
+- Die 3D-Karte wandelt die von OpenGTAMap gelieferten Grad-Koordinaten mit der dokumentierten Leonida-Weltabbildung in native Spielkoordinaten (Meter) um: X nach Osten, Y nach Norden; die Three.js-Z-Achse zeigt nach Süden.
+- Die Abbildung folgt dem öffentlichen GTADB/Leonida-Schema: Spielkoordinaten werden zunächst in das 32.768-m-Weltraster und dessen Web-Mercator-artige Kartenkoordinaten überführt. Die inverse Berechnung wird für die 3D-Karte verwendet.
+- Gelände, Gebäudehöhen und Vektoren arbeiten dadurch in derselben metrischen Welt. Darstellungsgrößen (Straßenbreiten, Labels und Sichtweiten) werden an die neue Weltgröße angepasst.
+- Die achtteilige YANIS-V17-SVG bleibt weiterhin eine externe Referenz und wird nicht ungeprüft überlagert. Ein direkter visueller Abgleich auf dem iPhone steht noch aus.
+- Referenzschema: GTA6Help/GTADB-Koordinatenbeschreibung und OpenGTAMap-Dokumentation. YANIS-V17-Vektorrekonstruktion: CC BY 4.0; OpenGTAMap-Daten: ODbL 1.0.
