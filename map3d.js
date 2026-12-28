@@ -42,7 +42,7 @@ function projectFactory(b){
  const fn=([lon,lat])=>{const p=gameCoordsFromLonLat(lon,lat);return new THREE.Vector2(p.x-originX,-(p.y-originY))};
  fn.invert=(x,z)=>lonLatFromGameCoords(x+originX,originY-z);
  fn.metric=(x,y)=>new THREE.Vector2(x-originX,-(y-originY));
- fn.factor=1;fn.worldWidth=maxX-minX;fn.worldDepth=maxY-minY;fn.visualScale=Math.max(fn.worldWidth,fn.worldDepth)/1200;fn.bounds=b;
+ fn.factor=1;fn.worldWidth=maxX-minX;fn.worldDepth=maxY-minY;fn.visualScale=Math.max(fn.worldWidth,fn.worldDepth)/1200;scene.fog.near=900*fn.visualScale;scene.fog.far=3000*fn.visualScale;fn.bounds=b;
  fn.originMetric={x:originX,y:originY};fn.gameBounds={minX,maxX,minY,maxY};
  return fn;
 }
