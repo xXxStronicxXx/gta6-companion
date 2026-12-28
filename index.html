@@ -6,7 +6,7 @@
 
 
 /* Leonida 3D styles – scoped to the map so the existing Companion layout stays unchanged */
-#map #viewport{height:62vh;min-height:360px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 50% 45%,#29404a,#11171d 72%);touch-action:none}
+#map #viewport{height:62vh;min-height:360px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 50% 35%,#087e91,#123c42 58%,#071722 100%);touch-action:none}
 #map #viewport canvas{display:block;width:100%;height:100%}
 #map #loading{position:absolute;z-index:2;inset:auto 12px 12px;background:#15191fe8;border:1px solid #505762;border-radius:12px;padding:12px;pointer-events:none}
 #map #loading b,#map #loading small{display:block}
@@ -961,7 +961,7 @@ render();
 })();
 </script>
 
-<script type="module" src="./map3d.js?v=72"></script>
+<script type="module" src="./map3d.js?v=73"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
