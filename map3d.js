@@ -179,8 +179,9 @@ async function buildWorld(){
  let yanisCorrectionCount=0;try{yanisCorrectionCount=await addYanisRoadCorrections()}catch(error){console.warn('YANIS-V17-Straßenkorrekturen nicht geladen:',error)}
 for(const k of Object.keys(groups)){
   const positions=groups[k];if(!positions.length)continue;
-  const isRoad=k.startsWith('road_'),widths={motorway:2.8,trunk:2.3,primary:1.9,secondary:1.45,tertiary:1.1,unclassified:.9,residential:.72,living_street:.68,service:.55,track:.62,pedestrian:.58,footway:.42,cycleway:.48};
-  const width=(isRoad?Math.max(.62,(widths[k.slice(5)]||.65)*1.18):k==='rail'?.9:k==='waterway'?1.65:k==='coastline'?2.4:.6)*project.visualScale;
+  const isRoad=k.startsWith('road_'),widths={motorway:8,trunk:7,primary:6,secondary:5,tertiary:4,unclassified:3.5,residential:3,living_street:2.8,service:2.3,track:2.4,pedestrian:2,footway:1.2,cycleway:1.5};
+  // Alle Koordinaten liegen bereits in Spielmetern. Geometriebreiten dürfen daher NICHT mit visualScale multipliziert werden.
+  const width=isRoad?(widths[k.slice(5)]||3):k==='rail'?.9:k==='waterway'?1.65:k==='coastline'?2.4:.6;
   const makeRibbon=(w,extend)=>{const verts=[];for(let i=0;i+5<positions.length;i+=6){
    const ax=positions[i],ay=positions[i+1]+.18,az=positions[i+2],bx=positions[i+3],by=positions[i+4]+.18,bz=positions[i+5],dx=bx-ax,dz=bz-az,len=Math.hypot(dx,dz);if(len<.0001)continue;
    const ux=dx/len,uz=dz/len,half=w/2,ex=Math.min(len*.45,extend);
@@ -194,7 +195,7 @@ for(const k of Object.keys(groups)){
  }
  // YANIS widths are source-map pixels; a restrained 0.12 factor keeps them visually consistent with the stylized OGM roads.
  for(const road of yanisRoadCorrections){
-  const verts=[],half=Math.max(.35,road.width*.12*project.visualScale)/2;
+  const verts=[],half=Math.max(1.2,road.width*.55)/2;
   for(let i=0;i+1<road.points.length;i++){
    const a=road.points[i],b=road.points[i+1],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(len<.001)continue;
    const ox=-dz/len*half,oz=dx/len*half;
