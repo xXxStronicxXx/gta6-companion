@@ -120,3 +120,12 @@ Die Prozentwerte sind bewusst festgelegte Projekt-Meilensteine und keine Behaupt
 - Die Zahl der geladenen Korrektur-Straßenabschnitte erscheint in der Karteninfo. Ist die externe Quelle nicht erreichbar, bleibt die Basiskarte funktionsfähig.
 - Quelle: YANIS-V17 Vector source/build record, CC BY 4.0; die Quelle bezeichnet die Geometrie ausdrücklich als Community-Rekonstruktion und nennt Näherungen bei kleinen Straßen, Gebäuden und verdeckten Details.
 - Die Ergänzung ist kein Beleg für offizielle Spielgenauigkeit. Sichtprüfung auf dem iPhone steht noch aus.
+
+
+## Version 5.93 – YANIS-Korrekturen präzisiert
+- Der Import prüft jetzt vor jeder Verwendung ausdrücklich den erwarteten Quellenrahmen: YANIS V17, Zoomstufe 5, ein Quellpixel pro Welteinheit und Ursprung 16.384. Bei abweichenden Metadaten wird der Zusatzimport abgebrochen, statt möglicherweise falsch ausgerichtete Straßen einzublenden.
+- Korrekturstraßen werden als eigene Segmente mit ihrer jeweiligen dokumentierten Quellbreite aufgebaut und nicht mehr zusätzlich als generische, dünne Straßenlinie doppelt gezeichnet. Die Breite wird für die stilisierte 3D-Darstellung moderat skaliert; sie ist keine bestätigte Gameplay-Straßenbreite.
+- Die geladenen Korrekturabschnitte und Stützpunkte werden gezählt. Die Segmente liegen in der normalen Straßenebene und werden beim Laden des Höhenmodells auf das Gelände gelegt.
+- Wichtig: Die in der Quelle genannten `erasePolygons` sind noch nicht angewendet. Daher werden bestehende OGM-Straßen nicht automatisch entfernt; mögliche Überlagerungen müssen visuell und abschnittsweise geprüft werden.
+- Quellen: YANIS-V17 `source.json`, insbesondere Koordinatensystem, Quellzoom, Pixelmaßstab und Korrektur-Patches. Die V17-Karte bleibt eine Community-Rekonstruktion (CC BY 4.0), keine offizielle Rockstar-Karte.
+- Prüfumfang: GitHub-Dateien und Einbaupunkte technisch erneut ausgelesen; tatsächlicher Browser-/iPhone-Render noch nicht visuell geprüft.
