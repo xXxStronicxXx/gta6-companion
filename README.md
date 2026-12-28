@@ -90,3 +90,33 @@ Der Bereich „Eigene Inhalte“ ist ein generischer Tracker für zusätzliche K
 - YANIS V17 z5 nutzt ein Pixelraster mit einem Pixel pro Welteinheit und Weltursprung bei (16.384, 16.384). Für einen späteren Import gilt daher: SpielX = PixelX − 16.384 und SpielY = 16.384 − PixelY. Die acht SVG-Abschnitte bleiben bis zur Prüfung ihrer konkreten ViewBox-/Pfadkoordinaten externe Referenz und werden nicht ungeprüft importiert.
 - Ergebnis: Die dokumentierten Koordinaten- und Höhenmodell-Bezüge stimmen rechnerisch mit der bestehenden Projektionslogik überein. Das ist eine Quellen-/Formelprüfung, noch kein visueller Test der Küsten- und Höhenlage im iPhone-Browser.
 - Quellen: OpenGTAMap-Koordinatenbeschreibung; GTA6Help-Koordinatensystem; `wpenistone/leonida_gis` AGENTS.md (CRS und DEM-Georeferenzierung); YANIS-V17-Abschnittsübersicht und Quellenhinweise. YANIS V17 ist eine Community-Rekonstruktion, keine offizielle Rockstar-Karte.
+
+
+## Entwicklungsziele der 3D-Leonida-Karte
+Die Prozentwerte sind bewusst festgelegte Projekt-Meilensteine und keine Behauptung, dass die unbekannte Originalkarte bereits pixelgenau rekonstruiert ist.
+
+### 70 % – belastbarer Kartenkern
+- Einheitliches Spielkoordinatensystem für OpenGTAMap, Höhenmodell und YANIS-V17-Referenz.
+- 3D-Höhenmodell, Küsten-/Wasserflächen, Straßen, Gebäude, Vegetation und getrennte Kartenebenen.
+- Georeferenzierte, dokumentierte YANIS-V17-Straßenkorrekturen werden ergänzend geladen; bei Nichterreichbarkeit bleibt die OpenGTAMap-Karte nutzbar.
+- Quellen, Lizenzen und nicht geprüfte Modellbereiche sind sichtbar dokumentiert.
+- Grundlegende Bedienung, eigene Fundort-Pins und lokales Speichern bleiben erhalten.
+
+### 98 % – Feinschliff und Qualitätsprüfung
+- Küsten, Inseln, Brücken, Straßenverläufe, Gewässer, Städte und Höhenübergänge abschnittsweise gegen die Community-Referenzen prüfen.
+- Geometriefehler, doppelte/unterbrochene Linien, falsche Höhen, Gebäudeflächen und Darstellungsartefakte bereinigen.
+- iPhone/Safari: Ladezeit, Speicherbedarf, Bildrate, Touch-Steuerung, Zoom, Layer, Fehlerzustände und Wiederaufnahme nach App-Wechsel testen.
+- Lesbarkeit und ruhige, hochwertige Kartengestaltung auf kleinen und großen Displays abstimmen.
+- Datenquellen-Ausfälle und Versionswechsel robust abfangen; vorhandene Spielstände und Pins dürfen nicht verloren gehen.
+
+### 99,9 % – Release-Kandidat
+- Vollständige Regressionstests, Lizenz-/Quellenprüfung, Versions-/Cacheprüfung, Backup-/Wiederherstellungstest und dokumentierter Geräte-Test.
+- Keine bekannten kritischen Fehler; offene Restpunkte sind klar dokumentiert und nicht als erledigt ausgegeben.
+- Das letzte 0,1 % bleibt absichtlich als Wartungsreserve für Patches, Updates, neue Quellenstände und nach Veröffentlichung entdeckte Fehler offen.
+
+## Version 5.92 – YANIS-V17-Straßenkorrekturen
+- Die dokumentierten Straßenkorrekturen aus `source.json` werden ergänzend zur OpenGTAMap-Geometrie geladen.
+- Die Koordinaten werden aus dem nativen YANIS-V17-Z5-Pixelraster mit Ursprung 16.384 in Spielmeter umgerechnet: X = PixelX − 16.384; Y = 16.384 − PixelY. Anschließend werden sie in die bestehende lokale 3D-Projektion überführt und auf das Geländemodell gelegt.
+- Die Zahl der geladenen Korrektur-Straßenabschnitte erscheint in der Karteninfo. Ist die externe Quelle nicht erreichbar, bleibt die Basiskarte funktionsfähig.
+- Quelle: YANIS-V17 Vector source/build record, CC BY 4.0; die Quelle bezeichnet die Geometrie ausdrücklich als Community-Rekonstruktion und nennt Näherungen bei kleinen Straßen, Gebäuden und verdeckten Details.
+- Die Ergänzung ist kein Beleg für offizielle Spielgenauigkeit. Sichtprüfung auf dem iPhone steht noch aus.
