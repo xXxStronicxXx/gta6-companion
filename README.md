@@ -129,3 +129,10 @@ Die Prozentwerte sind bewusst festgelegte Projekt-Meilensteine und keine Behaupt
 - Wichtig: Die in der Quelle genannten `erasePolygons` sind noch nicht angewendet. Daher werden bestehende OGM-Straßen nicht automatisch entfernt; mögliche Überlagerungen müssen visuell und abschnittsweise geprüft werden.
 - Quellen: YANIS-V17 `source.json`, insbesondere Koordinatensystem, Quellzoom, Pixelmaßstab und Korrektur-Patches. Die V17-Karte bleibt eine Community-Rekonstruktion (CC BY 4.0), keine offizielle Rockstar-Karte.
 - Prüfumfang: GitHub-Dateien und Einbaupunkte technisch erneut ausgelesen; tatsächlicher Browser-/iPhone-Render noch nicht visuell geprüft.
+
+
+## Version 5.94 – Leonida-Farbwelt
+- 3D-Kartenpalette auf helle subtropische Leonida-Farben umgestellt: türkisfarbene Gewässer, kräftigeres Grün, warme Sand- und Stadtflächen sowie hellere Straßen.
+- Beleuchtung und Kartenhintergrund angepasst; App-Oberfläche und lokale Spielstände bleiben unverändert.
+- Kartenmodul auf `map3d.js?v=73` aktualisiert; Service-Worker-Cache auf `gta6-companion-v5-94` erhöht.
+- Hinweis: Dies ist ein Farb-/Darstellungsupdate. Geometrie, Küstenverlauf, Straßenpositionen und Höhenmodell werden dadurch nicht genauer. Eine echte Safari-/iPhone-Darstellungsprüfung steht noch aus.
