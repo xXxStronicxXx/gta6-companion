@@ -107,7 +107,7 @@ function addSeaSurface(){
  let group=layerObjects.water;
  if(!group){group=new THREE.Group();group.userData.layer='water';world.add(group);layerObjects.water=group}
  const material=new THREE.MeshBasicMaterial({color:0x12b9c9,transparent:true,opacity:.94,depthWrite:false,side:THREE.DoubleSide});
- const sea=new THREE.Mesh(geometry,material);sea.renderOrder=2;sea.userData.layer='water';group.add(sea);
+ const sea=new THREE.Mesh(geometry,material);sea.renderOrder=2;sea.userData.layer='water';sea.userData.seaSurface=true;group.add(sea);
 }
 function drapeGeometry(geometry,offset=0){if(!geometry)return geometry;const p=geometry.getAttribute('position');for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,sampleGround(x,z)+p.getY(i)+offset)}p.needsUpdate=true;geometry.computeVertexNormals();return geometry}
 function polygonGeometry(rings,height=0){if(!rings?.length)return null;const shape=new THREE.Shape();rings[0].forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();for(const ring of rings.slice(1)){const p=new THREE.Path();ring.forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y));p.closePath();shape.holes.push(p)}const g=height>0?new THREE.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false,curveSegments:1}):new THREE.ShapeGeometry(shape);g.rotateX(-Math.PI/2);return drapeGeometry(g,height>0?0.35:0.18)}
