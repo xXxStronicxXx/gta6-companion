@@ -85,7 +85,7 @@ function drapeSatelliteBasemap(){
  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const a=r*(cols+1)+c,b=a+1,d=(r+1)*(cols+1)+c,e=d+1;indices.push(a,d,b,b,d,e)}
  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geometry.setIndex(indices);geometry.computeVertexNormals();
  const material=new THREE.MeshBasicMaterial({map:baseMapTexture,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
- baseMapMesh=new THREE.Mesh(geometry,material);baseMapMesh.userData.layer='basemap';baseMapMesh.renderOrder=0;world.add(baseMapMesh);
+ baseMapMesh=new THREE.Mesh(geometry,material);baseMapMesh.userData.layer='basemap';baseMapMesh.renderOrder=1;world.add(baseMapMesh);
  status('Satellitenbild liegt jetzt direkt auf dem 3D-Gelände');
 }
 function sampleGround(x,z){if(!terrainGrid)return 0;const {values,cols,rows}=terrainGrid,u=Math.max(0,Math.min(cols,(x/Math.max(1,project.worldWidth)+.5)*cols)),v=Math.max(0,Math.min(rows,(z/Math.max(1,project.worldDepth)+.5)*rows)),ix=Math.min(cols-1,Math.floor(u)),iz=Math.min(rows-1,Math.floor(v)),fx=u-ix,fz=v-iz,a=values[iz*(cols+1)+ix],b=values[iz*(cols+1)+ix+1],d=values[(iz+1)*(cols+1)+ix],e=values[(iz+1)*(cols+1)+ix+1];return (a*(1-fx)*(1-fz)+b*fx*(1-fz)+d*(1-fx)*fz+e*fx*fz)*project.factor}
