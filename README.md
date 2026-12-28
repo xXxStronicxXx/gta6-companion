@@ -71,15 +71,12 @@ Der Bereich „Eigene Inhalte“ ist ein generischer Tracker für zusätzliche K
 - Diese SVG-Referenz ist derzeit nur ein externer Vergleich. Sie wurde noch nicht in die 3D-Karte importiert, weil ihr natives Koordinatensystem erst exakt auf die Projektion und das Höhenmodell der bestehenden Karte abgebildet und visuell geprüft werden muss.
 
 
-## Kartenprojektion – Version 5.88
-- Die 3D-Karte wandelt die von OpenGTAMap gelieferten Grad-Koordinaten mit der dokumentierten Leonida-Weltabbildung in native Spielkoordinaten (Meter) um: X nach Osten, Y nach Norden; die Three.js-Z-Achse zeigt nach Süden.
-- Die Abbildung folgt dem öffentlichen GTADB/Leonida-Schema: Spielkoordinaten werden zunächst in das 32.768-m-Weltraster und dessen Web-Mercator-artige Kartenkoordinaten überführt. Die inverse Berechnung wird für die 3D-Karte verwendet.
-- Gelände, Gebäudehöhen und Vektoren arbeiten dadurch in derselben metrischen Welt. Darstellungsgrößen (Straßenbreiten, Labels und Sichtweiten) werden an die neue Weltgröße angepasst.
-- Die achtteilige YANIS-V17-SVG bleibt weiterhin eine externe Referenz und wird nicht ungeprüft überlagert. Ein direkter visueller Abgleich auf dem iPhone steht noch aus.
-- Referenzschema: GTA6Help/GTADB-Koordinatenbeschreibung und OpenGTAMap-Dokumentation. YANIS-V17-Vektorrekonstruktion: CC BY 4.0; OpenGTAMap-Daten: ODbL 1.0.
 
 
-## Darstellung der großen Leonida-Welt – Version 5.89
-- Nebel-Nah- und Fernbereich werden anhand der tatsächlichen Weltgröße skaliert. Damit bleibt die komplette Karte bei der nativen Spielkoordinatengröße sichtbar, statt durch die alten 1.200-Einheiten-Einstellungen frühzeitig ausgeblendet zu werden.
-- Die Koordinatenumrechnung wurde gegen die dokumentierte GTADB-Formel geprüft: Weltursprung in der Mitte, X nach Osten, Y nach Norden; Zoomstufe 5 entspricht einem Meter pro Pixel.
-- Die YANIS-V17-Vektordaten sind laut source.json in nativen z5-Pixelkoordinaten mit abschnittsbezogenen Ursprüngen dokumentiert. Die SVG-Dateien sind in diesem Schritt weiterhin nicht eingebettet; der Abgleich der acht Abschnittsursprünge und ihrer Pfade steht noch aus.
+
+## Koordinatenkorrektur – Version 5.90
+- Korrektur nach Prüfung der OpenGTAMap- und OpenGTAMap-DB-Quelldokumentation: Die GeoJSON-Koordinaten sind Editor-Gradwerte und entsprechen Spielmetern geteilt durch 111.320. Sie sind keine echten geografischen WGS84-Koordinaten und dürfen nicht mit einer globalen Mercator-Formel umgerechnet werden.
+- Die 3D-Karte rechnet deshalb direkt mit x = lon × 111.320 und y = lat × 111.320. X wächst nach Osten, Y nach Norden; die Darstellung verwendet -Y als Three.js-Z-Achse.
+- Der zuvor in Version 5.88 eingeführte globale Mercator-Ansatz wurde entfernt. Der Nebel bleibt an die tatsächliche Kartenbreite skaliert.
+- Das Höhenmodell wird weiterhin über seine dokumentierte Pixel-/Meter-Georeferenzierung abgefragt. Ein visueller Abgleich von Küsten, Höhenraster und YANIS-V17-Abschnitten steht noch aus.
+- Quellen: OpenGTAMap-DB README (Koordinaten: Spielmeter / 111.320), GTADB-Koordinatenbeschreibung (Spielmeter, X Ost, Y Nord), YANIS-V17 source.json (z5, 1 Pixel pro Welteinheit; Abschnittsursprünge explizit). OpenGTAMap-Daten ODbL 1.0; YANIS-V17-Vektorreferenz CC BY 4.0.
