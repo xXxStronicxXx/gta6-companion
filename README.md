@@ -136,3 +136,10 @@ Die Prozentwerte sind bewusst festgelegte Projekt-Meilensteine und keine Behaupt
 - Beleuchtung und Kartenhintergrund angepasst; App-Oberfläche und lokale Spielstände bleiben unverändert.
 - Kartenmodul auf `map3d.js?v=73` aktualisiert; Service-Worker-Cache auf `gta6-companion-v5-94` erhöht.
 - Hinweis: Dies ist ein Farb-/Darstellungsupdate. Geometrie, Küstenverlauf, Straßenpositionen und Höhenmodell werden dadurch nicht genauer. Eine echte Safari-/iPhone-Darstellungsprüfung steht noch aus.
+
+
+## Version 5.95 – Meeresoberfläche vor Geländeanpassung geschützt
+- Die automatisch aus dem Höhenraster erzeugte Meeresoberfläche erhält jetzt dieselbe Kennzeichnung wie explizite Meerespolygone.
+- Dadurch wird sie beim späteren Auflegen der Vektorebenen auf das DEM nicht versehentlich ein zweites Mal auf die Geländehöhe verschoben. Die Wasserfläche bleibt auf ihrer vorgesehenen Meereshöhe.
+- Kartenmodul auf `map3d.js?v=74` aktualisiert; Service-Worker-Cache auf `gta6-companion-v5-95` erhöht.
+- Technische Codeprüfung durchgeführt; tatsächlicher Safari-/iPhone-Render muss weiterhin auf dem Gerät geprüft werden.
