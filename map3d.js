@@ -22,22 +22,15 @@ function status(s){$('state').textContent=s}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function scanCoords(c,b){if(Array.isArray(c)&&typeof c[0]==='number'&&typeof c[1]==='number'){b.minLon=Math.min(b.minLon,c[0]);b.maxLon=Math.max(b.maxLon,c[0]);b.minLat=Math.min(b.minLat,c[1]);b.maxLat=Math.max(b.maxLat,c[1]);return}if(Array.isArray(c))for(const x of c)scanCoords(x,b)}
 function gameCoordsFromLonLat(lon,lat){
- const xMap=((lon+180)/360)*8192-3072;
- const mercator=Math.asinh(Math.tan(THREE.MathUtils.degToRad(lat)));
- const yMap=((1-mercator/Math.PI)/2)*8192-3072;
- return{x:xMap*32-16384,y:16384-yMap*32};
+ // OpenGTAMap stores game metres as editor degrees: metres / 111,320.
+ return{x:lon*111320,y:lat*111320};
 }
 function lonLatFromGameCoords(x,y){
- const xMap=(x+16384)/32,yMap=(16384-y)/32;
- const lon=((xMap+3072)/8192)*360-180;
- const mercator=Math.PI*(1-2*((yMap+3072)/8192));
- const lat=THREE.MathUtils.radToDeg(Math.atan(Math.sinh(mercator)));
- return[lon,lat];
+ return[x/111320,y/111320];
 }
 function projectFactory(b){
- const corners=[[b.minLon,b.minLat],[b.minLon,b.maxLat],[b.maxLon,b.minLat],[b.maxLon,b.maxLat]].map(([lon,lat])=>gameCoordsFromLonLat(lon,lat));
- const minX=Math.min(...corners.map(p=>p.x)),maxX=Math.max(...corners.map(p=>p.x));
- const minY=Math.min(...corners.map(p=>p.y)),maxY=Math.max(...corners.map(p=>p.y));
+ const minX=b.minLon*111320,maxX=b.maxLon*111320;
+ const minY=b.minLat*111320,maxY=b.maxLat*111320;
  const originX=(minX+maxX)/2,originY=(minY+maxY)/2;
  const fn=([lon,lat])=>{const p=gameCoordsFromLonLat(lon,lat);return new THREE.Vector2(p.x-originX,-(p.y-originY))};
  fn.invert=(x,z)=>lonLatFromGameCoords(x+originX,originY-z);
