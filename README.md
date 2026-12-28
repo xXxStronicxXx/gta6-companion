@@ -50,3 +50,10 @@ Der Bereich „Eigene Inhalte“ ist ein generischer Tracker für zusätzliche K
 
 ## Kartendaten und Quellen
 - Leonida-Kartendaten: © OpenGTAMap contributors, Open Database License 1.0 (ODbL). Abgeleitete Datenbanken müssen unter derselben Lizenz geteilt werden.
+
+
+## Kartenreferenz – Version 5.83
+- Die Kartenansicht enthält einen direkten Link zur offiziellen Leonida-Referenz auf der Rockstar-Medienseite.
+- Rockstar-Kartenkunst wird nicht in dieses Repository kopiert oder als eigene Kartendatei verteilt.
+- Die interaktive 3D-Karte bleibt eine Fan-Rekonstruktion auf Basis von OpenGTAMap-Geodaten (ODbL 1.0) und einem separaten Höhenmodell. Modellgenerierte Bereiche und Höhen bleiben Näherungen.
+- Die Rockstar-Referenz ist unter https://www.rockstargames.com/VI/media erreichbar.
