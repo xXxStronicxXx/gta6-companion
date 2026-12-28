@@ -150,3 +150,11 @@ Die Prozentwerte sind bewusst festgelegte Projekt-Meilensteine und keine Behaupt
 - Touch-/Zoom-/Drehgeschwindigkeit moderat angepasst; bestehende Kameraansicht, Ebenen und gespeicherte Fundort-Pins bleiben unverändert.
 - Kartenmodul auf `map3d.js?v=75` aktualisiert; Service-Worker-Cache auf `gta6-companion-v5-96` erhöht.
 - Die Änderung korrigiert nur die Bedienung. Die Geometrie und der visuelle Abstand zum Konzeptbild sind weiterhin offen; iPhone-Safari-Test steht aus.
+
+
+## Version 5.97 – Straßenbreiten in Spielmetern korrigiert
+- Ursache der überbreiten Straßen erkannt: Die Vektorkoordinaten sind bereits metrische Spielkoordinaten, die Straßenbreiten wurden zusätzlich mit dem Darstellungsmaßstab der Gesamtkarte multipliziert.
+- OGM-Straßenbreiten werden jetzt direkt in Spielmetern aufgebaut und nach Straßenklasse abgestuft. Auch die YANIS-Ergänzungen verwenden eine metrische Breitenumrechnung ohne den zusätzlichen Kartenmaßstab.
+- Straßen, Bahnlinien, Wasserwege und Küstenlinien werden nicht mehr pauschal mit dem Maßstab der Gesamtkarte vergrößert. Die Geländedaten, Pins und gespeicherten Spielstände bleiben unverändert.
+- Kartenmodul auf `map3d.js?v=76` aktualisiert; Service-Worker-Cache auf `gta6-companion-v5-97` erhöht.
+- Technische Codeänderung veröffentlicht; ein echter Safari-/iPhone-Render muss noch geprüft werden. Die Karte bleibt eine Community-Rekonstruktion, keine offizielle Rockstar-Geodatenkarte.
