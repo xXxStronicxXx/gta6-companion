@@ -21,7 +21,8 @@ Der Bereich „Eigene Inhalte“ ist ein generischer Tracker für zusätzliche K
 - Die externe Leonida-Karte benötigt Internet und ist nicht im Offline-App-Shell-Cache enthalten.
 - Browserdaten können verloren gehen. Backups regelmäßig exportieren.
 - Beim Backup-Import werden vorhandene App-Daten ersetzt; die App fragt vorher nach und prüft das Dateiformat.
-- GitHub wurde nicht verändert oder veröffentlicht.
+- Repository: `xXxStronicxXx/gta6-companion`, Branch `main`.
+- GitHub Pages: https://xxxstronicxxx.github.io/gta6-companion/ . Änderungen am Repository werden über GitHub Pages veröffentlicht; eine echte Darstellungskontrolle auf dem iPhone muss separat in Safari erfolgen.
 
 
 ## Neu in Version 3.2
@@ -80,3 +81,12 @@ Der Bereich „Eigene Inhalte“ ist ein generischer Tracker für zusätzliche K
 - Der zuvor in Version 5.88 eingeführte globale Mercator-Ansatz wurde entfernt. Der Nebel bleibt an die tatsächliche Kartenbreite skaliert.
 - Das Höhenmodell wird weiterhin über seine dokumentierte Pixel-/Meter-Georeferenzierung abgefragt. Ein visueller Abgleich von Küsten, Höhenraster und YANIS-V17-Abschnitten steht noch aus.
 - Quellen: OpenGTAMap-DB README (Koordinaten: Spielmeter / 111.320), GTADB-Koordinatenbeschreibung (Spielmeter, X Ost, Y Nord), YANIS-V17 source.json (z5, 1 Pixel pro Welteinheit; Abschnittsursprünge explizit). OpenGTAMap-Daten ODbL 1.0; YANIS-V17-Vektorreferenz CC BY 4.0.
+
+
+## Koordinaten- und Höhenmodellabgleich – Version 5.91
+- Die Spielkoordinaten sind ein metrisches, zentriertes Kartenraster: X wächst nach Osten, Y nach Norden; (0,0) liegt in der Weltmitte. Die öffentlich dokumentierten Leonida-Ausdehnungen liegen ungefähr bei X −10.400 bis +3.200 m und Y −8.200 bis +10.400 m.
+- OpenGTAMap speichert Editor-Koordinaten als Spielmeter geteilt durch 111.320. Die bestehende Umrechnung in `map3d.js` (Multiplikation mit 111.320) führt damit in dasselbe metrische Spielkoordinatensystem.
+- Das Höhenmodell-Projekt `leonida_gis` dokumentiert ebenfalls das zentrierte metrische Spielkoordinatensystem sowie exakt die im Code verwendeten Rasterwerte: X0 = −13.318,10 m, Y0 = 11.265,42 m und Pixelweite 12,0165 m. Die DEM-Abtastung verwendet diese Werte und die passende invertierte Y-Richtung.
+- YANIS V17 z5 nutzt ein Pixelraster mit einem Pixel pro Welteinheit und Weltursprung bei (16.384, 16.384). Für einen späteren Import gilt daher: SpielX = PixelX − 16.384 und SpielY = 16.384 − PixelY. Die acht SVG-Abschnitte bleiben bis zur Prüfung ihrer konkreten ViewBox-/Pfadkoordinaten externe Referenz und werden nicht ungeprüft importiert.
+- Ergebnis: Die dokumentierten Koordinaten- und Höhenmodell-Bezüge stimmen rechnerisch mit der bestehenden Projektionslogik überein. Das ist eine Quellen-/Formelprüfung, noch kein visueller Test der Küsten- und Höhenlage im iPhone-Browser.
+- Quellen: OpenGTAMap-Koordinatenbeschreibung; GTA6Help-Koordinatensystem; `wpenistone/leonida_gis` AGENTS.md (CRS und DEM-Georeferenzierung); YANIS-V17-Abschnittsübersicht und Quellenhinweise. YANIS V17 ist eine Community-Rekonstruktion, keine offizielle Rockstar-Karte.
