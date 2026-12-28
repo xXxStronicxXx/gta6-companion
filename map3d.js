@@ -21,7 +21,31 @@ const safePins=()=>{try{return JSON.parse(localStorage.getItem('gta6-map3d-pins'
 function status(s){$('state').textContent=s}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function scanCoords(c,b){if(Array.isArray(c)&&typeof c[0]==='number'&&typeof c[1]==='number'){b.minLon=Math.min(b.minLon,c[0]);b.maxLon=Math.max(b.maxLon,c[0]);b.minLat=Math.min(b.minLat,c[1]);b.maxLat=Math.max(b.maxLat,c[1]);return}if(Array.isArray(c))for(const x of c)scanCoords(x,b)}
-function projectFactory(b){const R=6378137,span=Math.max((b.maxLon-b.minLon)*R*Math.PI/180,(b.maxLat-b.minLat)*R*Math.PI/180),factor=1200/span,lon0=(b.minLon+b.maxLon)/2,lat0=(b.minLat+b.maxLat)/2;const fn=([lon,lat])=>new THREE.Vector2((lon-lon0)*R*Math.PI/180*factor,-(lat-lat0)*R*Math.PI/180*factor);fn.invert=(x,z)=>[lon0+x/(R*Math.PI/180*factor),lat0-z/(R*Math.PI/180*factor)];fn.metric=(x,y)=>new THREE.Vector2((x-lon0*R*Math.PI/180)*factor,-(y-lat0*R*Math.PI/180)*factor);fn.factor=factor;fn.worldWidth=(b.maxLon-b.minLon)*R*Math.PI/180*factor;fn.worldDepth=(b.maxLat-b.minLat)*R*Math.PI/180*factor;fn.bounds=b;fn.originMetric={x:lon0*R*Math.PI/180,y:lat0*R*Math.PI/180};return fn}
+function gameCoordsFromLonLat(lon,lat){
+ const xMap=((lon+180)/360)*8192-3072;
+ const mercator=Math.asinh(Math.tan(THREE.MathUtils.degToRad(lat)));
+ const yMap=((1-mercator/Math.PI)/2)*8192-3072;
+ return{x:xMap*32-16384,y:16384-yMap*32};
+}
+function lonLatFromGameCoords(x,y){
+ const xMap=(x+16384)/32,yMap=(16384-y)/32;
+ const lon=((xMap+3072)/8192)*360-180;
+ const mercator=Math.PI*(1-2*((yMap+3072)/8192));
+ const lat=THREE.MathUtils.radToDeg(Math.atan(Math.sinh(mercator)));
+ return[lon,lat];
+}
+function projectFactory(b){
+ const corners=[[b.minLon,b.minLat],[b.minLon,b.maxLat],[b.maxLon,b.minLat],[b.maxLon,b.maxLat]].map(([lon,lat])=>gameCoordsFromLonLat(lon,lat));
+ const minX=Math.min(...corners.map(p=>p.x)),maxX=Math.max(...corners.map(p=>p.x));
+ const minY=Math.min(...corners.map(p=>p.y)),maxY=Math.max(...corners.map(p=>p.y));
+ const originX=(minX+maxX)/2,originY=(minY+maxY)/2;
+ const fn=([lon,lat])=>{const p=gameCoordsFromLonLat(lon,lat);return new THREE.Vector2(p.x-originX,-(p.y-originY))};
+ fn.invert=(x,z)=>lonLatFromGameCoords(x+originX,originY-z);
+ fn.metric=(x,y)=>new THREE.Vector2(x-originX,-(y-originY));
+ fn.factor=1;fn.worldWidth=maxX-minX;fn.worldDepth=maxY-minY;fn.bounds=b;
+ fn.originMetric={x:originX,y:originY};fn.gameBounds={minX,maxX,minY,maxY};
+ return fn;
+}
 async function addSatelliteBasemap(){
  baseMapTexture=null;baseMapBounds=null;
  status('Saubere Vektorkarte wird aufgebaut');
