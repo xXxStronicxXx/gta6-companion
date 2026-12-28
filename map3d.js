@@ -4,7 +4,7 @@ import { mergeGeometries } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/exam
 
 const DATA_URL='https://opengtamap.org/db/latest/leonida.geojson.gz';
 const DEM_URL='https://raw.githubusercontent.com/wpenistone/leonida_gis/master/rasters/heightmap_16bit.png';
-const BASEMAP_URL=null; // Eingebrannte Fremdschriftzüge: Rasterkarte deaktiviert, bis eine saubere Quelle vorliegt.
+const BASEMAP_URL='https://raw.githubusercontent.com/wpenistone/leonida_gis/master/rasters/background_map.png'; // Georeferenzierte Ingame-Luftbildkarte, 5,6362 m/px.
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x087f9d);scene.fog=new THREE.Fog(0x087f9d,1450,5200);
 const camera=new THREE.PerspectiveCamera(48,1,.1,6000);camera.position.set(0,420,620);
@@ -41,8 +41,21 @@ function projectFactory(b){
 }
 async function addSatelliteBasemap(){
  baseMapTexture=null;baseMapBounds=null;
- status('Saubere Vektorkarte wird aufgebaut');
- $('info').textContent='Beschriftete Raster-Grundkarte deaktiviert: Ortsnamen und Werbeeinblendungen waren fest ins Bild eingebrannt. Die Karte nutzt jetzt ausschließlich Geländemodell und getrennte Vektorebenen.';
+ if(!BASEMAP_URL){$('info').textContent='Ingame-Luftbild nicht konfiguriert; Vektorkarte bleibt aktiv.';return}
+ status('Lade Ingame-Luftbild …');
+ try{
+  const texture=await new THREE.TextureLoader().loadAsync(BASEMAP_URL);
+  texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+  texture.generateMipmaps=true;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.needsUpdate=true;
+  baseMapTexture=texture;
+  const pixel=5.63621607,left=-10721.65,top=9704.211;
+  baseMapBounds={left,top,right:left+2590*pixel,bottom:top-3240*pixel};
+  $('info').textContent='Georeferenziertes Ingame-Luftbild bereit (2.590 × 3.240 Pixel, 5,6362 m/px). Es wird beim Geländeladen auf das Höhenmodell gelegt; Vektor- und Pin-Ebenen bleiben separat.';
+ }catch(error){
+  console.warn('Ingame-Luftbild nicht verfügbar; verwende Vektorkarte:',error);
+  baseMapTexture=null;baseMapBounds=null;
+  $('info').textContent='Ingame-Luftbild gerade nicht erreichbar. Die Vektor- und Höhenkarte wird ohne Textur weitergeladen.';
+ }
 }
 
 function frameWorld(center,size){
@@ -62,7 +75,7 @@ function drapeSatelliteBasemap(){
  const minX=Math.max(-project.worldWidth/2,Math.min(nw.x,se.x)),maxX=Math.min(project.worldWidth/2,Math.max(nw.x,se.x));
  const minZ=Math.max(-project.worldDepth/2,Math.min(nw.y,se.y)),maxZ=Math.min(project.worldDepth/2,Math.max(nw.y,se.y));
  if(maxX<=minX||maxZ<=minZ)return;
- const cols=120,rows=150,positions=[],uvs=[],indices=[];
+ const cols=240,rows=300,positions=[],uvs=[],indices=[];
  for(let r=0;r<=rows;r++)for(let c=0;c<=cols;c++){
   const x=minX+(maxX-minX)*c/cols,z=minZ+(maxZ-minZ)*r/rows;
   const metricX=x/project.factor+project.originMetric.x,metricY=-z/project.factor+project.originMetric.y;
