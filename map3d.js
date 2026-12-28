@@ -1,5 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+import { MapControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/MapControls.js';
 import { mergeGeometries } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js';
 
 const DATA_URL='https://opengtamap.org/db/latest/leonida.geojson.gz';
@@ -9,7 +9,7 @@ const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x087f9d);scene.fog=new THREE.Fog(0x087f9d,1450,5200);
 const camera=new THREE.PerspectiveCamera(48,1,.1,6000);camera.position.set(0,420,620);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.outputColorSpace=THREE.SRGBColorSpace;$('viewport').appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);let saved3DView=null;controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=1.02;controls.minPolarAngle=.20;controls.minDistance=18;controls.maxDistance=50000;controls.target.set(0,0,0);
+const controls=new MapControls(camera,renderer.domElement);controls.screenSpacePanning=false;controls.zoomSpeed=.85;controls.rotateSpeed=.55;controls.panSpeed=.9;let saved3DView=null;controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=1.02;controls.minPolarAngle=.20;controls.minDistance=18;controls.maxDistance=50000;controls.target.set(0,0,0);
 scene.add(new THREE.HemisphereLight(0xc9f4f0,0x304c35,2.15));const sun=new THREE.DirectionalLight(0xfff0d2,2.0);sun.position.set(-300,600,250);scene.add(sun);
 const world=new THREE.Group();scene.add(world);const pinGroup=new THREE.Group();scene.add(pinGroup);const placeLabelGroup=new THREE.Group();scene.add(placeLabelGroup);
 const roadColors={motorway:0xf7d18a,trunk:0xe9c58f,primary:0xe7d8b8,secondary:0xd4d0c4,tertiary:0xc2c9bd,unclassified:0xaebcaf,residential:0x9daea4,living_street:0x9daea4,service:0x899d96,track:0x9aa77d,pedestrian:0xd9c6a0,footway:0xb6c59b,cycleway:0x70c9bd};
