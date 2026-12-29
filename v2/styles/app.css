@@ -183,3 +183,7 @@
 /* Manual achievement tracking */
 #new-achievement-score{width:88px}
 @media(max-width:420px){#new-achievement-score{width:100%}}
+
+#achievement-form{grid-template-columns:minmax(0,1fr) 88px auto}
+#achievement-form input{width:100%}
+@media(max-width:420px){#achievement-form{grid-template-columns:1fr}}
