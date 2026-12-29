@@ -151,3 +151,12 @@
 .diagnostics-warning{padding:12px;border:1px solid #806c45;border-radius:8px;background:#302a20;color:#e5d3a9;font-size:9px;line-height:1.6}
 .diagnostics-actions{justify-content:space-between}
 @media(max-width:520px){.diagnostics-grid{grid-template-columns:1fr 1fr}.diagnostics-actions{flex-wrap:wrap}.diagnostics-actions button{flex:1}}
+
+
+/* Developer Assistant: individual self-test results */
+.diagnostic-check-list{grid-column:1/-1;display:grid;gap:7px;margin-top:5px}
+.diagnostic-check{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:#151b22}
+.diagnostic-check strong{font-size:9px;color:var(--text)}
+.diagnostic-check>span{font-size:8px;font-weight:800;color:#9bd0a7}
+.diagnostic-check>span[data-status="PRÜFEN"]{color:#e5b878}
+.diagnostic-check small{grid-column:1/-1;color:var(--muted);font-size:8px;line-height:1.5}
