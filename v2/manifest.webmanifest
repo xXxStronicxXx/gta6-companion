@@ -4,8 +4,17 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#111318",
   "theme_color": "#111318",
   "lang": "de",
-  "description": "Dein persönlicher Gaming-Hub für Spiele, Fortschritt, Guides und Community."
+  "description": "Dein persönlicher Gaming-Hub für Spiele, Fortschritt, Guides und Community.",
+  "icons": [
+    {
+      "src": "./assets/gamer-place-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
