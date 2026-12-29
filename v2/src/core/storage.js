@@ -3,9 +3,17 @@
  * Centralizes JSON parsing and handles unavailable/quota-limited storage.
  * This is not a cloud-sync or security boundary.
  */
+function getStorage() {
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export function readJson(key, fallback = null) {
   try {
-    const raw = globalThis.localStorage?.getItem(key);
+    const raw = getStorage()?.getItem(key);
     if (raw === null || raw === undefined) return fallback;
     return JSON.parse(raw);
   } catch {
@@ -15,7 +23,9 @@ export function readJson(key, fallback = null) {
 
 export function writeJson(key, value) {
   try {
-    globalThis.localStorage?.setItem(key, JSON.stringify(value));
+    const storage = getStorage();
+    if (!storage) return false;
+    storage.setItem(key, JSON.stringify(value));
     return true;
   } catch {
     return false;
@@ -24,7 +34,7 @@ export function writeJson(key, value) {
 
 export function readText(key, fallback = "") {
   try {
-    return globalThis.localStorage?.getItem(key) ?? fallback;
+    return getStorage()?.getItem(key) ?? fallback;
   } catch {
     return fallback;
   }
@@ -32,7 +42,9 @@ export function readText(key, fallback = "") {
 
 export function writeText(key, value) {
   try {
-    globalThis.localStorage?.setItem(key, String(value));
+    const storage = getStorage();
+    if (!storage) return false;
+    storage.setItem(key, String(value));
     return true;
   } catch {
     return false;
