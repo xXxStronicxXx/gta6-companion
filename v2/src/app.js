@@ -1,5 +1,5 @@
 import { readJson, readText, writeJson, writeText } from "./core/storage.js";
-import { validateGame, validateProfile } from "./core/validation.js";
+import { validateGame } from "./core/validation.js";
 import { addGame, removeGameById, updateGameById } from "./core/library.js";
 import { buildProfile } from "./core/profile.js";
 
