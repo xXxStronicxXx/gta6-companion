@@ -140,3 +140,14 @@
 .app-message[data-type="error"]{border-color:#b66a68;background:#302122}
 .app-message[hidden]{display:none}
 @media(max-width:760px){.footer-feedback{font-size:9px}.app-message{right:12px;bottom:calc(86px + env(safe-area-inset-bottom));left:12px;max-width:none}}
+
+
+/* Developer Assistant diagnostics */
+.diagnostics-modal{max-height:min(88vh,780px);overflow:auto}
+.diagnostics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0}
+.diagnostic-stat{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#151b22}
+.diagnostic-stat span{color:var(--muted);font-size:8px;letter-spacing:.08em;text-transform:uppercase}
+.diagnostic-stat strong{font-size:12px;color:var(--text);overflow-wrap:anywhere}
+.diagnostics-warning{padding:12px;border:1px solid #806c45;border-radius:8px;background:#302a20;color:#e5d3a9;font-size:9px;line-height:1.6}
+.diagnostics-actions{justify-content:space-between}
+@media(max-width:520px){.diagnostics-grid{grid-template-columns:1fr 1fr}.diagnostics-actions{flex-wrap:wrap}.diagnostics-actions button{flex:1}}
