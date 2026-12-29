@@ -4,7 +4,8 @@ const app = {
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
   tutorialStep: 0,
-  messageTimer: null
+  messageTimer: null,
+  runtimeErrors: []
 };
 
 const tutorialSteps = [
@@ -285,7 +286,140 @@ function initFeedback() {
   });
 }
 
+function captureRuntimeDiagnostics() {
+  const addError = (kind, message, source = "", line = 0, column = 0) => {
+    app.runtimeErrors.push({
+      kind,
+      message: String(message || "Unbekannter Fehler").slice(0, 500),
+      source: String(source || "").split("?")[0].slice(-180),
+      line: Number(line) || 0,
+      column: Number(column) || 0,
+      at: new Date().toISOString()
+    });
+    if (app.runtimeErrors.length > 40) app.runtimeErrors.shift();
+  };
+  window.addEventListener("error", event => {
+    addError("JavaScript", event.message, event.filename, event.lineno, event.colno);
+  });
+  window.addEventListener("unhandledrejection", event => {
+    const reason = event.reason;
+    addError("Promise", reason instanceof Error ? reason.message : String(reason || "Unbekannter Promise-Fehler"));
+  });
+}
+
+function collectDiagnostics() {
+  const storage = [];
+  let storageAvailable = true;
+  try {
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (!key) continue;
+      const value = localStorage.getItem(key) || "";
+      storage.push({ key, characters: value.length });
+    }
+  } catch {
+    storageAvailable = false;
+  }
+  const games = readGames();
+  const reports = readFeedback();
+  const serviceWorkerSupported = "serviceWorker" in navigator;
+  return {
+    product: "Gamer Place",
+    reportVersion: 1,
+    appVersion: app.version,
+    createdAt: new Date().toISOString(),
+    environment: {
+      userAgent: navigator.userAgent,
+      language: navigator.language,
+      platform: navigator.platform || "Nicht verfügbar",
+      online: navigator.onLine,
+      screen: { width: screen.width, height: screen.height, pixelRatio: window.devicePixelRatio || 1 },
+      viewport: { width: window.innerWidth, height: window.innerHeight },
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+    },
+    capabilities: {
+      localStorage: storageAvailable,
+      serviceWorkerSupported,
+      serviceWorkerRegistrations: serviceWorkerSupported ? "Status wird beim PWA-Ausbau ergänzt" : "Nicht unterstützt"
+    },
+    localDemo: {
+      gameCount: games.length,
+      feedbackReportCount: reports.length,
+      storageKeys: storage
+    },
+    implementedModules: {
+      profileDemo: Boolean(localStorage.getItem(app.profileKey)),
+      personalGameLibrary: true,
+      personalGameHub: true,
+      feedbackForm: true,
+      realAuthentication: false,
+      cloudSync: false,
+      xboxSync: false,
+      screenshotVideoScanner: false,
+      rewardsBackend: false,
+      communityBackend: false,
+      liveGameMaps: false
+    },
+    runtimeErrors: [...app.runtimeErrors]
+  };
+}
+
+function renderDiagnostics() {
+  const report = collectDiagnostics();
+  const summary = [
+    ["App-Version", report.appVersion],
+    ["Verbindung", report.environment.online ? "Online" : "Offline"],
+    ["Bildschirm", `${report.environment.screen.width} × ${report.environment.screen.height}`],
+    ["Bibliothek", `${report.localDemo.gameCount} Spiele`],
+    ["Feedback", `${report.localDemo.feedbackReportCount} lokale Meldungen`],
+    ["Erfasste Fehler", String(report.runtimeErrors.length)]
+  ];
+  const grid = document.querySelector("#diagnostics-summary");
+  grid.replaceChildren();
+  summary.forEach(([label, value]) => {
+    const item = document.createElement("div");
+    item.className = "diagnostic-stat";
+    const title = document.createElement("span");
+    title.textContent = label;
+    const data = document.createElement("strong");
+    data.textContent = value;
+    item.append(title, data);
+    grid.append(item);
+  });
+}
+
+function closeDiagnostics() {
+  document.querySelector("#diagnostics-modal").hidden = true;
+}
+
+function initDiagnostics() {
+  document.querySelector("#open-diagnostics").addEventListener("click", () => {
+    renderDiagnostics();
+    document.querySelector("#diagnostics-modal").hidden = false;
+    document.querySelector("#close-diagnostics").focus();
+  });
+  document.querySelector("#close-diagnostics").addEventListener("click", closeDiagnostics);
+  document.querySelector("#refresh-diagnostics").addEventListener("click", renderDiagnostics);
+  document.querySelector("#diagnostics-modal").addEventListener("click", event => {
+    if (event.target.id === "diagnostics-modal") closeDiagnostics();
+  });
+  document.querySelector("#export-diagnostics").addEventListener("click", () => {
+    const report = collectDiagnostics();
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `gamer-place-diagnose-v${app.version}-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    showAppMessage("Diagnosebericht erstellt. Du kannst die JSON-Datei hier im Chat anhängen.", "success");
+  });
+}
+
 function init() {
+  captureRuntimeDiagnostics();
   document.documentElement.dataset.appVersion = app.version;
   document.querySelector("#app-version").textContent = `v${app.version}`;
   initNavigation();
@@ -293,6 +427,7 @@ function init() {
   initGames();
   initGameHub();
   initFeedback();
+  initDiagnostics();
   ["#start-setup", "#reopen-tutorial", "#bottom-tutorial"].forEach(selector => {
     document.querySelector(selector)?.addEventListener("click", openTutorial);
   });
@@ -312,6 +447,7 @@ function init() {
     if (event.key === "Escape" && !document.querySelector("#profile-modal").hidden) closeProfile();
     if (event.key === "Escape" && !document.querySelector("#game-modal").hidden) closeGameHub();
     if (event.key === "Escape" && !document.querySelector("#feedback-modal").hidden) closeFeedback();
+    if (event.key === "Escape" && !document.querySelector("#diagnostics-modal").hidden) closeDiagnostics();
   });
   if (!localStorage.getItem(app.tutorialKey)) openTutorial();
 }
