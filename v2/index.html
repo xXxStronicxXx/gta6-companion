@@ -3,50 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10110f">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Gamer Place – dein persönlicher Gaming-Hub.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="KYREN361">
+  <meta name="apple-mobile-web-app-title" content="Gamer Place">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles/app.css">
-  <title>KYREN361 — Leonida Companion</title>
+  <title>Gamer Place — Dein Gaming-Hub</title>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="KYREN361 Startseite"><span class="brand-mark">K</span><span>KYREN<span class="brand-accent">361</span></span></a>
-      <span class="edition">LEONIDA COMPANION <i>V2.0</i></span>
-    </header>
-    <main id="app" tabindex="-1">
-      <section class="hero" id="home">
-        <div class="hero-copy">
-          <p class="eyebrow">DEIN PERSÖNLICHER GAME TRACKER</p>
-          <h1>Dein Weg durch<br><em>Leonida.</em></h1>
-          <p class="hero-subtitle">Missionen. Entdeckungen. 100 Prozent.</p>
-          <a class="primary-link" href="#progress">Fortschritt ansehen <span>↗</span></a>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Hauptnavigation">
+      <a class="brand" href="#home" aria-label="Gamer Place Startseite">
+        <span class="brand-symbol">G<span>P</span></span>
+        <span class="brand-name">GAMER<span>PLACE</span></span>
+      </a>
+      <div class="sidebar-label">MENÜ</div>
+      <nav class="main-nav">
+        <a class="nav-link active" href="#home" aria-current="page"><span class="nav-icon">⌂</span>Übersicht</a>
+        <a class="nav-link" href="#games"><span class="nav-icon">▣</span>Meine Games</a>
+        <a class="nav-link" href="#scanner"><span class="nav-icon">⌗</span>Smart Sync</a>
+        <a class="nav-link" href="#rewards"><span class="nav-icon">✧</span>Rewards</a>
+        <a class="nav-link" href="#community"><span class="nav-icon">◎</span>Community</a>
+        <a class="nav-link" href="#calendar"><span class="nav-icon">▦</span>Kalender & News</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="live-dot"></span><span>Dein Gaming-Hub<br><strong>Alles im Blick.</strong></span></div>
+        <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span>Einstellungen</a>
+        <div class="sidebar-version">GAMER PLACE <span>FOUNDATION 0.1</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-symbol">G<span>P</span></span><strong>GAMER PLACE</strong></div>
+        <div class="breadcrumb"><span>GAMER PLACE</span><b>/</b> ÜBERSICHT</div>
+        <div class="topbar-actions">
+          <button class="icon-button" type="button" aria-label="Benachrichtigungen" title="Benachrichtigungen">♧<i></i></button>
+          <button class="profile-chip" type="button" id="open-profile" aria-label="Spielerprofil öffnen"><span class="avatar">GP</span><span><strong>Dein Profil</strong><small>Level 1 · Neuling</small></span><span class="chevron">⌄</span></button>
         </div>
-        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="coast coast-one"></div><div class="coast coast-two"></div><div class="hero-grain"></div></div>
-        <div class="hero-index">01 <span>/</span> LEONIDA</div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">DEIN GAMING-ZUHAUSE</p>
+          <h1>Willkommen bei <em>Gamer Place.</em></h1>
+          <p class="welcome-copy">Deine Spiele. Dein Fortschritt. Dein nächstes Ziel.</p>
+        </div>
+        <button class="secondary-button" type="button" id="reopen-tutorial"><span>ⓘ</span> Einführung ansehen</button>
       </section>
 
-      <section class="section-heading" id="progress"><div><p class="eyebrow">ÜBERSICHT</p><h2>Dein Fortschritt</h2></div><span class="status">BEREIT</span></section>
-      <section class="stats-grid" aria-label="Fortschrittsübersicht">
-        <article class="stat-card stat-main"><span class="stat-label">GESAMTFORTSCHRITT</span><strong id="overall">0<span>%</span></strong><div class="progress-track"><span id="overall-bar"></span></div><small id="overall-note">Deine Reise beginnt hier.</small></article>
-        <article class="stat-card"><span class="stat-label">MISSIONEN</span><strong>—</strong><small>Wird eingerichtet</small></article>
-        <article class="stat-card"><span class="stat-label">SAMMELSTÜCKE</span><strong>—</strong><small>Wird eingerichtet</small></article>
+      <section class="hero-panel" aria-label="Gamer Place Begrüßung">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+          <div class="hero-kicker"><span class="live-dot"></span> DEIN NÄCHSTES LEVEL BEGINNT HIER</div>
+          <h2>Play more.<br><em>Discover everything.</em></h2>
+          <p>Behalte Erfolge, Fundorte und Ziele im Blick – spielübergreifend an einem Ort.</p>
+          <button class="primary-button" type="button" id="start-setup">Gamer Place einrichten <span>↗</span></button>
+        </div>
+        <div class="hero-emblem" aria-hidden="true"><div class="emblem-ring"><div class="emblem-core">I</div></div><span>RANGSYSTEM</span></div>
+        <div class="hero-index">GP <span>—</span> 001</div>
       </section>
 
-      <section class="section-heading"><div><p class="eyebrow">DEINE WERKZEUGE</p><h2>Alles an einem Ort</h2></div></section>
-      <section class="module-grid">
-        <a class="module-card" href="#story"><span class="module-number">01</span><span class="module-icon">◈</span><h3>Story & Missionen</h3><p>Behalte deine Geschichte im Blick.</p><span class="module-arrow">↗</span></a>
-        <a class="module-card" href="#map"><span class="module-number">02</span><span class="module-icon">⌖</span><h3>Leonida Karte</h3><p>Orte und Entdeckungen verwalten.</p><span class="module-arrow">↗</span></a>
-        <a class="module-card" href="#collectibles"><span class="module-number">03</span><span class="module-icon">◇</span><h3>Sammlungen</h3><p>Fundstücke und Aktivitäten tracken.</p><span class="module-arrow">↗</span></a>
-        <a class="module-card" href="#achievements"><span class="module-number">04</span><span class="module-icon">✳</span><h3>Xbox Erfolge</h3><p>Deine Erfolge manuell abhaken.</p><span class="module-arrow">↗</span></a>
+      <section class="section-title-row">
+        <div><p class="eyebrow">DEIN STATUS</p><h2>Spielerübersicht</h2></div>
+        <span class="section-meta">DEMO-ANZEIGE</span>
+      </section>
+      <section class="overview-grid" aria-label="Spielerübersicht">
+        <article class="overview-card rank-card">
+          <div class="card-topline"><span>DEIN RANG</span><span class="tiny-emblem">✧</span></div>
+          <div class="rank-main"><div class="rank-badge">I</div><div><strong>Level 1</strong><small>Neuling</small></div></div>
+          <div class="xp-line"><span>0 XP</span><span>1.000 XP bis Level 2</span></div>
+          <div class="xp-track"><span style="width:0%"></span></div>
+          <small class="muted">Dein Fortschritt wird nach der Einrichtung erfasst.</small>
+        </article>
+        <article class="overview-card">
+          <div class="card-topline"><span>MEINE GAMES</span><span class="card-icon">▣</span></div>
+          <strong class="metric">0</strong><p class="metric-caption">Spiele in deiner Bibliothek</p>
+          <a class="text-link" href="#games">Bibliothek ansehen <span>↗</span></a>
+        </article>
+        <article class="overview-card">
+          <div class="card-topline"><span>REWARDS</span><span class="card-icon">✧</span></div>
+          <strong class="metric">0 <small>Coins</small></strong><p class="metric-caption">Dein Weg beginnt hier</p>
+          <a class="text-link" href="#rewards">Rewards entdecken <span>↗</span></a>
+        </article>
       </section>
 
-      <section class="coming-soon" id="story"><span class="eyebrow">NÄCHSTER AUSBAUSCHRITT</span><h2>Ein Fundament.<br>Viele Möglichkeiten.</h2><p>Die neue Oberfläche steht. Als Nächstes folgen die getrennten Datenmodule, sichere lokale Spielstände und die eigentlichen Tracker.</p></section>
+      <section class="section-title-row lower-heading">
+        <div><p class="eyebrow">DEINE ZENTRALE</p><h2>Alles an einem Ort.</h2></div>
+        <span class="section-meta">DEIN HUB</span>
+      </section>
+      <section class="feature-grid">
+        <a class="feature-card" href="#games"><span class="feature-number">01</span><span class="feature-icon">▣</span><h3>Meine Games</h3><p>Deine persönliche Bibliothek und individuelle Spielstände.</p><span class="feature-arrow">↗</span></a>
+        <a class="feature-card" href="#scanner"><span class="feature-number">02</span><span class="feature-icon">⌗</span><h3>Smart Sync</h3><p>Scans sammeln, erkennen und Fortschritt gesammelt abgleichen.</p><span class="feature-arrow">↗</span></a>
+        <a class="feature-card" href="#rewards"><span class="feature-number">03</span><span class="feature-icon">✧</span><h3>Level & Rewards</h3><p>XP, Coins, Prestige, Embleme und Herausforderungen.</p><span class="feature-arrow">↗</span></a>
+        <a class="feature-card" href="#community"><span class="feature-number">04</span><span class="feature-icon">◎</span><h3>Community</h3><p>Freunde, geprüfte Guides und gemeinsame Entdeckungen.</p><span class="feature-arrow">↗</span></a>
+      </section>
+
+      <section class="bottom-callout">
+        <div><p class="eyebrow">GUT ZU WISSEN</p><h2>Einfach starten. Schritt für Schritt mehr entdecken.</h2><p>Die Einführung zeigt dir, wie du dein Profil einrichtest, Spiele hinzufügst und deinen Fortschritt aktuell hältst.</p></div>
+        <button class="secondary-button" type="button" id="bottom-tutorial">Tutorial öffnen <span>↗</span></button>
+      </section>
+      <footer class="footer"><span>GAMER PLACE</span><span>UNABHÄNGIGES GAMING-PROJEKT · FOUNDATION BUILD</span></footer>
     </main>
-    <footer><span>KYREN361</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH ROCKSTAR GAMES OR XBOX</span></footer>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <a class="active" href="#home"><span>⌂</span>Home</a>
+    <a href="#games"><span>▣</span>Games</a>
+    <a href="#scanner"><span>⌗</span>Sync</a>
+    <a href="#rewards"><span>✧</span>Rewards</a>
+    <a href="#community"><span>◎</span>Community</a>
+  </nav>
+
+  <div class="modal-backdrop" id="tutorial-modal" hidden>
+    <section class="tutorial-modal" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+      <button class="modal-close" id="close-tutorial" type="button" aria-label="Einführung schließen">×</button>
+      <div class="tutorial-brand"><span class="brand-symbol">G<span>P</span></span><span>GAMER PLACE · QUICK START</span></div>
+      <div class="tutorial-progress"><span id="tutorial-progress-bar"></span></div>
+      <p class="eyebrow" id="tutorial-step-label">SCHRITT 1 VON 5</p>
+      <h2 id="tutorial-title">Willkommen in deinem Gaming-Hub.</h2>
+      <p id="tutorial-copy">Wir richten Gamer Place gemeinsam ein. Du kannst die Einführung jederzeit erneut öffnen.</p>
+      <div class="tutorial-actions"><button class="secondary-button" id="tutorial-skip" type="button">Später</button><button class="primary-button" id="tutorial-next" type="button">Weiter <span>→</span></button></div>
+    </section>
   </div>
   <script type="module" src="./src/app.js"></script>
 </body>
