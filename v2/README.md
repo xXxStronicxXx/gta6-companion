@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.1.7
+## Aktueller Entwicklungsstand — v0.1.8
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
@@ -29,6 +29,7 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - `src/app.js` — App-Start und UI-Orchestrierung
 - `src/core/storage.js` — zentraler Adapter für lokalen JSON-/Textspeicher
 - `src/core/validation.js` — gemeinsame Validierung für Spielerprofile und Spieleinträge
+- `src/core/library.js` — reine Funktionen zum Hinzufügen, Entfernen, Aktualisieren und Erkennen doppelter Spiele
 - `tests/core.test.js` — automatisierte Tests der Kernmodule
 - `package.json` — Testbefehl auf Basis von Node.js
 - `database/` — review-only SQL-Entwürfe, nicht deployed
