@@ -2,8 +2,11 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.6.1
+## Aktueller Entwicklungsstand — v0.6.2
 
+- Eigenes Gamer-Place-App-Symbol als skalierbares SVG für PWA, Browser und Desktop-Verknüpfungen
+- Animierter Startbildschirm beim App-Start mit Berücksichtigung der Systemeinstellung für reduzierte Bewegung
+- PWA-Manifest mit App-Name, Start-URL, Standalone-Modus und Icon
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
 - Spielerübersicht mit ausdrücklich als Demo gekennzeichneten Werten
@@ -40,7 +43,8 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - `tests/core.test.js` — automatisierte Tests der Kernmodule
 - `package.json` — Testbefehl auf Basis von Node.js
 - `database/` — review-only SQL-Entwürfe, nicht deployed
-- `manifest.webmanifest` — PWA-Metadaten
+- `manifest.webmanifest` — PWA-Metadaten und Installationssymbol
+- `assets/gamer-place-icon.svg` — skalierbares App- und Browser-Symbol
 - `ARCHITECTURE.md` — technische Gesamtarchitektur
 
 ## Version 0.5.1
