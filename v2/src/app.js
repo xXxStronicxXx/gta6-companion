@@ -3,7 +3,7 @@ import { validateGame, validateProfile } from "./core/validation.js";
 import { addGame, removeGameById, updateGameById } from "./core/library.js";
 
 const app = {
-  version: "0.1.8",
+  version: "0.1.9",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
