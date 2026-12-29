@@ -23,6 +23,7 @@
       <nav class="main-nav">
         <a class="nav-link active" href="#home" aria-current="page"><span class="nav-icon">⌂</span>Übersicht</a>
         <a class="nav-link" href="#games"><span class="nav-icon">▣</span>Meine Games</a>
+        <a class="nav-link" href="#history"><span class="nav-icon">◷</span>Gaming-History</a>
         <a class="nav-link" href="#scanner"><span class="nav-icon">⌗</span>Smart Sync</a>
         <a class="nav-link" href="#rewards"><span class="nav-icon">✧</span>Rewards</a>
         <a class="nav-link" href="#community"><span class="nav-icon">◎</span>Community</a>
@@ -116,6 +117,20 @@
         <div class="library-list" id="library-list" aria-live="polite">
           <div class="library-empty"><span>▣</span><strong>Deine Bibliothek wartet auf dich.</strong><p>Füge dein erstes Spiel hinzu. Deine Einträge bleiben in dieser Demo lokal auf diesem Gerät.</p></div>
         </div>
+      </section>
+
+      <section class="gaming-history" id="history" aria-labelledby="history-title">
+        <div class="section-title-row">
+          <div><p class="eyebrow">DEIN WEG</p><h2 id="history-title">Gaming-History</h2></div>
+          <span class="section-meta"><span id="history-count">0</span> AKTIVITÄTEN</span>
+        </div>
+        <p class="history-intro">Deine bestätigten Aktionen – chronologisch und mit Quelle dokumentiert.</p>
+        <div class="history-filters">
+          <label><span class="sr-only">Aktivität filtern</span><select id="history-type"><option value="">Alle Aktivitäten</option><option value="game-added">Spiele hinzugefügt</option><option value="game-status">Spielstatus</option><option value="objective-completed">Ziele erledigt</option><option value="achievement-unlocked">Erfolge freigeschaltet</option></select></label>
+          <label><span class="sr-only">Quelle filtern</span><select id="history-source"><option value="">Alle Quellen</option><option value="manual">Manuell</option><option value="screenshot">Screenshot</option><option value="video">Video</option><option value="xbox">Xbox</option></select></label>
+          <label><span class="sr-only">Chronik durchsuchen</span><input id="history-search" type="search" placeholder="Chronik durchsuchen …"></label>
+        </div>
+        <div class="history-list" id="history-list" aria-live="polite"></div>
       </section>
 
       <section class="section-title-row lower-heading">
