@@ -378,6 +378,7 @@ function collectDiagnostics() {
       serviceWorkerSupported,
       serviceWorkerRegistrations: serviceWorkerSupported ? "Status wird beim PWA-Ausbau ergänzt" : "Nicht unterstützt"
     },
+    healthChecks: runDiagnosticsChecks(),
     localDemo: {
       gameCount: games.length,
       feedbackReportCount: reports.length,
@@ -402,13 +403,15 @@ function collectDiagnostics() {
 
 function renderDiagnostics() {
   const report = collectDiagnostics();
+  const checks = report.healthChecks || [];
   const summary = [
     ["App-Version", report.appVersion],
     ["Verbindung", report.environment.online ? "Online" : "Offline"],
     ["Bildschirm", `${report.environment.screen.width} × ${report.environment.screen.height}`],
     ["Bibliothek", `${report.localDemo.gameCount} Spiele`],
     ["Feedback", `${report.localDemo.feedbackReportCount} lokale Meldungen`],
-    ["Erfasste Fehler", String(report.runtimeErrors.length)]
+    ["Erfasste Fehler", String(report.runtimeErrors.length)],
+    ["Systemprüfungen", `${checks.filter(item => item.status === "OK").length}/${checks.length} OK`]
   ];
   const grid = document.querySelector("#diagnostics-summary");
   grid.replaceChildren();
@@ -422,9 +425,25 @@ function renderDiagnostics() {
     item.append(title, data);
     grid.append(item);
   });
+  const details = document.createElement("div");
+  details.className = "diagnostic-check-list";
+  checks.forEach(result => {
+    const line = document.createElement("div");
+    line.className = "diagnostic-check";
+    const name = document.createElement("strong");
+    name.textContent = result.name;
+    const status = document.createElement("span");
+    status.textContent = result.status;
+    status.dataset.status = result.status;
+    const detail = document.createElement("small");
+    detail.textContent = result.detail;
+    line.append(name, status, detail);
+    details.append(line);
+  });
+  grid.append(details);
 }
 
-function closeDiagnostics() {
+function closeDiagnostics()
   document.querySelector("#diagnostics-modal").hidden = true;
 }
 
