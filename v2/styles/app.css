@@ -179,3 +179,7 @@
 .objective-list .is-complete{text-decoration:line-through;color:var(--muted)}
 .objective-empty{margin:8px 0 0;color:var(--muted);font-size:9px}
 @media(max-width:420px){.objective-form{grid-template-columns:1fr}.objective-form button{width:100%}}
+
+/* Manual achievement tracking */
+#new-achievement-score{width:88px}
+@media(max-width:420px){#new-achievement-score{width:100%}}
