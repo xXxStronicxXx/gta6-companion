@@ -28,3 +28,17 @@ export function updateGameById(games, id, changes) {
   if (!Array.isArray(games)) return [];
   return games.map(game => game?.id === id ? { ...game, ...changes, id: game.id } : game);
 }
+
+
+/**
+ * Filters a personal game library by name, platform, progress, and notes.
+ * An empty query returns a shallow copy of the complete library.
+ */
+export function searchGames(games, query = "") {
+  if (!Array.isArray(games)) return [];
+  const normalized = String(query || "").trim().toLocaleLowerCase();
+  if (!normalized) return [...games];
+  return games.filter(game => [
+    game?.name, game?.platform, game?.progress, game?.notes
+  ].some(value => String(value || "").toLocaleLowerCase().includes(normalized)));
+}
