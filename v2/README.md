@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.1.4 + Stabilitätskorrektur (Entwicklungsstand)
+## Aktueller Entwicklungsstand — v0.1.5 + erste Modultrennung (Entwicklungsstand)
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
@@ -23,11 +23,19 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 
 - `index.html` — App-Einstieg und Oberfläche
 - `styles/app.css` — Designsystem und responsive Layout
-- `src/app.js` — App-Start und Demo-Interaktionen
+- `src/app.js` — App-Start und UI-Orchestrierung
+- `src/core/storage.js` — zentraler Adapter für lokalen JSON-/Textspeicher
 - `src/core/` — vorbereitete Kernmodule (Ausbau folgt)
 - `database/` — review-only SQL-Entwürfe, nicht deployed
 - `manifest.webmanifest` — PWA-Metadaten
 - `ARCHITECTURE.md` — technische Gesamtarchitektur
+
+## Version 0.1.5
+
+- Browser-Speicherzugriffe für Profil, Spielebibliothek und Feedback über ein gemeinsames Kernmodul gebündelt.
+- JSON-Lese-/Schreibzugriffe sind gegen beschädigte Daten, blockierten Speicher und Speicherquota abgesichert.
+- Moduldatei wird vom Service Worker in den App-Shell-Cache aufgenommen.
+- Die Daten bleiben weiterhin lokal und sind nicht zwischen Geräten synchronisiert.
 
 ## Version 0.1.4
 
