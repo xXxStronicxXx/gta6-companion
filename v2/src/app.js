@@ -1,5 +1,5 @@
 const app = {
-  version: "0.1.1",
+  version: "0.1.2",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -305,6 +305,42 @@ function captureRuntimeDiagnostics() {
     const reason = event.reason;
     addError("Promise", reason instanceof Error ? reason.message : String(reason || "Unbekannter Promise-Fehler"));
   });
+}
+
+function runDiagnosticsChecks() {
+  const checks = [];
+  const check = (name, passed, detail) => checks.push({ name, status: passed ? "OK" : "PRÜFEN", detail });
+  const requiredElements = ["#library-list", "#add-game-form", "#profile-form", "#game-details-form", "#feedback-form", "#diagnostics-summary", "#tutorial-modal"];
+  const missing = requiredElements.filter(selector => !document.querySelector(selector));
+  check("Kern-Oberfläche", missing.length === 0, missing.length ? `Fehlende Elemente: ${missing.join(", ")}` : "Alle wichtigen Oberflächenelemente vorhanden");
+  let storageWritable = false;
+  const probeKey = "__gamer_place_diagnostic_probe__";
+  try {
+    localStorage.setItem(probeKey, "ok");
+    storageWritable = localStorage.getItem(probeKey) === "ok";
+    localStorage.removeItem(probeKey);
+  } catch {
+    storageWritable = false;
+  }
+  check("Lokaler Speicher", storageWritable, storageWritable ? "Lesen und Schreiben möglich" : "Speicherzugriff fehlgeschlagen oder blockiert");
+  const gamesRaw = localStorage.getItem("gamer-place-demo-games");
+  let gamesValid = true;
+  try {
+    if (gamesRaw !== null) gamesValid = Array.isArray(JSON.parse(gamesRaw));
+  } catch { gamesValid = false; }
+  check("Bibliotheksdaten", gamesValid, gamesValid ? "Datenformat lesbar" : "Gespeicherte Spieldaten sind beschädigt oder ungültig");
+  const profileRaw = localStorage.getItem(app.profileKey);
+  let profileValid = true;
+  try {
+    if (profileRaw !== null) {
+      const profile = JSON.parse(profileRaw);
+      profileValid = Boolean(profile && typeof profile === "object" && typeof profile.name === "string");
+    }
+  } catch { profileValid = false; }
+  check("Profildaten", profileValid, profileValid ? "Datenformat lesbar" : "Gespeicherte Profildaten sind beschädigt oder ungültig");
+  check("JavaScript-Laufzeit", app.runtimeErrors.length === 0, app.runtimeErrors.length ? `${app.runtimeErrors.length} Fehler seit dem Laden erfasst` : "Keine erfassten Laufzeitfehler seit dem Laden");
+  check("Netzwerk", navigator.onLine, navigator.onLine ? "Browser meldet eine Online-Verbindung" : "Browser meldet Offline-Status");
+  return checks;
 }
 
 function collectDiagnostics() {
