@@ -8,11 +8,21 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Gamer Place">
+  <link rel="icon" type="image/svg+xml" href="./assets/gamer-place-icon.svg">
+  <link rel="apple-touch-icon" href="./assets/gamer-place-icon.svg">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles/app.css">
   <title>Gamer Place — Dein Gaming-Hub</title>
 </head>
 <body>
+  <div class="app-splash" id="app-splash" role="status" aria-label="Gamer Place startet">
+    <div class="splash-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 5 88 27v46L50 95 12 73V27L50 5Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M67 31H45c-12 0-20 8-20 19s8 19 20 19h8V54H40V45h27v24H45C27 69 16 58 16 50s11-19 29-19h22Z" fill="currentColor"/><path d="M56 31h13c10 0 16 6 16 15s-6 15-16 15H56V50h12c3 0 5-1 5-4s-2-4-5-4H56Z" fill="currentColor"/></svg></div>
+    <p class="splash-kicker">WELCOME TO YOUR GAMING WORLD</p>
+    <h1>GAMER <span>PLACE</span></h1>
+    <p class="splash-subtitle">Dein Spiel. Dein Fortschritt. Dein Platz.</p>
+    <div class="splash-loader" aria-hidden="true"><span></span></div>
+    <small>INITIALISIERE GAMER PLACE</small>
+  </div>
   <div class="app-layout">
     <aside class="sidebar" aria-label="Hauptnavigation">
       <a class="brand" href="#home" aria-label="Gamer Place Startseite">
