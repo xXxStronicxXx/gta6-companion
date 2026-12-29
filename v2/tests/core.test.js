@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validateGame, validateProfile } from "../src/core/validation.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
-import { addGame, isDuplicateGame, removeGameById, updateGameById } from "../src/core/library.js";
+import { addGame, isDuplicateGame, removeGameById, searchGames, updateGameById } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
 
 
@@ -117,4 +117,24 @@ test("profile model accepts maximum supported name and bio lengths", () => {
   assert.equal(result.valid, true);
   assert.equal(result.value.name.length, 40);
   assert.equal(result.value.bio.length, 300);
+});
+
+
+test("library search matches game name, platform, progress, and notes", () => {
+  const games = [
+    { id: "1", name: "Halo Infinite", platform: "xbox", progress: "In Bearbeitung", notes: "Campaign" },
+    { id: "2", name: "Stardew Valley", platform: "pc", progress: "Abgeschlossen", notes: "Farm" }
+  ];
+  assert.deepEqual(searchGames(games, "HALO").map(game => game.id), ["1"]);
+  assert.deepEqual(searchGames(games, "xbox").map(game => game.id), ["1"]);
+  assert.deepEqual(searchGames(games, "abgeschlossen").map(game => game.id), ["2"]);
+  assert.deepEqual(searchGames(games, "farm").map(game => game.id), ["2"]);
+});
+
+test("library search returns all games for an empty query and handles invalid input", () => {
+  const games = [{ id: "1", name: "Halo" }];
+  assert.deepEqual(searchGames(games, "   "), games);
+  assert.notEqual(searchGames(games, ""), games);
+  assert.deepEqual(searchGames(null, "halo"), []);
+  assert.deepEqual(searchGames(games, "missing"), []);
 });
