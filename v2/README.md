@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.1.3 + PWA Offline-Grundlage (Entwicklungsstand)
+## Aktueller Entwicklungsstand — v0.1.4 + Stabilitätskorrektur (Entwicklungsstand)
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
@@ -23,9 +23,17 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 
 - `index.html` — App-Einstieg und Oberfläche
 - `styles/app.css` — Designsystem und responsive Layout
-- `src/app.js` — Navigation und Demo-Interaktionen
+- `src/app.js` — App-Start und Demo-Interaktionen
+- `src/core/` — vorbereitete Kernmodule (Ausbau folgt)
+- `database/` — review-only SQL-Entwürfe, nicht deployed
 - `manifest.webmanifest` — PWA-Metadaten
 - `ARCHITECTURE.md` — technische Gesamtarchitektur
+
+## Version 0.1.4
+
+- Fehler in der Funktion zum Schließen des Diagnosefensters behoben.
+- App- und Service-Worker-Cache-Version gemeinsam auf 0.1.4 angehoben, damit Browser die korrigierte App-Shell laden.
+- Diese Korrektur ist noch nicht durch einen echten Browser-End-to-End-Test auf einer veröffentlichten Seite bestätigt.
 
 ## Wichtige Einschränkungen
 
