@@ -64,3 +64,36 @@ export function getObjectiveProgress(objectives) {
   const completed = items.filter(item => item?.done === true).length;
   return { total: items.length, completed, percent: items.length ? Math.round(completed / items.length * 100) : 0 };
 }
+
+/** Add a manually tracked achievement to a game. */
+export function addAchievement(achievements, name, gamerscore = 0, id = `achievement-${Date.now()}`) {
+  const current = Array.isArray(achievements) ? achievements : [];
+  const title = String(name || "").trim();
+  const score = Number(gamerscore);
+  if (!title || title.length > 120 || !Number.isInteger(score) || score < 0 || score > 1000) {
+    return { added: false, achievements: current, reason: "invalid" };
+  }
+  if (current.some(item => String(item?.name || "").toLocaleLowerCase() === title.toLocaleLowerCase())) {
+    return { added: false, achievements: current, reason: "duplicate" };
+  }
+  return { added: true, achievements: [...current, { id, name: title, gamerscore: score, unlocked: false, createdAt: new Date().toISOString() }], reason: null };
+}
+
+export function toggleAchievement(achievements, id, unlocked) {
+  if (!Array.isArray(achievements)) return [];
+  return achievements.map(item => item?.id === id
+    ? { ...item, unlocked: Boolean(unlocked), unlockedAt: unlocked ? new Date().toISOString() : null }
+    : item);
+}
+
+export function getAchievementProgress(achievements) {
+  const items = Array.isArray(achievements) ? achievements : [];
+  const unlocked = items.filter(item => item?.unlocked === true);
+  return {
+    total: items.length,
+    unlocked: unlocked.length,
+    gamerscore: items.reduce((sum, item) => sum + (Number(item?.gamerscore) || 0), 0),
+    unlockedGamerscore: unlocked.reduce((sum, item) => sum + (Number(item?.gamerscore) || 0), 0),
+    percent: items.length ? Math.round(unlocked.length / items.length * 100) : 0
+  };
+}
