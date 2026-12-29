@@ -4,7 +4,7 @@ import { addGame, removeGameById, searchGames, updateGameById, addObjective, tog
 import { buildProfile } from "./core/profile.js";
 
 const app = {
-  version: "0.5.0",
+  version: "0.5.1",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -204,31 +204,18 @@ function renderObjectives(game) {
     checkbox.type = "checkbox";
     checkbox.checked = objective.done === true;
     checkbox.addEventListener("change", () => {
-      const games = updateGameById(readGames(), activeGameId, { objectives: toggleObjective(objectives, objective.id, checkbox.checked), updatedAt: new Date().toISOString() });
+      const currentGame = readGames().find(entry => entry.id === activeGameId);
+      const next = toggleObjective(currentGame?.objectives || [], objective.id, checkbox.checked);
+      const games = updateGameById(readGames(), activeGameId, { objectives: next, updatedAt: new Date().toISOString() });
       if (!writeJson("gamer-place-demo-games", games)) { checkbox.checked = !checkbox.checked; showAppMessage("Zielstatus konnte nicht gespeichert werden.", "error"); return; }
-      const updated = games.find(entry => entry.id === activeGameId);
-      renderObjectives(updated);
+      renderObjectives(games.find(entry => entry.id === activeGameId));
       renderGames();
     });
     const title = document.createElement("span");
     title.textContent = objective.text;
     if (objective.done) title.className = "is-complete";
     label.append(checkbox, title);
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "achievement-remove-button";
-    remove.textContent = "Entfernen";
-    remove.setAttribute("aria-label", `${achievement.name} aus der Erfolgs-Liste entfernen`);
-    remove.addEventListener("click", () => {
-      if (!window.confirm(`„${achievement.name}“ wirklich entfernen?`)) return;
-      const currentGame = readGames().find(entry => entry.id === activeGameId);
-      const next = removeAchievementById(currentGame?.achievements || [], achievement.id);
-      const games = updateGameById(readGames(), activeGameId, { achievements: next, updatedAt: new Date().toISOString() });
-      if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Erfolg konnte nicht entfernt werden.", "error"); return; }
-      renderAchievements(games.find(entry => entry.id === activeGameId));
-      renderGames();
-    });
-    item.append(label, remove);
+    item.append(label);
     list.append(item);
   });
   document.querySelector("#objective-empty").hidden = objectives.length > 0;
@@ -249,17 +236,32 @@ function renderAchievements(game) {
     checkbox.type = "checkbox";
     checkbox.checked = achievement.unlocked === true;
     checkbox.addEventListener("change", () => {
-      const games = updateGameById(readGames(), activeGameId, { achievements: toggleAchievement(achievements, achievement.id, checkbox.checked), updatedAt: new Date().toISOString() });
+      const currentGame = readGames().find(entry => entry.id === activeGameId);
+      const next = toggleAchievement(currentGame?.achievements || [], achievement.id, checkbox.checked);
+      const games = updateGameById(readGames(), activeGameId, { achievements: next, updatedAt: new Date().toISOString() });
       if (!writeJson("gamer-place-demo-games", games)) { checkbox.checked = !checkbox.checked; showAppMessage("Erfolgsstatus konnte nicht gespeichert werden.", "error"); return; }
-      const updated = games.find(entry => entry.id === activeGameId);
-      renderAchievements(updated);
+      renderAchievements(games.find(entry => entry.id === activeGameId));
       renderGames();
     });
     const title = document.createElement("span");
     title.textContent = `${achievement.name} · ${achievement.gamerscore} G`;
     if (achievement.unlocked) title.className = "is-complete";
     label.append(checkbox, title);
-    item.append(label);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "achievement-remove-button";
+    remove.textContent = "Entfernen";
+    remove.setAttribute("aria-label", `${achievement.name} aus der Erfolgs-Liste entfernen`);
+    remove.addEventListener("click", () => {
+      if (!window.confirm(`„${achievement.name}“ wirklich entfernen?`)) return;
+      const currentGame = readGames().find(entry => entry.id === activeGameId);
+      const next = removeAchievementById(currentGame?.achievements || [], achievement.id);
+      const games = updateGameById(readGames(), activeGameId, { achievements: next, updatedAt: new Date().toISOString() });
+      if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Erfolg konnte nicht entfernt werden.", "error"); return; }
+      renderAchievements(games.find(entry => entry.id === activeGameId));
+      renderGames();
+    });
+    item.append(label, remove);
     list.append(item);
   });
   document.querySelector("#achievement-empty").hidden = achievements.length > 0;
