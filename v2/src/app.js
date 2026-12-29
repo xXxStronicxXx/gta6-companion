@@ -1,7 +1,8 @@
 import { readJson, writeJson } from "./core/storage.js";
+import { validateGame, validateProfile } from "./core/validation.js";
 
 const app = {
-  version: "0.1.5",
+  version: "0.1.6",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -98,9 +99,16 @@ function initProfile() {
     event.preventDefault();
     const name = document.querySelector("#player-name").value.trim();
     const bio = document.querySelector("#player-bio").value.trim();
-    if (!name) return;
-    const saved = { name, bio, updatedAt: new Date().toISOString() };
-    writeJson(app.profileKey, saved);
+    const validation = validateProfile({ name, bio });
+    if (!validation.valid) {
+      showAppMessage(validation.message, "error");
+      return;
+    }
+    const saved = { name: validation.value.name, bio: validation.value.bio, updatedAt: new Date().toISOString() };
+    if (!writeJson(app.profileKey, saved)) {
+      showAppMessage("Profil konnte nicht gespeichert werden. Bitte prüfe den Gerätespeicher.", "error");
+      return;
+    }
     renderProfile(saved);
     closeProfile();
   });
@@ -200,16 +208,23 @@ function initGames() {
     const nameInput = document.querySelector("#new-game-name");
     const name = nameInput.value.trim();
     const platform = document.querySelector("#new-game-platform").value;
-    if (!name) return;
+    const validation = validateGame({ name, platform });
+    if (!validation.valid) {
+      showAppMessage(validation.message, "error");
+      return;
+    }
     const games = readGames();
-    if (games.some(game => game.name.toLocaleLowerCase() === name.toLocaleLowerCase() && game.platform === platform)) {
+    if (games.some(game => game.name.toLocaleLowerCase() === validation.value.name.toLocaleLowerCase() && game.platform === validation.value.platform)) {
       nameInput.setCustomValidity("");
       showAppMessage("Dieses Spiel ist auf dieser Plattform bereits in deiner Bibliothek.", "error");
       return;
     }
     nameInput.setCustomValidity("");
-    games.push({ id: `game-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, platform, addedAt: new Date().toISOString() });
-    writeJson("gamer-place-demo-games", games);
+    games.push({ id: `game-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, ...validation.value, addedAt: new Date().toISOString() });
+    if (!writeJson("gamer-place-demo-games", games)) {
+      showAppMessage("Spiel konnte nicht gespeichert werden. Bitte prüfe den Gerätespeicher.", "error");
+      return;
+    }
     nameInput.value = "";
     renderGames();
     showAppMessage("Spiel wurde deiner lokalen Bibliothek hinzugefügt.", "success");
