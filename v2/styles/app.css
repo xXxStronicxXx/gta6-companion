@@ -211,3 +211,21 @@
 .history-item-body p{margin:0;color:#b8c0c9;font-size:9px;line-height:1.5}
 .history-item-body small{color:var(--muted);font-size:8px;line-height:1.5}
 @media(max-width:600px){.gaming-history{padding:14px;margin-top:28px}.history-filters{grid-template-columns:1fr 1fr}.history-filters label:last-child{grid-column:1/-1}}
+
+
+/* Gamer Place startup screen and install identity */
+.app-splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#28303a 0%,#171c23 38%,#0d1015 78%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+.app-splash::before{content:"";position:absolute;width:min(78vw,560px);aspect-ratio:1;border:1px solid #d8b36a18;border-radius:50%;box-shadow:0 0 0 48px #d8b36a08,0 0 0 96px #d8b36a05;pointer-events:none}
+.app-splash.is-leaving{opacity:0;visibility:hidden}
+.splash-mark{display:grid;place-items:center;width:104px;height:104px;margin-bottom:26px;color:var(--gold);filter:drop-shadow(0 0 22px #d8b36a40);animation:splash-arrive .85s cubic-bezier(.2,.8,.2,1) both}
+.splash-mark svg{width:100%;height:100%}
+.splash-kicker{margin:0 0 10px;color:var(--gold2);font-size:9px;font-weight:800;letter-spacing:.24em;text-align:center}
+.app-splash h1{margin:0;color:#f4f5f6;font-size:clamp(27px,6vw,43px);font-weight:850;letter-spacing:.12em}
+.app-splash h1 span{color:var(--gold)}
+.splash-subtitle{margin:12px 0 27px;color:#aab3bd;font-size:12px;letter-spacing:.035em;text-align:center}
+.splash-loader{width:150px;height:2px;overflow:hidden;background:#3a414b}
+.splash-loader span{display:block;width:45%;height:100%;background:var(--gold);animation:splash-load 1.15s ease-in-out infinite}
+.app-splash>small{margin-top:11px;color:#68717c;font-size:7px;letter-spacing:.2em}
+@keyframes splash-arrive{from{opacity:0;transform:translateY(12px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes splash-load{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
+@media(prefers-reduced-motion:reduce){.app-splash{transition:none}.splash-mark,.splash-loader span{animation:none}}
