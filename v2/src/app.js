@@ -2,7 +2,7 @@ import { readJson, writeJson } from "./core/storage.js";
 import { validateGame, validateProfile } from "./core/validation.js";
 
 const app = {
-  version: "0.1.6",
+  version: "0.1.7",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
