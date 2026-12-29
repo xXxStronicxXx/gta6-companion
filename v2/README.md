@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.1.1
+## Aktueller Entwicklungsstand — v0.1.1 + Developer Assistant (Entwicklungsstand)
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
@@ -12,6 +12,9 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - Persönliche lokale Spielebibliothek mit Plattformauswahl
 - Game Hub pro Bibliothekseintrag mit Status und eigenen Notizen
 - Feedback- und Fehlerformular mit Kategorie, Beschreibung, App-Version und Geräteinformationen
+- Developer Assistant mit technischer Diagnoseübersicht und JSON-Export
+- Erfassung von JavaScript-Fehlern und unbehandelten Promise-Fehlern während der Sitzung
+- Diagnosebericht enthält App-Version, Geräte-/Bildschirmdaten, Online-Status, Modulstatus und lokale Speicher-Metadaten (Schlüsselname und Zeichenanzahl, keine Speicherwerte)
 - Sichtbare App-Meldungen für erfolgreiche Aktionen und Fehler
 - Reduzierte Bewegung bei entsprechender Systemeinstellung
 
@@ -25,7 +28,7 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 
 ## Wichtige Einschränkungen
 
-Dies ist weiterhin eine lokale Frontend-Demo. Profil, Spiele, Notizen und Feedback werden im lokalen Browser-Speicher abgelegt. Feedback wird noch nicht an einen Server übertragen. Daten werden noch nicht zwischen Geräten synchronisiert.
+Dies ist weiterhin eine lokale Frontend-Demo. Profil, Spiele, Notizen und Feedback werden im lokalen Browser-Speicher abgelegt. Feedback wird noch nicht an einen Server übertragen. Der Developer Assistant ist in dieser Demo nur ein lokales Entwicklungswerkzeug und noch nicht durch eine echte Besitzerrolle geschützt; vor öffentlicher Freigabe muss der Zugriff serverseitig abgesichert werden. Daten werden noch nicht zwischen Geräten synchronisiert.
 
 Noch nicht verbunden sind Benutzerkonten, Datenbank, Xbox-Synchronisierung, echter Screenshot-/Video-Scanner, Rewards-Backend, Community und Karten-Backend. Level- und Coins-Werte bleiben Demo-Platzhalter.
 
