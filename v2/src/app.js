@@ -1,8 +1,9 @@
 import { readJson, writeJson } from "./core/storage.js";
 import { validateGame, validateProfile } from "./core/validation.js";
+import { addGame, removeGameById, updateGameById } from "./core/library.js";
 
 const app = {
-  version: "0.1.7",
+  version: "0.1.8",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -152,8 +153,11 @@ function renderGames() {
     remove.textContent = "Aus Bibliothek entfernen";
     remove.setAttribute("aria-label", `${game.name} entfernen`);
     remove.addEventListener("click", () => {
-      const remaining = readGames().filter(item => item.id !== game.id);
-      writeJson("gamer-place-demo-games", remaining);
+      const remaining = removeGameById(readGames(), game.id);
+      if (!writeJson("gamer-place-demo-games", remaining)) {
+        showAppMessage("Spiel konnte nicht entfernt werden. Bitte prüfe den Gerätespeicher.", "error");
+        return;
+      }
       renderGames();
     });
     card.append(platform, title, status, open, remove);
@@ -189,13 +193,15 @@ function initGameHub() {
   document.querySelector("#game-details-form").addEventListener("submit", event => {
     event.preventDefault();
     if (!activeGameId) return;
-    const games = readGames().map(game => game.id === activeGameId ? {
-      ...game,
+    const games = updateGameById(readGames(), activeGameId, {
       progress: document.querySelector("#game-progress").value,
       notes: document.querySelector("#game-notes").value.trim(),
       updatedAt: new Date().toISOString()
-    } : game);
-    writeJson("gamer-place-demo-games", games);
+    });
+    if (!writeJson("gamer-place-demo-games", games)) {
+      showAppMessage("Änderungen konnten nicht gespeichert werden. Bitte prüfe den Gerätespeicher.", "error");
+      return;
+    }
     closeGameHub();
     renderGames();
   });
@@ -213,15 +219,16 @@ function initGames() {
       showAppMessage(validation.message, "error");
       return;
     }
-    const games = readGames();
-    if (games.some(game => game.name.toLocaleLowerCase() === validation.value.name.toLocaleLowerCase() && game.platform === validation.value.platform)) {
+    const currentGames = readGames();
+    const candidate = { id: `game-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, ...validation.value, addedAt: new Date().toISOString() };
+    const result = addGame(currentGames, candidate);
+    if (!result.added) {
       nameInput.setCustomValidity("");
       showAppMessage("Dieses Spiel ist auf dieser Plattform bereits in deiner Bibliothek.", "error");
       return;
     }
     nameInput.setCustomValidity("");
-    games.push({ id: `game-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, ...validation.value, addedAt: new Date().toISOString() });
-    if (!writeJson("gamer-place-demo-games", games)) {
+    if (!writeJson("gamer-place-demo-games", result.games)) {
       showAppMessage("Spiel konnte nicht gespeichert werden. Bitte prüfe den Gerätespeicher.", "error");
       return;
     }
