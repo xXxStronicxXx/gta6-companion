@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10110f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KYREN361">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles/app.css">
+  <title>KYREN361 — Leonida Companion</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="KYREN361 Startseite"><span class="brand-mark">K</span><span>KYREN<span class="brand-accent">361</span></span></a>
+      <span class="edition">LEONIDA COMPANION <i>V2.0</i></span>
+    </header>
+    <main id="app" tabindex="-1">
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">DEIN PERSÖNLICHER GAME TRACKER</p>
+          <h1>Dein Weg durch<br><em>Leonida.</em></h1>
+          <p class="hero-subtitle">Missionen. Entdeckungen. 100 Prozent.</p>
+          <a class="primary-link" href="#progress">Fortschritt ansehen <span>↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="coast coast-one"></div><div class="coast coast-two"></div><div class="hero-grain"></div></div>
+        <div class="hero-index">01 <span>/</span> LEONIDA</div>
+      </section>
+
+      <section class="section-heading" id="progress"><div><p class="eyebrow">ÜBERSICHT</p><h2>Dein Fortschritt</h2></div><span class="status">BEREIT</span></section>
+      <section class="stats-grid" aria-label="Fortschrittsübersicht">
+        <article class="stat-card stat-main"><span class="stat-label">GESAMTFORTSCHRITT</span><strong id="overall">0<span>%</span></strong><div class="progress-track"><span id="overall-bar"></span></div><small id="overall-note">Deine Reise beginnt hier.</small></article>
+        <article class="stat-card"><span class="stat-label">MISSIONEN</span><strong>—</strong><small>Wird eingerichtet</small></article>
+        <article class="stat-card"><span class="stat-label">SAMMELSTÜCKE</span><strong>—</strong><small>Wird eingerichtet</small></article>
+      </section>
+
+      <section class="section-heading"><div><p class="eyebrow">DEINE WERKZEUGE</p><h2>Alles an einem Ort</h2></div></section>
+      <section class="module-grid">
+        <a class="module-card" href="#story"><span class="module-number">01</span><span class="module-icon">◈</span><h3>Story & Missionen</h3><p>Behalte deine Geschichte im Blick.</p><span class="module-arrow">↗</span></a>
+        <a class="module-card" href="#map"><span class="module-number">02</span><span class="module-icon">⌖</span><h3>Leonida Karte</h3><p>Orte und Entdeckungen verwalten.</p><span class="module-arrow">↗</span></a>
+        <a class="module-card" href="#collectibles"><span class="module-number">03</span><span class="module-icon">◇</span><h3>Sammlungen</h3><p>Fundstücke und Aktivitäten tracken.</p><span class="module-arrow">↗</span></a>
+        <a class="module-card" href="#achievements"><span class="module-number">04</span><span class="module-icon">✳</span><h3>Xbox Erfolge</h3><p>Deine Erfolge manuell abhaken.</p><span class="module-arrow">↗</span></a>
+      </section>
+
+      <section class="coming-soon" id="story"><span class="eyebrow">NÄCHSTER AUSBAUSCHRITT</span><h2>Ein Fundament.<br>Viele Möglichkeiten.</h2><p>Die neue Oberfläche steht. Als Nächstes folgen die getrennten Datenmodule, sichere lokale Spielstände und die eigentlichen Tracker.</p></section>
+    </main>
+    <footer><span>KYREN361</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH ROCKSTAR GAMES OR XBOX</span></footer>
+  </div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
