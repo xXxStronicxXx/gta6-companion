@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validateGame, validateProfile } from "../src/core/validation.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
-import { addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress } from "../src/core/library.js";
+import { addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
 
 
@@ -157,4 +157,23 @@ test("game objectives toggle completion without mutating source", () => {
 test("game objective progress counts completed goals", () => {
   assert.deepEqual(getObjectiveProgress([{ done: true }, { done: false }, { done: true }]), { total: 3, completed: 2, percent: 67 });
   assert.deepEqual(getObjectiveProgress([]), { total: 0, completed: 0, percent: 0 });
+});
+
+test("manual achievements validate, add and reject duplicates", () => {
+  const first = addAchievement([], "First Win", 25, "a1");
+  assert.equal(first.added, true);
+  assert.deepEqual(first.achievements[0], { id: "a1", name: "First Win", gamerscore: 25, unlocked: false, createdAt: first.achievements[0].createdAt });
+  assert.equal(addAchievement(first.achievements, "first win", 10).reason, "duplicate");
+  assert.equal(addAchievement(first.achievements, "", 10).reason, "invalid");
+  assert.equal(addAchievement(first.achievements, "Bad score", 1001).reason, "invalid");
+  assert.equal(addAchievement(first.achievements, "Fraction", 2.5).reason, "invalid");
+});
+
+test("manual achievement toggling preserves source and calculates Gamerscore", () => {
+  const items = [{ id: "a1", name: "Win", gamerscore: 20, unlocked: false }, { id: "a2", name: "Explore", gamerscore: 10, unlocked: true }];
+  const updated = toggleAchievement(items, "a1", true);
+  assert.equal(updated[0].unlocked, true);
+  assert.equal(items[0].unlocked, false);
+  assert.deepEqual(getAchievementProgress(updated), { total: 2, unlocked: 2, gamerscore: 30, unlockedGamerscore: 30, percent: 100 });
+  assert.deepEqual(getAchievementProgress([]), { total: 0, unlocked: 0, gamerscore: 0, unlockedGamerscore: 0, percent: 0 });
 });
