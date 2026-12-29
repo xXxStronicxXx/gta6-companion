@@ -1,10 +1,10 @@
 import { readJson, readText, writeJson, writeText } from "./core/storage.js";
 import { validateGame } from "./core/validation.js";
-import { addGame, removeGameById, updateGameById } from "./core/library.js";
+import { addGame, removeGameById, searchGames, updateGameById } from "./core/library.js";
 import { buildProfile } from "./core/profile.js";
 
 const app = {
-  version: "0.2.0",
+  version: "0.2.1",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -124,13 +124,18 @@ function readGames() {
   return Array.isArray(games) ? games : [];
 }
 
-function renderGames() {
-  const games = readGames();
+function renderGames(query = document.querySelector("#library-search")?.value || "") {
+  const allGames = readGames();
+  const games = searchGames(allGames, query);
   const list = document.querySelector("#library-list");
-  document.querySelector("#game-count").textContent = `${games.length} ${games.length === 1 ? "SPIEL" : "SPIELE"}`;
-  document.querySelector(".overview-card:nth-child(2) .metric").textContent = String(games.length);
-  if (!games.length) {
+  document.querySelector("#game-count").textContent = `${allGames.length} ${allGames.length === 1 ? "SPIEL" : "SPIELE"}`;
+  document.querySelector(".overview-card:nth-child(2) .metric").textContent = String(allGames.length);
+  if (!allGames.length) {
     list.innerHTML = '<div class="library-empty"><span>▣</span><strong>Deine Bibliothek wartet auf dich.</strong><p>Füge dein erstes Spiel hinzu. Deine Einträge bleiben in dieser Demo lokal auf diesem Gerät.</p></div>';
+    return;
+  }
+  if (!games.length) {
+    list.innerHTML = '<div class="library-empty"><span>⌕</span><strong>Kein passendes Spiel gefunden.</strong><p>Ändere deinen Suchbegriff, um deine Bibliothek erneut zu durchsuchen.</p></div>';
     return;
   }
   list.replaceChildren();
@@ -210,6 +215,7 @@ function initGameHub() {
 
 function initGames() {
   renderGames();
+  document.querySelector("#library-search").addEventListener("input", event => renderGames(event.target.value));
   document.querySelector("#add-game-form").addEventListener("submit", event => {
     event.preventDefault();
     const nameInput = document.querySelector("#new-game-name");
