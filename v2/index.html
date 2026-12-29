@@ -101,6 +101,23 @@
         <article class="activity-tile"><div class="card-topline"><span>AKTIVITÄT</span><span class="card-icon">▥</span></div><h3>Deine Gaming-Woche</h3><p>Noch keine Aktivitäten vorhanden.</p><div class="activity-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="activity-days"><span>MO</span><span>DI</span><span>MI</span><span>DO</span><span>FR</span><span>SA</span><span>SO</span></div></article>
       </section>
 
+      <section class="games-library" id="games" aria-labelledby="games-title">
+        <div class="section-title-row">
+          <div><p class="eyebrow">DEINE SAMMLUNG</p><h2 id="games-title">Meine Games</h2></div>
+          <span class="section-meta" id="game-count">0 SPIELE</span>
+        </div>
+        <form class="add-game-form" id="add-game-form">
+          <label class="sr-only" for="new-game-name">Spielname</label>
+          <input id="new-game-name" name="gameName" maxlength="60" placeholder="Spiel hinzufügen …" required>
+          <label class="sr-only" for="new-game-platform">Plattform</label>
+          <select id="new-game-platform" name="platform"><option value="Xbox">Xbox</option><option value="PlayStation">PlayStation</option><option value="PC">PC</option><option value="Nintendo">Nintendo</option><option value="Andere">Andere</option></select>
+          <button class="primary-button" type="submit">+ Spiel hinzufügen</button>
+        </form>
+        <div class="library-list" id="library-list" aria-live="polite">
+          <div class="library-empty"><span>▣</span><strong>Deine Bibliothek wartet auf dich.</strong><p>Füge dein erstes Spiel hinzu. Deine Einträge bleiben in dieser Demo lokal auf diesem Gerät.</p></div>
+        </div>
+      </section>
+
       <section class="section-title-row lower-heading">
         <div><p class="eyebrow">DEINE ZENTRALE</p><h2>Alles an einem Ort.</h2></div>
         <span class="section-meta">DEIN HUB</span>
