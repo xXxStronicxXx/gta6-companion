@@ -2,13 +2,14 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.6.0
+## Aktueller Entwicklungsstand — v0.6.1
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
 - Spielerübersicht mit ausdrücklich als Demo gekennzeichneten Werten
 - Einführungs-Tutorial beim ersten Start, jederzeit erneut aufrufbar
 - Lokales Demo-Spielerprofil mit Spielername und Bio
+- Sichtbare Gaming-History mit Filterung nach Aktivität, Quelle und Suchbegriff; protokolliert neue Spiele, Statusänderungen, erledigte Ziele und manuell bestätigte Erfolge
 - Persönliche lokale Spielebibliothek mit Plattformauswahl
 - Game Hub pro Bibliothekseintrag mit Status, eigenen Notizen, individuellen Spielzielen und manuell gepflegten Erfolgen
 - Spielziele abhaken und den persönlichen Ziel-Fortschritt pro Spiel sehen
@@ -35,6 +36,7 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - `src/core/validation.js` — gemeinsame Validierung für Spielerprofile und Spieleinträge
 - `src/core/library.js` — reine Funktionen zum Hinzufügen, Entfernen, Aktualisieren, Suchen und Erkennen doppelter Spiele
 - `src/core/profile.js` — einheitliche Profil-Erstellung mit Validierung und Zeitstempel
+- `src/core/history.js` — lokale Chronik-Ereignisse, Deduplizierung und Filter
 - `tests/core.test.js` — automatisierte Tests der Kernmodule
 - `package.json` — Testbefehl auf Basis von Node.js
 - `database/` — review-only SQL-Entwürfe, nicht deployed
