@@ -108,9 +108,9 @@
         </div>
         <form class="add-game-form" id="add-game-form">
           <label class="sr-only" for="new-game-name">Spielname</label>
-          <input id="new-game-name" name="gameName" maxlength="60" placeholder="Spiel hinzufügen …" required>
+          <input id="new-game-name" name="gameName" maxlength="100" placeholder="Spiel hinzufügen …" required>
           <label class="sr-only" for="new-game-platform">Plattform</label>
-          <select id="new-game-platform" name="platform"><option value="Xbox">Xbox</option><option value="PlayStation">PlayStation</option><option value="PC">PC</option><option value="Nintendo">Nintendo</option><option value="Andere">Andere</option></select>
+          <select id="new-game-platform" name="platform"><option value="xbox">Xbox</option><option value="playstation">PlayStation</option><option value="pc">PC</option><option value="nintendo">Nintendo</option><option value="other">Andere</option></select>
           <button class="primary-button" type="submit">+ Spiel hinzufügen</button>
         </form>
         <div class="library-list" id="library-list" aria-live="polite">
@@ -154,9 +154,9 @@
       <p>Lege die ersten Angaben für dein Profil fest. Diese Demo speichert sie nur lokal in diesem Browser.</p>
       <form id="profile-form" class="profile-form">
         <label for="player-name">Spielername</label>
-        <input id="player-name" name="playerName" maxlength="24" autocomplete="nickname" placeholder="Dein Spielername" required>
+        <input id="player-name" name="playerName" maxlength="40" autocomplete="nickname" placeholder="Dein Spielername" required>
         <label for="player-bio">Kurzbeschreibung <span>optional</span></label>
-        <textarea id="player-bio" name="playerBio" maxlength="120" rows="3" placeholder="Was spielst du am liebsten?"></textarea>
+        <textarea id="player-bio" name="playerBio" maxlength="300" rows="3" placeholder="Was spielst du am liebsten?"></textarea>
         <div class="profile-preview"><span class="avatar" id="profile-preview-avatar">GP</span><span><strong id="profile-preview-name">Dein Profil</strong><small>Level 1 · Neuling</small></span></div>
         <div class="tutorial-actions"><button class="secondary-button" id="cancel-profile" type="button">Abbrechen</button><button class="primary-button" type="submit">Profil speichern <span>↗</span></button></div>
       </form>
