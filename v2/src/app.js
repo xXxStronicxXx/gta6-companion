@@ -228,8 +228,7 @@ function initGameHub() {
   document.querySelector("#game-modal").addEventListener("click", event => {
     if (event.target.id === "game-modal") closeGameHub();
   });
-  document.querySelector("#objective-form").addEventListener("submit", event => {
-    event.preventDefault();
+  const addObjectiveFromInput = () => {
     if (!activeGameId) return;
     const input = document.querySelector("#new-objective");
     const game = readGames().find(item => item.id === activeGameId);
@@ -240,6 +239,10 @@ function initGameHub() {
     input.value = "";
     renderObjectives(games.find(item => item.id === activeGameId));
     renderGames();
+  };
+  document.querySelector("#objective-add-button").addEventListener("click", addObjectiveFromInput);
+  document.querySelector("#new-objective").addEventListener("keydown", event => {
+    if (event.key === "Enter") { event.preventDefault(); addObjectiveFromInput(); }
   });
   document.querySelector("#game-details-form").addEventListener("submit", event => {
     event.preventDefault();
