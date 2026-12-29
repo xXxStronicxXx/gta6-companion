@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.1.1 + Developer Assistant (Entwicklungsstand)
+## Aktueller Entwicklungsstand — v0.1.2 + Developer Assistant (Entwicklungsstand)
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
@@ -12,7 +12,7 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - Persönliche lokale Spielebibliothek mit Plattformauswahl
 - Game Hub pro Bibliothekseintrag mit Status und eigenen Notizen
 - Feedback- und Fehlerformular mit Kategorie, Beschreibung, App-Version und Geräteinformationen
-- Developer Assistant mit technischer Diagnoseübersicht und JSON-Export
+- Developer Assistant mit technischer Diagnoseübersicht und JSON-Export\n- Automatische Selbsttests für wichtige Oberflächenelemente, lokalen Speicher sowie Profil- und Bibliotheksdaten\n- Sichtbare Systemprüfungen mit Status und verständlicher Fehlerbeschreibung
 - Erfassung von JavaScript-Fehlern und unbehandelten Promise-Fehlern während der Sitzung
 - Diagnosebericht enthält App-Version, Geräte-/Bildschirmdaten, Online-Status, Modulstatus und lokale Speicher-Metadaten (Schlüsselname und Zeichenanzahl, keine Speicherwerte)
 - Sichtbare App-Meldungen für erfolgreiche Aktionen und Fehler
