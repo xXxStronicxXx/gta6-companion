@@ -185,6 +185,21 @@
           <ul id="objective-list" class="objective-list"></ul>
           <p id="objective-empty" class="objective-empty">Noch keine Ziele angelegt.</p>
         </section>
+        <section class="game-objectives" aria-labelledby="game-achievements-title">
+          <div class="game-objectives-heading"><h3 id="game-achievements-title">Erfolge</h3><span id="achievement-progress-label">0 / 0 freigeschaltet</span></div>
+          <div class="objective-progress-track"><span id="achievement-progress-bar"></span></div>
+          <p id="achievement-score-label" class="objective-empty">0 / 0 Gamerscore</p>
+          <div class="objective-form">
+            <label class="sr-only" for="new-achievement">Erfolgsname</label>
+            <input id="new-achievement" maxlength="120" placeholder="Erfolg eintragen …" autocomplete="off">
+            <label class="sr-only" for="new-achievement-score">Gamerscore</label>
+            <input id="new-achievement-score" type="number" min="0" max="1000" step="1" value="0" inputmode="numeric" aria-label="Gamerscore des Erfolgs">
+            <button class="primary-button" id="achievement-add-button" type="button">Hinzufügen</button>
+          </div>
+          <ul id="achievement-list" class="objective-list"></ul>
+          <p id="achievement-empty" class="objective-empty">Noch keine Erfolge eingetragen.</p>
+          <p class="game-modal-hint">Manuell eingetragene Erfolge – keine automatische Xbox-Synchronisierung.</p>
+        </section>
         <label for="game-notes">Deine Notizen</label>
         <textarea id="game-notes" rows="5" maxlength="2000" placeholder="Zum Beispiel: aktuelle Mission, nächste Ziele oder Fundorte …"></textarea>
         <div class="tutorial-actions"><button class="secondary-button" id="cancel-game-modal" type="button">Schließen</button><button class="primary-button" type="submit">Speichern <span>↗</span></button></div>
