@@ -1,10 +1,10 @@
 import { readJson, readText, writeJson, writeText } from "./core/storage.js";
 import { validateGame } from "./core/validation.js";
-import { addGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress } from "./core/library.js";
+import { addGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "./core/library.js";
 import { buildProfile } from "./core/profile.js";
 
 const app = {
-  version: "0.4.0",
+  version: "0.5.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -214,7 +214,21 @@ function renderObjectives(game) {
     title.textContent = objective.text;
     if (objective.done) title.className = "is-complete";
     label.append(checkbox, title);
-    item.append(label);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "achievement-remove-button";
+    remove.textContent = "Entfernen";
+    remove.setAttribute("aria-label", `${achievement.name} aus der Erfolgs-Liste entfernen`);
+    remove.addEventListener("click", () => {
+      if (!window.confirm(`„${achievement.name}“ wirklich entfernen?`)) return;
+      const currentGame = readGames().find(entry => entry.id === activeGameId);
+      const next = removeAchievementById(currentGame?.achievements || [], achievement.id);
+      const games = updateGameById(readGames(), activeGameId, { achievements: next, updatedAt: new Date().toISOString() });
+      if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Erfolg konnte nicht entfernt werden.", "error"); return; }
+      renderAchievements(games.find(entry => entry.id === activeGameId));
+      renderGames();
+    });
+    item.append(label, remove);
     list.append(item);
   });
   document.querySelector("#objective-empty").hidden = objectives.length > 0;
