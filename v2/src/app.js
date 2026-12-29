@@ -2,9 +2,10 @@ import { readJson, readText, writeJson, writeText } from "./core/storage.js";
 import { validateGame } from "./core/validation.js";
 import { addGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "./core/library.js";
 import { buildProfile } from "./core/profile.js";
+import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 
 const app = {
-  version: "0.5.1",
+  version: "0.6.1",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -124,6 +125,64 @@ function readGames() {
   return Array.isArray(games) ? games : [];
 }
 
+const historyKey = "gamer-place-demo-history";
+
+function readHistory() {
+  const events = readJson(historyKey, []);
+  return Array.isArray(events) ? events : [];
+}
+
+function recordHistory(input) {
+  const result = addHistoryEvent(readHistory(), input);
+  if (!result.added) return false;
+  return writeJson(historyKey, result.events);
+}
+
+function renderHistory() {
+  const type = document.querySelector("#history-type").value;
+  const source = document.querySelector("#history-source").value;
+  const query = document.querySelector("#history-search").value;
+  const events = filterHistoryEvents(readHistory(), { type, source, query });
+  const list = document.querySelector("#history-list");
+  list.replaceChildren();
+  document.querySelector("#history-count").textContent = String(readHistory().length);
+  if (!events.length) {
+    const empty = document.createElement("p");
+    empty.className = "history-empty";
+    empty.textContent = readHistory().length ? "Keine passenden Aktivitäten gefunden." : "Noch keine Aktivitäten. Sobald du Spiele, Ziele oder Erfolge pflegst, erscheint hier deine persönliche Chronik.";
+    list.append(empty);
+    return;
+  }
+  events.forEach(event => {
+    const item = document.createElement("article");
+    item.className = "history-item";
+    const marker = document.createElement("span");
+    marker.className = "history-marker";
+    marker.setAttribute("aria-hidden", "true");
+    marker.textContent = event.type === "achievement-unlocked" ? "✧" : event.type === "objective-completed" ? "✓" : "▣";
+    const body = document.createElement("div");
+    body.className = "history-item-body";
+    const title = document.createElement("strong");
+    title.textContent = event.title;
+    const detail = document.createElement("p");
+    detail.textContent = event.details || "Manuell in Gamer Place erfasst";
+    const meta = document.createElement("small");
+    const game = readGames().find(entry => entry.id === event.gameId);
+    meta.textContent = [new Date(event.occurredAt).toLocaleString("de-DE"), game?.name, "Quelle: " + event.source].filter(Boolean).join(" · ");
+    body.append(title, detail, meta);
+    item.append(marker, body);
+    list.append(item);
+  });
+}
+
+function initHistory() {
+  ["#history-type", "#history-source", "#history-search"].forEach(selector => {
+    const control = document.querySelector(selector);
+    control.addEventListener(selector === "#history-search" ? "input" : "change", renderHistory);
+  });
+  renderHistory();
+}
+
 function renderGames(query = document.querySelector("#library-search")?.value || "") {
   const allGames = readGames();
   const games = searchGames(allGames, query);
@@ -208,8 +267,10 @@ function renderObjectives(game) {
       const next = toggleObjective(currentGame?.objectives || [], objective.id, checkbox.checked);
       const games = updateGameById(readGames(), activeGameId, { objectives: next, updatedAt: new Date().toISOString() });
       if (!writeJson("gamer-place-demo-games", games)) { checkbox.checked = !checkbox.checked; showAppMessage("Zielstatus konnte nicht gespeichert werden.", "error"); return; }
+      if (checkbox.checked && !objective.done) recordHistory({ type: "objective-completed", title: `Spielziel erledigt: ${objective.text}`, gameId: activeGameId, dedupeKey: `objective:${activeGameId}:${objective.id}` });
       renderObjectives(games.find(entry => entry.id === activeGameId));
       renderGames();
+      renderHistory();
     });
     const title = document.createElement("span");
     title.textContent = objective.text;
@@ -240,6 +301,7 @@ function renderAchievements(game) {
       const next = toggleAchievement(currentGame?.achievements || [], achievement.id, checkbox.checked);
       const games = updateGameById(readGames(), activeGameId, { achievements: next, updatedAt: new Date().toISOString() });
       if (!writeJson("gamer-place-demo-games", games)) { checkbox.checked = !checkbox.checked; showAppMessage("Erfolgsstatus konnte nicht gespeichert werden.", "error"); return; }
+      if (checkbox.checked && !achievement.unlocked) recordHistory({ type: "achievement-unlocked", title: `Erfolg freigeschaltet: ${achievement.name}`, details: `${achievement.gamerscore} Gamerscore · manuell bestätigt`, gameId: activeGameId, dedupeKey: `achievement:${activeGameId}:${achievement.id}` });
       renderAchievements(games.find(entry => entry.id === activeGameId));
       renderGames();
     });
@@ -315,8 +377,10 @@ function initGameHub() {
   document.querySelector("#game-details-form").addEventListener("submit", event => {
     event.preventDefault();
     if (!activeGameId) return;
+    const previousGame = readGames().find(entry => entry.id === activeGameId);
+    const newProgress = document.querySelector("#game-progress").value;
     const games = updateGameById(readGames(), activeGameId, {
-      progress: document.querySelector("#game-progress").value,
+      progress: newProgress,
       notes: document.querySelector("#game-notes").value.trim(),
       updatedAt: new Date().toISOString()
     });
@@ -324,8 +388,10 @@ function initGameHub() {
       showAppMessage("Änderungen konnten nicht gespeichert werden. Bitte prüfe den Gerätespeicher.", "error");
       return;
     }
+    if (previousGame?.progress !== newProgress) recordHistory({ type: "game-status", title: `Spielstatus geändert: ${previousGame?.name || "Spiel"}`, details: `Neuer Status: ${newProgress}`, gameId: activeGameId });
     closeGameHub();
     renderGames();
+    renderHistory();
   });
 }
 
@@ -356,7 +422,9 @@ function initGames() {
       return;
     }
     nameInput.value = "";
+    recordHistory({ type: "game-added", title: `Spiel hinzugefügt: ${candidate.name}`, details: `Plattform: ${candidate.platform}`, gameId: candidate.id, dedupeKey: `game-added:${candidate.id}` });
     renderGames();
+    renderHistory();
     showAppMessage("Spiel wurde deiner lokalen Bibliothek hinzugefügt.", "success");
   });
   document.querySelector("#new-game-name").addEventListener("input", event => event.target.setCustomValidity(""));
@@ -612,6 +680,7 @@ function init() {
   initProfile();
   initGames();
   initGameHub();
+  initHistory();
   initFeedback();
   initDiagnostics();
   registerOfflineSupport().then(result => {
