@@ -1,9 +1,10 @@
 const app = {
-  version: "0.1.0",
+  version: "0.1.1",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
-  tutorialStep: 0
+  tutorialStep: 0,
+  messageTimer: null
 };
 
 const tutorialSteps = [
@@ -207,8 +208,8 @@ function initGames() {
     if (!name) return;
     const games = readGames();
     if (games.some(game => game.name.toLocaleLowerCase() === name.toLocaleLowerCase() && game.platform === platform)) {
-      nameInput.setCustomValidity("Dieses Spiel ist bereits in deiner Bibliothek.");
-      nameInput.reportValidity();
+      nameInput.setCustomValidity("");
+      showAppMessage("Dieses Spiel ist auf dieser Plattform bereits in deiner Bibliothek.", "error");
       return;
     }
     nameInput.setCustomValidity("");
@@ -216,16 +217,82 @@ function initGames() {
     localStorage.setItem("gamer-place-demo-games", JSON.stringify(games));
     nameInput.value = "";
     renderGames();
+    showAppMessage("Spiel wurde deiner lokalen Bibliothek hinzugefügt.", "success");
   });
   document.querySelector("#new-game-name").addEventListener("input", event => event.target.setCustomValidity(""));
 }
 
+function showAppMessage(message, type = "info") {
+  const region = document.querySelector("#app-message");
+  region.textContent = message;
+  region.dataset.type = type;
+  region.hidden = false;
+  window.clearTimeout(app.messageTimer);
+  app.messageTimer = window.setTimeout(() => { region.hidden = true; }, 4800);
+}
+
+function readFeedback() {
+  try {
+    const reports = JSON.parse(localStorage.getItem("gamer-place-demo-feedback") || "[]");
+    return Array.isArray(reports) ? reports : [];
+  } catch {
+    return [];
+  }
+}
+
+function closeFeedback() {
+  document.querySelector("#feedback-modal").hidden = true;
+}
+
+function initFeedback() {
+  document.querySelector("#open-feedback").addEventListener("click", () => {
+    document.querySelector("#feedback-device").textContent = `Version ${app.version} · ${navigator.userAgent}`;
+    document.querySelector("#feedback-modal").hidden = false;
+    document.querySelector("#feedback-title-input").focus();
+  });
+  document.querySelector("#close-feedback").addEventListener("click", closeFeedback);
+  document.querySelector("#cancel-feedback").addEventListener("click", closeFeedback);
+  document.querySelector("#feedback-modal").addEventListener("click", event => {
+    if (event.target.id === "feedback-modal") closeFeedback();
+  });
+  document.querySelector("#feedback-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const title = document.querySelector("#feedback-title-input").value.trim();
+    const description = document.querySelector("#feedback-description").value.trim();
+    if (!title || !description) {
+      showAppMessage("Bitte gib einen Titel und eine Beschreibung ein.", "error");
+      return;
+    }
+    const reports = readFeedback();
+    reports.push({
+      id: `feedback-${Date.now()}`,
+      type: document.querySelector("#feedback-type").value,
+      title,
+      description,
+      appVersion: app.version,
+      device: navigator.userAgent,
+      createdAt: new Date().toISOString(),
+      status: "Lokal gespeichert"
+    });
+    try {
+      localStorage.setItem("gamer-place-demo-feedback", JSON.stringify(reports));
+      document.querySelector("#feedback-form").reset();
+      closeFeedback();
+      showAppMessage("Deine Meldung wurde auf diesem Gerät gespeichert. Noch nicht an einen Server gesendet.", "success");
+    } catch {
+      showAppMessage("Die Meldung konnte nicht gespeichert werden. Möglicherweise ist der lokale Speicher voll.", "error");
+    }
+  });
+}
+
 function init() {
   document.documentElement.dataset.appVersion = app.version;
+  document.querySelector("#app-version").textContent = `v${app.version}`;
   initNavigation();
   initProfile();
   initGames();
   initGameHub();
+  initFeedback();
   ["#start-setup", "#reopen-tutorial", "#bottom-tutorial"].forEach(selector => {
     document.querySelector(selector)?.addEventListener("click", openTutorial);
   });
@@ -244,6 +311,7 @@ function init() {
     if (event.key === "Escape" && !document.querySelector("#tutorial-modal").hidden) closeTutorial();
     if (event.key === "Escape" && !document.querySelector("#profile-modal").hidden) closeProfile();
     if (event.key === "Escape" && !document.querySelector("#game-modal").hidden) closeGameHub();
+    if (event.key === "Escape" && !document.querySelector("#feedback-modal").hidden) closeFeedback();
   });
   if (!localStorage.getItem(app.tutorialKey)) openTutorial();
 }
