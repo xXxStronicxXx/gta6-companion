@@ -1,10 +1,10 @@
 import { readJson, readText, writeJson, writeText } from "./core/storage.js";
 import { validateGame } from "./core/validation.js";
-import { addGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress } from "./core/library.js";
+import { addGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress } from "./core/library.js";
 import { buildProfile } from "./core/profile.js";
 
 const app = {
-  version: "0.3.0",
+  version: "0.4.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -182,7 +182,10 @@ function openGameHub(id) {
   document.querySelector("#game-progress").value = game.progress || "Nicht begonnen";
   document.querySelector("#game-notes").value = game.notes || "";
   renderObjectives(game);
+  renderAchievements(game);
   document.querySelector("#new-objective").value = "";
+  document.querySelector("#new-achievement").value = "";
+  document.querySelector("#new-achievement-score").value = "0";
   document.querySelector("#game-modal").hidden = false;
   document.querySelector("#game-progress").focus();
 }
@@ -217,6 +220,37 @@ function renderObjectives(game) {
   document.querySelector("#objective-empty").hidden = objectives.length > 0;
 }
 
+function renderAchievements(game) {
+  const achievements = Array.isArray(game.achievements) ? game.achievements : [];
+  const progress = getAchievementProgress(achievements);
+  document.querySelector("#achievement-progress-label").textContent = `${progress.unlocked} / ${progress.total} freigeschaltet`;
+  document.querySelector("#achievement-progress-bar").style.width = `${progress.percent}%`;
+  document.querySelector("#achievement-score-label").textContent = `${progress.unlockedGamerscore} / ${progress.gamerscore} Gamerscore`;
+  const list = document.querySelector("#achievement-list");
+  list.replaceChildren();
+  achievements.forEach(achievement => {
+    const item = document.createElement("li");
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = achievement.unlocked === true;
+    checkbox.addEventListener("change", () => {
+      const games = updateGameById(readGames(), activeGameId, { achievements: toggleAchievement(achievements, achievement.id, checkbox.checked), updatedAt: new Date().toISOString() });
+      if (!writeJson("gamer-place-demo-games", games)) { checkbox.checked = !checkbox.checked; showAppMessage("Erfolgsstatus konnte nicht gespeichert werden.", "error"); return; }
+      const updated = games.find(entry => entry.id === activeGameId);
+      renderAchievements(updated);
+      renderGames();
+    });
+    const title = document.createElement("span");
+    title.textContent = `${achievement.name} · ${achievement.gamerscore} G`;
+    if (achievement.unlocked) title.className = "is-complete";
+    label.append(checkbox, title);
+    item.append(label);
+    list.append(item);
+  });
+  document.querySelector("#achievement-empty").hidden = achievements.length > 0;
+}
+
 function closeGameHub() {
   document.querySelector("#game-modal").hidden = true;
   activeGameId = null;
@@ -243,6 +277,24 @@ function initGameHub() {
   document.querySelector("#objective-add-button").addEventListener("click", addObjectiveFromInput);
   document.querySelector("#new-objective").addEventListener("keydown", event => {
     if (event.key === "Enter") { event.preventDefault(); addObjectiveFromInput(); }
+  });
+  const addAchievementFromInput = () => {
+    if (!activeGameId) return;
+    const input = document.querySelector("#new-achievement");
+    const scoreInput = document.querySelector("#new-achievement-score");
+    const game = readGames().find(item => item.id === activeGameId);
+    const result = addAchievement(game?.achievements || [], input.value, scoreInput.value);
+    if (!result.added) { showAppMessage(result.reason === "duplicate" ? "Diesen Erfolg gibt es bereits." : "Bitte gib einen Namen und einen Gamerscore zwischen 0 und 1000 ein.", "error"); return; }
+    const games = updateGameById(readGames(), activeGameId, { achievements: result.achievements, updatedAt: new Date().toISOString() });
+    if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Erfolg konnte nicht gespeichert werden.", "error"); return; }
+    input.value = "";
+    scoreInput.value = "0";
+    renderAchievements(games.find(item => item.id === activeGameId));
+    renderGames();
+  };
+  document.querySelector("#achievement-add-button").addEventListener("click", addAchievementFromInput);
+  document.querySelector("#new-achievement").addEventListener("keydown", event => {
+    if (event.key === "Enter") { event.preventDefault(); addAchievementFromInput(); }
   });
   document.querySelector("#game-details-form").addEventListener("submit", event => {
     event.preventDefault();
