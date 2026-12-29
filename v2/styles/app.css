@@ -128,3 +128,15 @@
 .profile-form select{width:100%;min-height:40px;padding:0 11px;border:1px solid #3b4652;border-radius:8px;background:#121820;color:var(--text);font:inherit;font-size:12px}
 .profile-form select:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px #d8b36a1c}
 .game-modal-hint{margin:16px 0 0;color:var(--muted);font-size:9px;line-height:1.6}
+
+
+/* Feedback and visible application messages */
+.footer-feedback{padding:0;border:0;background:transparent;color:var(--gold2);font:inherit;font-size:8px;cursor:pointer}
+.footer-feedback:hover{text-decoration:underline}
+.feedback-modal{max-height:min(88vh,760px);overflow:auto}
+.feedback-device{margin:4px 0;color:var(--muted);font-size:8px;line-height:1.5;overflow-wrap:anywhere}
+.app-message{position:fixed;z-index:40;right:22px;bottom:22px;max-width:min(420px,calc(100vw - 32px));padding:13px 16px;border:1px solid #536071;border-radius:10px;background:#202832;color:#f2f4f6;box-shadow:0 12px 35px #0008;font-size:11px;line-height:1.5}
+.app-message[data-type="success"]{border-color:#628b70}
+.app-message[data-type="error"]{border-color:#b66a68;background:#302122}
+.app-message[hidden]{display:none}
+@media(max-width:760px){.footer-feedback{font-size:9px}.app-message{right:12px;bottom:calc(86px + env(safe-area-inset-bottom));left:12px;max-width:none}}
