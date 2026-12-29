@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validateGame, validateProfile } from "../src/core/validation.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
+import { addGame, isDuplicateGame, removeGameById, updateGameById } from "../src/core/library.js";
+
 
 function installStorage(initial = {}) {
   const values = new Map(Object.entries(initial));
@@ -66,4 +68,32 @@ test("storage adapter catches quota and access errors", () => {
   assert.equal(writeText("note", "x"), false);
   assert.deepEqual(readJson("profile", { safe: true }), { safe: true });
   assert.equal(readText("note", "safe"), "safe");
+});
+
+test("library detects duplicates by normalized name and platform", () => {
+  const games = [{ id: "1", name: "Halo Infinite", platform: "xbox" }];
+  assert.equal(isDuplicateGame(games, { name: " halo infinite ", platform: "xbox" }), true);
+  assert.equal(isDuplicateGame(games, { name: "Halo Infinite", platform: "pc" }), false);
+});
+
+test("library adds games without mutating the original array", () => {
+  const games = [{ id: "1", name: "Existing", platform: "pc" }];
+  const result = addGame(games, { id: "2", name: "New", platform: "xbox" });
+  assert.equal(result.added, true);
+  assert.equal(result.games.length, 2);
+  assert.equal(games.length, 1);
+  assert.equal(addGame(games, { id: "3", name: " existing ", platform: "pc" }).reason, "duplicate");
+});
+
+test("library removes only the requested game", () => {
+  const games = [{ id: "1" }, { id: "2" }];
+  assert.deepEqual(removeGameById(games, "1"), [{ id: "2" }]);
+  assert.equal(games.length, 2);
+});
+
+test("library updates a game while preserving its identity", () => {
+  const games = [{ id: "1", name: "Game", platform: "xbox", notes: "" }];
+  const updated = updateGameById(games, "1", { notes: "Done", id: "changed" });
+  assert.deepEqual(updated[0], { id: "1", name: "Game", platform: "xbox", notes: "Done" });
+  assert.equal(games[0].notes, "");
 });
