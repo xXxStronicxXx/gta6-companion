@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validateGame, validateProfile } from "../src/core/validation.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
-import { addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress } from "../src/core/library.js";
+import { addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
 
 
@@ -176,4 +176,13 @@ test("manual achievement toggling preserves source and calculates Gamerscore", (
   assert.equal(items[0].unlocked, false);
   assert.deepEqual(getAchievementProgress(updated), { total: 2, unlocked: 2, gamerscore: 30, unlockedGamerscore: 30, percent: 100 });
   assert.deepEqual(getAchievementProgress([]), { total: 0, unlocked: 0, gamerscore: 0, unlockedGamerscore: 0, percent: 0 });
+});
+
+
+test("manual achievement removal deletes only the selected entry", () => {
+  const items = [{ id: "a1", name: "Win" }, { id: "a2", name: "Explore" }];
+  const remaining = removeAchievementById(items, "a1");
+  assert.deepEqual(remaining, [{ id: "a2", name: "Explore" }]);
+  assert.equal(items.length, 2);
+  assert.deepEqual(removeAchievementById(null, "a1"), []);
 });
