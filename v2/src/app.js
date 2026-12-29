@@ -1,10 +1,10 @@
 import { readJson, readText, writeJson, writeText } from "./core/storage.js";
 import { validateGame } from "./core/validation.js";
-import { addGame, removeGameById, searchGames, updateGameById } from "./core/library.js";
+import { addGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress } from "./core/library.js";
 import { buildProfile } from "./core/profile.js";
 
 const app = {
-  version: "0.2.1",
+  version: "0.3.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -181,8 +181,40 @@ function openGameHub(id) {
   document.querySelector("#game-modal-platform").textContent = game.platform.toUpperCase();
   document.querySelector("#game-progress").value = game.progress || "Nicht begonnen";
   document.querySelector("#game-notes").value = game.notes || "";
+  renderObjectives(game);
+  document.querySelector("#new-objective").value = "";
   document.querySelector("#game-modal").hidden = false;
   document.querySelector("#game-progress").focus();
+}
+
+function renderObjectives(game) {
+  const objectives = Array.isArray(game.objectives) ? game.objectives : [];
+  const progress = getObjectiveProgress(objectives);
+  document.querySelector("#objective-progress-label").textContent = `${progress.completed} / ${progress.total} erledigt`;
+  document.querySelector("#objective-progress-bar").style.width = `${progress.percent}%`;
+  const list = document.querySelector("#objective-list");
+  list.replaceChildren();
+  objectives.forEach(objective => {
+    const item = document.createElement("li");
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = objective.done === true;
+    checkbox.addEventListener("change", () => {
+      const games = updateGameById(readGames(), activeGameId, { objectives: toggleObjective(objectives, objective.id, checkbox.checked), updatedAt: new Date().toISOString() });
+      if (!writeJson("gamer-place-demo-games", games)) { checkbox.checked = !checkbox.checked; showAppMessage("Zielstatus konnte nicht gespeichert werden.", "error"); return; }
+      const updated = games.find(entry => entry.id === activeGameId);
+      renderObjectives(updated);
+      renderGames();
+    });
+    const title = document.createElement("span");
+    title.textContent = objective.text;
+    if (objective.done) title.className = "is-complete";
+    label.append(checkbox, title);
+    item.append(label);
+    list.append(item);
+  });
+  document.querySelector("#objective-empty").hidden = objectives.length > 0;
 }
 
 function closeGameHub() {
@@ -195,6 +227,19 @@ function initGameHub() {
   document.querySelector("#cancel-game-modal").addEventListener("click", closeGameHub);
   document.querySelector("#game-modal").addEventListener("click", event => {
     if (event.target.id === "game-modal") closeGameHub();
+  });
+  document.querySelector("#objective-form").addEventListener("submit", event => {
+    event.preventDefault();
+    if (!activeGameId) return;
+    const input = document.querySelector("#new-objective");
+    const game = readGames().find(item => item.id === activeGameId);
+    const result = addObjective(game?.objectives || [], input.value);
+    if (!result.added) { showAppMessage(result.reason === "duplicate" ? "Dieses Ziel gibt es bereits." : "Bitte gib ein Ziel mit maximal 120 Zeichen ein.", "error"); return; }
+    const games = updateGameById(readGames(), activeGameId, { objectives: result.objectives, updatedAt: new Date().toISOString() });
+    if (!writeJson("gamer-place-demo-games", games)) { showAppMessage("Ziel konnte nicht gespeichert werden.", "error"); return; }
+    input.value = "";
+    renderObjectives(games.find(item => item.id === activeGameId));
+    renderGames();
   });
   document.querySelector("#game-details-form").addEventListener("submit", event => {
     event.preventDefault();
