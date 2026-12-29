@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.1.5 + erste Modultrennung (Entwicklungsstand)
+## Aktueller Entwicklungsstand — v0.1.6 + Eingabevalidierung (Entwicklungsstand)
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
@@ -25,10 +25,17 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - `styles/app.css` — Designsystem und responsive Layout
 - `src/app.js` — App-Start und UI-Orchestrierung
 - `src/core/storage.js` — zentraler Adapter für lokalen JSON-/Textspeicher
-- `src/core/` — vorbereitete Kernmodule (Ausbau folgt)
+- `src/core/validation.js` — gemeinsame Validierung für Spielerprofile und Spieleinträge
+
 - `database/` — review-only SQL-Entwürfe, nicht deployed
 - `manifest.webmanifest` — PWA-Metadaten
 - `ARCHITECTURE.md` — technische Gesamtarchitektur
+
+## Version 0.1.6
+
+- Profil- und Spieleingaben werden vor dem Speichern zentral geprüft.
+- Grenzen für Spielernamen, Bio und Spielnamen sowie erlaubte Plattformwerte werden an einer Stelle definiert.
+- Speicherausfälle beim Profil und beim Hinzufügen eines Spiels werden sichtbar gemeldet.
 
 ## Version 0.1.5
 
