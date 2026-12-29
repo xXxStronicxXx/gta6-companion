@@ -42,3 +42,25 @@ export function searchGames(games, query = "") {
     game?.name, game?.platform, game?.progress, game?.notes
   ].some(value => String(value || "").toLocaleLowerCase().includes(normalized)));
 }
+
+/** Add a user-defined objective to a game without mutating existing data. */
+export function addObjective(objectives, text, id = `objective-${Date.now()}`) {
+  const current = Array.isArray(objectives) ? objectives : [];
+  const title = String(text || "").trim();
+  if (!title || title.length > 120) return { added: false, objectives: current, reason: "invalid" };
+  if (current.some(item => String(item?.text || "").toLocaleLowerCase() === title.toLocaleLowerCase())) {
+    return { added: false, objectives: current, reason: "duplicate" };
+  }
+  return { added: true, objectives: [...current, { id, text: title, done: false, createdAt: new Date().toISOString() }], reason: null };
+}
+
+export function toggleObjective(objectives, id, done) {
+  if (!Array.isArray(objectives)) return [];
+  return objectives.map(item => item?.id === id ? { ...item, done: Boolean(done) } : item);
+}
+
+export function getObjectiveProgress(objectives) {
+  const items = Array.isArray(objectives) ? objectives : [];
+  const completed = items.filter(item => item?.done === true).length;
+  return { total: items.length, completed, percent: items.length ? Math.round(completed / items.length * 100) : 0 };
+}
