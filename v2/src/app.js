@@ -1,5 +1,5 @@
 const app = {
-  version: "0.1.3",
+  version: "0.1.4",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -443,7 +443,7 @@ function renderDiagnostics() {
   grid.append(details);
 }
 
-function closeDiagnostics()
+function closeDiagnostics() {
   document.querySelector("#diagnostics-modal").hidden = true;
 }
 
