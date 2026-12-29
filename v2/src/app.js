@@ -1,9 +1,10 @@
-import { readJson, writeJson } from "./core/storage.js";
+import { readJson, readText, writeJson, writeText } from "./core/storage.js";
 import { validateGame, validateProfile } from "./core/validation.js";
 import { addGame, removeGameById, updateGameById } from "./core/library.js";
+import { buildProfile } from "./core/profile.js";
 
 const app = {
-  version: "0.1.9",
+  version: "0.2.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -29,7 +30,7 @@ function openTutorial() {
 
 function closeTutorial() {
   document.querySelector("#tutorial-modal").hidden = true;
-  localStorage.setItem(app.tutorialKey, "seen");
+  writeText(app.tutorialKey, "seen");
 }
 
 function renderTutorialStep() {
@@ -100,12 +101,12 @@ function initProfile() {
     event.preventDefault();
     const name = document.querySelector("#player-name").value.trim();
     const bio = document.querySelector("#player-bio").value.trim();
-    const validation = validateProfile({ name, bio });
+    const validation = buildProfile({ name, bio });
     if (!validation.valid) {
       showAppMessage(validation.message, "error");
       return;
     }
-    const saved = { name: validation.value.name, bio: validation.value.bio, updatedAt: new Date().toISOString() };
+    const saved = validation.value;
     if (!writeJson(app.profileKey, saved)) {
       showAppMessage("Profil konnte nicht gespeichert werden. Bitte prüfe den Gerätespeicher.", "error");
       return;
@@ -325,30 +326,14 @@ function runDiagnosticsChecks() {
   const requiredElements = ["#library-list", "#add-game-form", "#profile-form", "#game-details-form", "#feedback-form", "#diagnostics-summary", "#tutorial-modal"];
   const missing = requiredElements.filter(selector => !document.querySelector(selector));
   check("Kern-Oberfläche", missing.length === 0, missing.length ? `Fehlende Elemente: ${missing.join(", ")}` : "Alle wichtigen Oberflächenelemente vorhanden");
-  let storageWritable = false;
   const probeKey = "__gamer_place_diagnostic_probe__";
-  try {
-    localStorage.setItem(probeKey, "ok");
-    storageWritable = localStorage.getItem(probeKey) === "ok";
-    localStorage.removeItem(probeKey);
-  } catch {
-    storageWritable = false;
-  }
+  const storageWritable = writeText(probeKey, "ok") && readText(probeKey, "") === "ok";
   check("Lokaler Speicher", storageWritable, storageWritable ? "Lesen und Schreiben möglich" : "Speicherzugriff fehlgeschlagen oder blockiert");
-  const gamesRaw = localStorage.getItem("gamer-place-demo-games");
-  let gamesValid = true;
-  try {
-    if (gamesRaw !== null) gamesValid = Array.isArray(JSON.parse(gamesRaw));
-  } catch { gamesValid = false; }
+  const gamesRaw = readJson("gamer-place-demo-games", []);
+  const gamesValid = Array.isArray(gamesRaw);
   check("Bibliotheksdaten", gamesValid, gamesValid ? "Datenformat lesbar" : "Gespeicherte Spieldaten sind beschädigt oder ungültig");
-  const profileRaw = localStorage.getItem(app.profileKey);
-  let profileValid = true;
-  try {
-    if (profileRaw !== null) {
-      const profile = JSON.parse(profileRaw);
-      profileValid = Boolean(profile && typeof profile === "object" && typeof profile.name === "string");
-    }
-  } catch { profileValid = false; }
+  const profileRaw = readJson(app.profileKey, null);
+  const profileValid = profileRaw === null || Boolean(profileRaw && typeof profileRaw === "object" && typeof profileRaw.name === "string");
   check("Profildaten", profileValid, profileValid ? "Datenformat lesbar" : "Gespeicherte Profildaten sind beschädigt oder ungültig");
   check("JavaScript-Laufzeit", app.runtimeErrors.length === 0, app.runtimeErrors.length ? `${app.runtimeErrors.length} Fehler seit dem Laden erfasst` : "Keine erfassten Laufzeitfehler seit dem Laden");
   check("Netzwerk", navigator.onLine, navigator.onLine ? "Browser meldet eine Online-Verbindung" : "Browser meldet Offline-Status");
@@ -397,7 +382,7 @@ function collectDiagnostics() {
       storageKeys: storage
     },
     implementedModules: {
-      profileDemo: Boolean(localStorage.getItem(app.profileKey)),
+      profileDemo: Boolean(readJson(app.profileKey, null)),
       personalGameLibrary: true,
       personalGameHub: true,
       feedbackForm: true,
@@ -532,7 +517,7 @@ function init() {
     if (event.key === "Escape" && !document.querySelector("#feedback-modal").hidden) closeFeedback();
     if (event.key === "Escape" && !document.querySelector("#diagnostics-modal").hidden) closeDiagnostics();
   });
-  if (!localStorage.getItem(app.tutorialKey)) openTutorial();
+  if (!readText(app.tutorialKey, "")) openTutorial();
 }
 
 init();
