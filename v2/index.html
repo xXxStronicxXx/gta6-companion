@@ -133,7 +133,7 @@
         <div><p class="eyebrow">GUT ZU WISSEN</p><h2>Einfach starten. Schritt für Schritt mehr entdecken.</h2><p>Die Einführung zeigt dir, wie du dein Profil einrichtest, Spiele hinzufügst und deinen Fortschritt aktuell hältst.</p></div>
         <button class="secondary-button" type="button" id="bottom-tutorial">Tutorial öffnen <span>↗</span></button>
       </section>
-      <footer class="footer"><span>GAMER PLACE</span><span>UNABHÄNGIGES GAMING-PROJEKT · FOUNDATION BUILD</span></footer>
+      <footer class="footer"><span>GAMER PLACE · <b id="app-version">v0.1.1</b></span><span>UNABHÄNGIGES GAMING-PROJEKT · FOUNDATION BUILD</span><button class="footer-feedback" type="button" id="open-feedback">Feedback & Fehler melden</button></footer>
     </main>
   </div>
 
@@ -181,6 +181,28 @@
       <p class="game-modal-hint">Dein Status und deine Notizen werden in dieser Demo nur lokal auf diesem Gerät gespeichert.</p>
     </section>
   </div>
+
+
+  <div class="modal-backdrop" id="feedback-modal" hidden>
+    <section class="tutorial-modal feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+      <button class="modal-close" id="close-feedback" type="button" aria-label="Feedback schließen">×</button>
+      <div class="tutorial-brand"><span class="brand-symbol">G<span>P</span></span><span>GAMER PLACE · FEEDBACK</span></div>
+      <p class="eyebrow">HILF UNS BEIM VERBESSERN</p>
+      <h2 id="feedback-title">Feedback oder Fehler melden</h2>
+      <p>Beschreibe möglichst genau, was passiert ist. In dieser Entwicklungsdemo wird die Meldung zunächst nur lokal auf diesem Gerät gespeichert.</p>
+      <form id="feedback-form" class="profile-form">
+        <label for="feedback-type">Art der Meldung</label>
+        <select id="feedback-type"><option value="Fehler">Fehler in der App</option><option value="Kartenfehler">Karte lädt nicht oder zeigt falsche Inhalte</option><option value="Idee">Verbesserungsidee</option><option value="Sonstiges">Sonstiges</option></select>
+        <label for="feedback-title-input">Kurzer Titel</label>
+        <input id="feedback-title-input" maxlength="90" placeholder="Was ist passiert?" required>
+        <label for="feedback-description">Beschreibung</label>
+        <textarea id="feedback-description" rows="5" maxlength="3000" placeholder="Was hast du gemacht und was wurde angezeigt?" required></textarea>
+        <p class="feedback-device" id="feedback-device"></p>
+        <div class="tutorial-actions"><button class="secondary-button" id="cancel-feedback" type="button">Abbrechen</button><button class="primary-button" type="submit">Meldung speichern <span>↗</span></button></div>
+      </form>
+    </section>
+  </div>
+  <div class="app-message" id="app-message" role="status" aria-live="polite" hidden></div>
 
   <div class="modal-backdrop" id="tutorial-modal" hidden>
     <section class="tutorial-modal" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
