@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.2.0
+## Aktueller Entwicklungsstand — v0.2.1
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
@@ -31,7 +31,7 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - `src/app.js` — App-Start und UI-Orchestrierung
 - `src/core/storage.js` — zentraler Adapter für lokalen JSON-/Textspeicher
 - `src/core/validation.js` — gemeinsame Validierung für Spielerprofile und Spieleinträge
-- `src/core/library.js` — reine Funktionen zum Hinzufügen, Entfernen, Aktualisieren und Erkennen doppelter Spiele
+- `src/core/library.js` — reine Funktionen zum Hinzufügen, Entfernen, Aktualisieren, Suchen und Erkennen doppelter Spiele
 - `src/core/profile.js` — einheitliche Profil-Erstellung mit Validierung und Zeitstempel
 - `tests/core.test.js` — automatisierte Tests der Kernmodule
 - `package.json` — Testbefehl auf Basis von Node.js
@@ -39,10 +39,12 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - `manifest.webmanifest` — PWA-Metadaten
 - `ARCHITECTURE.md` — technische Gesamtarchitektur
 
-## Version 0.2.0
+## Version 0.2.1
 
 - Profil-Erstellung in ein eigenes Kernmodul ausgelagert.
 - Profilvalidierung, Normalisierung und Zeitstempel werden zentral verarbeitet und getestet.
+- Die Suche in der Kopfzeile filtert die persönliche Spielebibliothek live nach Name, Plattform, Status und eigenen Notizen.
+- Suchtrefferzahl bleibt von der tatsächlichen Anzahl der Bibliothekseinträge getrennt.
 - Diagnose- und Tutorial-Zugriffe auf den lokalen Speicher gegen blockierten Speicher abgesichert.
 - App-Shell-Cache und Modulübersicht aktualisiert.
 
