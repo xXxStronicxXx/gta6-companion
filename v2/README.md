@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.1.2 + Developer Assistant (Entwicklungsstand)
+## Aktueller Entwicklungsstand — v0.1.3 + PWA Offline-Grundlage (Entwicklungsstand)
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
@@ -16,6 +16,7 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - Erfassung von JavaScript-Fehlern und unbehandelten Promise-Fehlern während der Sitzung
 - Diagnosebericht enthält App-Version, Geräte-/Bildschirmdaten, Online-Status, Modulstatus und lokale Speicher-Metadaten (Schlüsselname und Zeichenanzahl, keine Speicherwerte)
 - Sichtbare App-Meldungen für erfolgreiche Aktionen und Fehler
+- Service-Worker-Grundlage mit Cache für App-Shell und Offline-Fallback
 - Reduzierte Bewegung bei entsprechender Systemeinstellung
 
 ## Struktur
@@ -29,6 +30,8 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 ## Wichtige Einschränkungen
 
 Dies ist weiterhin eine lokale Frontend-Demo. Profil, Spiele, Notizen und Feedback werden im lokalen Browser-Speicher abgelegt. Feedback wird noch nicht an einen Server übertragen. Der Developer Assistant ist in dieser Demo nur ein lokales Entwicklungswerkzeug und noch nicht durch eine echte Besitzerrolle geschützt; vor öffentlicher Freigabe muss der Zugriff serverseitig abgesichert werden. Daten werden noch nicht zwischen Geräten synchronisiert.
+
+Die Offline-Grundlage cached nur die App-Shell. Lokale Daten bleiben browsergebunden; es gibt noch keine geräteübergreifende Synchronisierung oder Konfliktauflösung.
 
 Noch nicht verbunden sind Benutzerkonten, Datenbank, Xbox-Synchronisierung, echter Screenshot-/Video-Scanner, Rewards-Backend, Community und Karten-Backend. Level- und Coins-Werte bleiben Demo-Platzhalter.
 
