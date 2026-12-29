@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validateGame, validateProfile } from "../src/core/validation.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
-import { addGame, isDuplicateGame, removeGameById, searchGames, updateGameById } from "../src/core/library.js";
+import { addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
 
 
@@ -137,4 +137,24 @@ test("library search returns all games for an empty query and handles invalid in
   assert.notEqual(searchGames(games, ""), games);
   assert.deepEqual(searchGames(null, "halo"), []);
   assert.deepEqual(searchGames(games, "missing"), []);
+});
+
+test("game objectives add normalized unique goals", () => {
+  const first = addObjective([], "  Finish campaign  ", "o1");
+  assert.equal(first.added, true);
+  assert.equal(first.objectives[0].text, "Finish campaign");
+  assert.equal(addObjective(first.objectives, "finish CAMPAIGN", "o2").reason, "duplicate");
+  assert.equal(addObjective(first.objectives, "   ").reason, "invalid");
+});
+
+test("game objectives toggle completion without mutating source", () => {
+  const items = [{ id: "o1", text: "Collect items", done: false }];
+  const updated = toggleObjective(items, "o1", true);
+  assert.equal(updated[0].done, true);
+  assert.equal(items[0].done, false);
+});
+
+test("game objective progress counts completed goals", () => {
+  assert.deepEqual(getObjectiveProgress([{ done: true }, { done: false }, { done: true }]), { total: 3, completed: 2, percent: 67 });
+  assert.deepEqual(getObjectiveProgress([]), { total: 0, completed: 0, percent: 0 });
 });
