@@ -97,3 +97,10 @@ export function getAchievementProgress(achievements) {
     percent: items.length ? Math.round(unlocked.length / items.length * 100) : 0
   };
 }
+
+
+/** Remove one manually tracked achievement without mutating the source list. */
+export function removeAchievementById(achievements, id) {
+  if (!Array.isArray(achievements)) return [];
+  return achievements.filter(item => item?.id !== id);
+}
