@@ -1,5 +1,5 @@
 const app = {
-  version: "0.1.2",
+  version: "0.1.3",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -376,7 +376,7 @@ function collectDiagnostics() {
     capabilities: {
       localStorage: storageAvailable,
       serviceWorkerSupported,
-      serviceWorkerRegistrations: serviceWorkerSupported ? "Status wird beim PWA-Ausbau ergänzt" : "Nicht unterstützt"
+      serviceWorker: app.offlineSupport || { supported: serviceWorkerSupported, registered: false, status: "Prüfung läuft oder nicht verfügbar" }
     },
     healthChecks: runDiagnosticsChecks(),
     localDemo: {
@@ -473,6 +473,18 @@ function initDiagnostics() {
   });
 }
 
+async function registerOfflineSupport() {
+  if (!("serviceWorker" in navigator)) return { supported: false, registered: false };
+  if (!/^https?:$/.test(window.location.protocol)) return { supported: true, registered: false, reason: "Service Worker benötigt HTTP oder HTTPS." };
+  try {
+    const registration = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+    return { supported: true, registered: true, scope: registration.scope };
+  } catch (error) {
+    app.runtimeErrors.push({ kind: "Service Worker", message: String(error?.message || error).slice(0, 500), source: "sw.js", line: 0, column: 0, at: new Date().toISOString() });
+    return { supported: true, registered: false, reason: String(error?.message || error).slice(0, 240) };
+  }
+}
+
 function init() {
   captureRuntimeDiagnostics();
   document.documentElement.dataset.appVersion = app.version;
@@ -483,6 +495,10 @@ function init() {
   initGameHub();
   initFeedback();
   initDiagnostics();
+  registerOfflineSupport().then(result => {
+    app.offlineSupport = result;
+    if (!result.registered && result.reason) showAppMessage(`Offline-Funktion konnte nicht aktiviert werden: ${result.reason}`, "error");
+  });
   ["#start-setup", "#reopen-tutorial", "#bottom-tutorial"].forEach(selector => {
     document.querySelector(selector)?.addEventListener("click", openTutorial);
   });
