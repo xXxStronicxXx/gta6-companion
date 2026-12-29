@@ -127,6 +127,24 @@
     <a href="#community"><span>◎</span>Community</a>
   </nav>
 
+  <div class="modal-backdrop" id="profile-modal" hidden>
+    <section class="tutorial-modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+      <button class="modal-close" id="close-profile" type="button" aria-label="Profil schließen">×</button>
+      <div class="tutorial-brand"><span class="brand-symbol">G<span>P</span></span><span>GAMER PLACE · SPIELERPROFIL</span></div>
+      <p class="eyebrow">DEIN AUFTRITT</p>
+      <h2 id="profile-title">Dein Spielerprofil</h2>
+      <p>Lege die ersten Angaben für dein Profil fest. Diese Demo speichert sie nur lokal in diesem Browser.</p>
+      <form id="profile-form" class="profile-form">
+        <label for="player-name">Spielername</label>
+        <input id="player-name" name="playerName" maxlength="24" autocomplete="nickname" placeholder="Dein Spielername" required>
+        <label for="player-bio">Kurzbeschreibung <span>optional</span></label>
+        <textarea id="player-bio" name="playerBio" maxlength="120" rows="3" placeholder="Was spielst du am liebsten?"></textarea>
+        <div class="profile-preview"><span class="avatar" id="profile-preview-avatar">GP</span><span><strong id="profile-preview-name">Dein Profil</strong><small>Level 1 · Neuling</small></span></div>
+        <div class="tutorial-actions"><button class="secondary-button" id="cancel-profile" type="button">Abbrechen</button><button class="primary-button" type="submit">Profil speichern <span>↗</span></button></div>
+      </form>
+    </section>
+  </div>
+
   <div class="modal-backdrop" id="tutorial-modal" hidden>
     <section class="tutorial-modal" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
       <button class="modal-close" id="close-tutorial" type="button" aria-label="Einführung schließen">×</button>
