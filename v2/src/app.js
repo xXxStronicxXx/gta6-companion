@@ -58,7 +58,7 @@ function readProfile() {
 }
 
 function initials(name) {
-  return name.trim().split(/\\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "GP";
+  return name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "GP";
 }
 
 function renderProfile(profile) {
@@ -137,7 +137,12 @@ function renderGames() {
     const title = document.createElement("h3");
     title.textContent = game.name;
     const status = document.createElement("p");
-    status.textContent = "In deiner Bibliothek";
+    status.textContent = game.progress || "Nicht begonnen";
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "game-hub-button";
+    open.textContent = "Game Hub öffnen ↗";
+    open.addEventListener("click", () => openGameHub(game.id));
     const remove = document.createElement("button");
     remove.type = "button";
     remove.textContent = "Aus Bibliothek entfernen";
@@ -147,8 +152,48 @@ function renderGames() {
       localStorage.setItem("gamer-place-demo-games", JSON.stringify(remaining));
       renderGames();
     });
-    card.append(platform, title, status, remove);
+    card.append(platform, title, status, open, remove);
     list.append(card);
+  });
+}
+
+let activeGameId = null;
+
+function openGameHub(id) {
+  const game = readGames().find(item => item.id === id);
+  if (!game) return;
+  activeGameId = id;
+  document.querySelector("#game-modal-title").textContent = game.name;
+  document.querySelector("#game-modal-platform").textContent = game.platform.toUpperCase();
+  document.querySelector("#game-progress").value = game.progress || "Nicht begonnen";
+  document.querySelector("#game-notes").value = game.notes || "";
+  document.querySelector("#game-modal").hidden = false;
+  document.querySelector("#game-progress").focus();
+}
+
+function closeGameHub() {
+  document.querySelector("#game-modal").hidden = true;
+  activeGameId = null;
+}
+
+function initGameHub() {
+  document.querySelector("#close-game-modal").addEventListener("click", closeGameHub);
+  document.querySelector("#cancel-game-modal").addEventListener("click", closeGameHub);
+  document.querySelector("#game-modal").addEventListener("click", event => {
+    if (event.target.id === "game-modal") closeGameHub();
+  });
+  document.querySelector("#game-details-form").addEventListener("submit", event => {
+    event.preventDefault();
+    if (!activeGameId) return;
+    const games = readGames().map(game => game.id === activeGameId ? {
+      ...game,
+      progress: document.querySelector("#game-progress").value,
+      notes: document.querySelector("#game-notes").value.trim(),
+      updatedAt: new Date().toISOString()
+    } : game);
+    localStorage.setItem("gamer-place-demo-games", JSON.stringify(games));
+    closeGameHub();
+    renderGames();
   });
 }
 
@@ -180,6 +225,7 @@ function init() {
   initNavigation();
   initProfile();
   initGames();
+  initGameHub();
   ["#start-setup", "#reopen-tutorial", "#bottom-tutorial"].forEach(selector => {
     document.querySelector(selector)?.addEventListener("click", openTutorial);
   });
@@ -197,6 +243,7 @@ function init() {
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !document.querySelector("#tutorial-modal").hidden) closeTutorial();
     if (event.key === "Escape" && !document.querySelector("#profile-modal").hidden) closeProfile();
+    if (event.key === "Escape" && !document.querySelector("#game-modal").hidden) closeGameHub();
   });
   if (!localStorage.getItem(app.tutorialKey)) openTutorial();
 }
