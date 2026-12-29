@@ -133,7 +133,7 @@
         <div><p class="eyebrow">GUT ZU WISSEN</p><h2>Einfach starten. Schritt für Schritt mehr entdecken.</h2><p>Die Einführung zeigt dir, wie du dein Profil einrichtest, Spiele hinzufügst und deinen Fortschritt aktuell hältst.</p></div>
         <button class="secondary-button" type="button" id="bottom-tutorial">Tutorial öffnen <span>↗</span></button>
       </section>
-      <footer class="footer"><span>GAMER PLACE · <b id="app-version">v0.1.1</b></span><span>UNABHÄNGIGES GAMING-PROJEKT · FOUNDATION BUILD</span><button class="footer-feedback" type="button" id="open-feedback">Feedback & Fehler melden</button></footer>
+      <footer class="footer"><span>GAMER PLACE · <b id="app-version">v0.1.1</b></span><span>UNABHÄNGIGES GAMING-PROJEKT · FOUNDATION BUILD</span><button class="footer-feedback" type="button" id="open-feedback">Feedback & Fehler melden</button><button class="footer-feedback" type="button" id="open-diagnostics">Developer Assistant</button></footer>
     </main>
   </div>
 
@@ -203,6 +203,20 @@
     </section>
   </div>
   <div class="app-message" id="app-message" role="status" aria-live="polite" hidden></div>
+
+
+  <div class="modal-backdrop" id="diagnostics-modal" hidden>
+    <section class="tutorial-modal diagnostics-modal" role="dialog" aria-modal="true" aria-labelledby="diagnostics-title">
+      <button class="modal-close" id="close-diagnostics" type="button" aria-label="Diagnose schließen">×</button>
+      <div class="tutorial-brand"><span class="brand-symbol">G<span>P</span></span><span>GAMER PLACE · OWNER TOOLS</span></div>
+      <p class="eyebrow">ENTWICKLUNG & FEHLERSUCHE</p>
+      <h2 id="diagnostics-title">Developer Assistant</h2>
+      <p>Erstellt einen technischen Bericht, den du mir zur Analyse schicken kannst. Private Inhalte und Speicherwerte werden nicht exportiert.</p>
+      <div class="diagnostics-grid" id="diagnostics-summary" aria-live="polite"></div>
+      <div class="diagnostics-warning">Entwicklungsmodus: In dieser Demo ist der Zugang nicht durch ein echtes Benutzerkonto geschützt. Vor einer öffentlichen Veröffentlichung wird er serverseitig auf dein Besitzerkonto beschränkt.</div>
+      <div class="tutorial-actions diagnostics-actions"><button class="secondary-button" id="refresh-diagnostics" type="button">Neu prüfen</button><button class="primary-button" id="export-diagnostics" type="button">Bericht exportieren ↗</button></div>
+    </section>
+  </div>
 
   <div class="modal-backdrop" id="tutorial-modal" hidden>
     <section class="tutorial-modal" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
