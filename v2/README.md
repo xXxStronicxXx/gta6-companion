@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.4.0
+## Aktueller Entwicklungsstand — v0.5.0
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
@@ -12,7 +12,7 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - Persönliche lokale Spielebibliothek mit Plattformauswahl
 - Game Hub pro Bibliothekseintrag mit Status, eigenen Notizen, individuellen Spielzielen und manuell gepflegten Erfolgen
 - Spielziele abhaken und den persönlichen Ziel-Fortschritt pro Spiel sehen
-- Erfolge manuell mit Gamerscore eintragen, abhaken und Freischaltungsfortschritt sehen
+- Erfolge manuell mit Gamerscore eintragen, abhaken, gezielt entfernen und Freischaltungsfortschritt sehen
 - Feedback- und Fehlerformular mit Kategorie, Beschreibung, App-Version und Geräteinformationen
 - Developer Assistant mit technischer Diagnoseübersicht und JSON-Export
 - Automatische Selbsttests für wichtige Oberflächenelemente, lokalen Speicher sowie Profil- und Bibliotheksdaten
