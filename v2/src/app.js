@@ -1,5 +1,7 @@
+import { readJson, writeJson } from "./core/storage.js";
+
 const app = {
-  version: "0.1.4",
+  version: "0.1.5",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -52,11 +54,7 @@ function initNavigation() {
 }
 
 function readProfile() {
-  try {
-    return JSON.parse(localStorage.getItem(app.profileKey) || "null");
-  } catch {
-    return null;
-  }
+  return readJson(app.profileKey, null);
 }
 
 function initials(name) {
@@ -102,7 +100,7 @@ function initProfile() {
     const bio = document.querySelector("#player-bio").value.trim();
     if (!name) return;
     const saved = { name, bio, updatedAt: new Date().toISOString() };
-    localStorage.setItem(app.profileKey, JSON.stringify(saved));
+    writeJson(app.profileKey, saved);
     renderProfile(saved);
     closeProfile();
   });
@@ -112,12 +110,8 @@ function initProfile() {
 }
 
 function readGames() {
-  try {
-    const games = JSON.parse(localStorage.getItem("gamer-place-demo-games") || "[]");
-    return Array.isArray(games) ? games : [];
-  } catch {
-    return [];
-  }
+  const games = readJson("gamer-place-demo-games", []);
+  return Array.isArray(games) ? games : [];
 }
 
 function renderGames() {
@@ -151,7 +145,7 @@ function renderGames() {
     remove.setAttribute("aria-label", `${game.name} entfernen`);
     remove.addEventListener("click", () => {
       const remaining = readGames().filter(item => item.id !== game.id);
-      localStorage.setItem("gamer-place-demo-games", JSON.stringify(remaining));
+      writeJson("gamer-place-demo-games", remaining);
       renderGames();
     });
     card.append(platform, title, status, open, remove);
@@ -193,7 +187,7 @@ function initGameHub() {
       notes: document.querySelector("#game-notes").value.trim(),
       updatedAt: new Date().toISOString()
     } : game);
-    localStorage.setItem("gamer-place-demo-games", JSON.stringify(games));
+    writeJson("gamer-place-demo-games", games);
     closeGameHub();
     renderGames();
   });
@@ -215,7 +209,7 @@ function initGames() {
     }
     nameInput.setCustomValidity("");
     games.push({ id: `game-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, platform, addedAt: new Date().toISOString() });
-    localStorage.setItem("gamer-place-demo-games", JSON.stringify(games));
+    writeJson("gamer-place-demo-games", games);
     nameInput.value = "";
     renderGames();
     showAppMessage("Spiel wurde deiner lokalen Bibliothek hinzugefügt.", "success");
@@ -233,12 +227,8 @@ function showAppMessage(message, type = "info") {
 }
 
 function readFeedback() {
-  try {
-    const reports = JSON.parse(localStorage.getItem("gamer-place-demo-feedback") || "[]");
-    return Array.isArray(reports) ? reports : [];
-  } catch {
-    return [];
-  }
+  const reports = readJson("gamer-place-demo-feedback", []);
+  return Array.isArray(reports) ? reports : [];
 }
 
 function closeFeedback() {
@@ -276,7 +266,7 @@ function initFeedback() {
       status: "Lokal gespeichert"
     });
     try {
-      localStorage.setItem("gamer-place-demo-feedback", JSON.stringify(reports));
+      if (!writeJson("gamer-place-demo-feedback", reports)) throw new Error("Lokaler Speicher nicht verfügbar");
       document.querySelector("#feedback-form").reset();
       closeFeedback();
       showAppMessage("Deine Meldung wurde auf diesem Gerät gespeichert. Noch nicht an einen Server gesendet.", "success");
