@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { validateGame, validateProfile } from "../src/core/validation.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
 import { addGame, isDuplicateGame, removeGameById, updateGameById } from "../src/core/library.js";
+import { buildProfile } from "../src/core/profile.js";
 
 
 function installStorage(initial = {}) {
@@ -96,4 +97,24 @@ test("library updates a game while preserving its identity", () => {
   const updated = updateGameById(games, "1", { notes: "Done", id: "changed" });
   assert.deepEqual(updated[0], { id: "1", name: "Game", platform: "xbox", notes: "Done" });
   assert.equal(games[0].notes, "");
+});
+
+
+test("profile model creates a normalized profile with an explicit timestamp", () => {
+  const result = buildProfile({ name: "  Player Two ", bio: "  Ready  " }, "2026-12-30T12:00:00.000Z");
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.value, { name: "Player Two", bio: "Ready", updatedAt: "2026-12-30T12:00:00.000Z" });
+});
+
+test("profile model rejects invalid data without producing a saved profile", () => {
+  const result = buildProfile({ name: " ", bio: "" }, "2026-12-30T12:00:00.000Z");
+  assert.equal(result.valid, false);
+  assert.equal("value" in result, false);
+});
+
+test("profile model accepts maximum supported name and bio lengths", () => {
+  const result = buildProfile({ name: "N".repeat(40), bio: "B".repeat(300) });
+  assert.equal(result.valid, true);
+  assert.equal(result.value.name.length, 40);
+  assert.equal(result.value.bio.length, 300);
 });
