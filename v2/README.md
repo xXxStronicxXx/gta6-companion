@@ -2,22 +2,35 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Stand
-- Professionelle responsive App-Oberfläche für Desktop und Mobilgeräte
-- Gamer Place Branding und Navigationsgrundstruktur
-- Erste Spielerübersicht als klar gekennzeichnete Demo-Anzeige
+## Aktueller Entwicklungsstand — v0.1.1
+
+- Responsive App-Oberfläche für Desktop und Mobilgeräte
+- Gamer Place Branding, Desktop-Sidebar und mobile Navigation
+- Spielerübersicht mit ausdrücklich als Demo gekennzeichneten Werten
 - Einführungs-Tutorial beim ersten Start, jederzeit erneut aufrufbar
-- Barrierearme Grundelemente und reduzierte Bewegung bei entsprechender Systemeinstellung
+- Lokales Demo-Spielerprofil mit Spielername und Bio
+- Persönliche lokale Spielebibliothek mit Plattformauswahl
+- Game Hub pro Bibliothekseintrag mit Status und eigenen Notizen
+- Feedback- und Fehlerformular mit Kategorie, Beschreibung, App-Version und Geräteinformationen
+- Sichtbare App-Meldungen für erfolgreiche Aktionen und Fehler
+- Reduzierte Bewegung bei entsprechender Systemeinstellung
 
 ## Struktur
+
 - `index.html` — App-Einstieg und Oberfläche
 - `styles/app.css` — Designsystem und responsive Layout
-- `src/app.js` — Navigation und Tutorial-Interaktion
+- `src/app.js` — Navigation und Demo-Interaktionen
 - `manifest.webmanifest` — PWA-Metadaten
 - `ARCHITECTURE.md` — technische Gesamtarchitektur
 
-## Noch nicht verbunden
-Noch keine Benutzerkonten, Datenbank, Xbox-Synchronisierung, Scanner, Rewards oder Community-Backends. Die angezeigten Level-/Coins-Werte sind reine Demo-Platzhalter. Es wurden keine Änderungen an einem gehosteten Supabase-Projekt vorgenommen.
+## Wichtige Einschränkungen
 
-## Vorschau
-Die Oberfläche liegt im Branch `v2-rebuild`, Ordner `/v2`. GitHub Pages muss für diesen Branch/Ordner freigegeben sein, bevor sie öffentlich erreichbar ist.
+Dies ist weiterhin eine lokale Frontend-Demo. Profil, Spiele, Notizen und Feedback werden im lokalen Browser-Speicher abgelegt. Feedback wird noch nicht an einen Server übertragen. Daten werden noch nicht zwischen Geräten synchronisiert.
+
+Noch nicht verbunden sind Benutzerkonten, Datenbank, Xbox-Synchronisierung, echter Screenshot-/Video-Scanner, Rewards-Backend, Community und Karten-Backend. Level- und Coins-Werte bleiben Demo-Platzhalter.
+
+Es wurden keine Änderungen an einem gehosteten Supabase-Projekt vorgenommen.
+
+## Entwicklung
+
+Die Oberfläche liegt im Branch `v2-rebuild`, Ordner `/v2`. Vor einer öffentlichen Veröffentlichung sind technische Tests, Backend-Anbindung und eine vollständige Prüfung erforderlich.
