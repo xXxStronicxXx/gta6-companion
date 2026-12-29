@@ -174,6 +174,17 @@
       <form id="game-details-form" class="profile-form">
         <label for="game-progress">Dein Spielstatus</label>
         <select id="game-progress"><option value="Nicht begonnen">Nicht begonnen</option><option value="In Arbeit">In Arbeit</option><option value="Abgeschlossen">Abgeschlossen</option></select>
+        <section class="game-objectives" aria-labelledby="game-objectives-title">
+          <div class="game-objectives-heading"><h3 id="game-objectives-title">Deine Spielziele</h3><span id="objective-progress-label">0 / 0 erledigt</span></div>
+          <div class="objective-progress-track"><span id="objective-progress-bar"></span></div>
+          <form id="objective-form" class="objective-form">
+            <label class="sr-only" for="new-objective">Neues Spielziel</label>
+            <input id="new-objective" maxlength="120" placeholder="Neues Ziel hinzufügen …" autocomplete="off">
+            <button class="primary-button" type="submit">Hinzufügen</button>
+          </form>
+          <ul id="objective-list" class="objective-list"></ul>
+          <p id="objective-empty" class="objective-empty">Noch keine Ziele angelegt.</p>
+        </section>
         <label for="game-notes">Deine Notizen</label>
         <textarea id="game-notes" rows="5" maxlength="2000" placeholder="Zum Beispiel: aktuelle Mission, nächste Ziele oder Fundorte …"></textarea>
         <div class="tutorial-actions"><button class="secondary-button" id="cancel-game-modal" type="button">Schließen</button><button class="primary-button" type="submit">Speichern <span>↗</span></button></div>
