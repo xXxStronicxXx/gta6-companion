@@ -163,6 +163,25 @@
     </section>
   </div>
 
+
+  <div class="modal-backdrop" id="game-modal" hidden>
+    <section class="tutorial-modal game-modal" role="dialog" aria-modal="true" aria-labelledby="game-modal-title">
+      <button class="modal-close" id="close-game-modal" type="button" aria-label="Game Hub schließen">×</button>
+      <div class="tutorial-brand"><span class="brand-symbol">G<span>P</span></span><span>GAMER PLACE · GAME HUB</span></div>
+      <p class="eyebrow">DEIN PERSÖNLICHER SPIELBEREICH</p>
+      <h2 id="game-modal-title">Dein Game</h2>
+      <p id="game-modal-platform" class="game-modal-platform"></p>
+      <form id="game-details-form" class="profile-form">
+        <label for="game-progress">Dein Spielstatus</label>
+        <select id="game-progress"><option value="Nicht begonnen">Nicht begonnen</option><option value="In Arbeit">In Arbeit</option><option value="Abgeschlossen">Abgeschlossen</option></select>
+        <label for="game-notes">Deine Notizen</label>
+        <textarea id="game-notes" rows="5" maxlength="2000" placeholder="Zum Beispiel: aktuelle Mission, nächste Ziele oder Fundorte …"></textarea>
+        <div class="tutorial-actions"><button class="secondary-button" id="cancel-game-modal" type="button">Schließen</button><button class="primary-button" type="submit">Speichern <span>↗</span></button></div>
+      </form>
+      <p class="game-modal-hint">Dein Status und deine Notizen werden in dieser Demo nur lokal auf diesem Gerät gespeichert.</p>
+    </section>
+  </div>
+
   <div class="modal-backdrop" id="tutorial-modal" hidden>
     <section class="tutorial-modal" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
       <button class="modal-close" id="close-tutorial" type="button" aria-label="Einführung schließen">×</button>
