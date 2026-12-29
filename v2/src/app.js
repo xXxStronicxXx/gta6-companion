@@ -5,7 +5,7 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 
 const app = {
-  version: "0.6.1",
+  version: "0.6.2",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -672,7 +672,18 @@ async function registerOfflineSupport() {
   }
 }
 
+function finishStartupScreen() {
+  const splash = document.querySelector("#app-splash");
+  if (!splash) return;
+  const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 80 : 1050;
+  window.setTimeout(() => {
+    splash.classList.add("is-leaving");
+    window.setTimeout(() => splash.remove(), 600);
+  }, delay);
+}
+
 function init() {
+  finishStartupScreen();
   captureRuntimeDiagnostics();
   document.documentElement.dataset.appVersion = app.version;
   document.querySelector("#app-version").textContent = `v${app.version}`;
