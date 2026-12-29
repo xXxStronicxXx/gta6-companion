@@ -1,5 +1,5 @@
-const CACHE_NAME = "gamer-place-shell-v0.6.1";
-const APP_SHELL = ["./", "./index.html", "./styles/app.css", "./src/app.js", "./src/core/storage.js", "./src/core/validation.js", "./src/core/library.js", "./src/core/profile.js", "./src/core/history.js", "./manifest.webmanifest"];
+const CACHE_NAME = "gamer-place-shell-v0.6.2";
+const APP_SHELL = ["./", "./index.html", "./styles/app.css", "./src/app.js", "./src/core/storage.js", "./src/core/validation.js", "./src/core/library.js", "./src/core/profile.js", "./src/core/history.js", "./manifest.webmanifest", "./assets/gamer-place-icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
