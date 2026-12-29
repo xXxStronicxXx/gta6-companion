@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.5.0
+## Aktueller Entwicklungsstand — v0.5.1
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
@@ -40,6 +40,16 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - `database/` — review-only SQL-Entwürfe, nicht deployed
 - `manifest.webmanifest` — PWA-Metadaten
 - `ARCHITECTURE.md` — technische Gesamtarchitektur
+
+## Version 0.5.1
+
+- Fehler in der Zielanzeige behoben: Zielzeilen enthalten ausschließlich Zielaktionen und lösen keine Erfolgsvariablen mehr aus.
+- Erfolgslisten-Löschaktion ist ausschließlich in der Erfolgsanzeige verdrahtet.
+- Checkbox-Aktionen lesen jeweils den aktuell gespeicherten Spielstand, damit mehrere Änderungen nicht auf veralteten Listen basieren.
+
+## Version 0.5.0
+
+- Manuell eingetragene Erfolge lassen sich einzeln und nach Sicherheitsabfrage entfernen.
 
 ## Version 0.4.0
 
