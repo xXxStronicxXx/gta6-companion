@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.1.6 + Eingabevalidierung (Entwicklungsstand)
+## Aktueller Entwicklungsstand — v0.1.7
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
@@ -12,12 +12,15 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - Persönliche lokale Spielebibliothek mit Plattformauswahl
 - Game Hub pro Bibliothekseintrag mit Status und eigenen Notizen
 - Feedback- und Fehlerformular mit Kategorie, Beschreibung, App-Version und Geräteinformationen
-- Developer Assistant mit technischer Diagnoseübersicht und JSON-Export\n- Automatische Selbsttests für wichtige Oberflächenelemente, lokalen Speicher sowie Profil- und Bibliotheksdaten\n- Sichtbare Systemprüfungen mit Status und verständlicher Fehlerbeschreibung
+- Developer Assistant mit technischer Diagnoseübersicht und JSON-Export
+- Automatische Selbsttests für wichtige Oberflächenelemente, lokalen Speicher sowie Profil- und Bibliotheksdaten
+- Sichtbare Systemprüfungen mit Status und verständlicher Fehlerbeschreibung
 - Erfassung von JavaScript-Fehlern und unbehandelten Promise-Fehlern während der Sitzung
 - Diagnosebericht enthält App-Version, Geräte-/Bildschirmdaten, Online-Status, Modulstatus und lokale Speicher-Metadaten (Schlüsselname und Zeichenanzahl, keine Speicherwerte)
 - Sichtbare App-Meldungen für erfolgreiche Aktionen und Fehler
 - Service-Worker-Grundlage mit Cache für App-Shell und Offline-Fallback
 - Reduzierte Bewegung bei entsprechender Systemeinstellung
+- Zentrales Eingabe- und Speicher-Kernmodul mit automatisierten Tests
 
 ## Struktur
 
@@ -26,29 +29,28 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - `src/app.js` — App-Start und UI-Orchestrierung
 - `src/core/storage.js` — zentraler Adapter für lokalen JSON-/Textspeicher
 - `src/core/validation.js` — gemeinsame Validierung für Spielerprofile und Spieleinträge
-
+- `tests/core.test.js` — automatisierte Tests der Kernmodule
+- `package.json` — Testbefehl auf Basis von Node.js
 - `database/` — review-only SQL-Entwürfe, nicht deployed
 - `manifest.webmanifest` — PWA-Metadaten
 - `ARCHITECTURE.md` — technische Gesamtarchitektur
 
-## Version 0.1.6
+## Version 0.1.7
 
-- Profil- und Spieleingaben werden vor dem Speichern zentral geprüft.
-- Grenzen für Spielernamen, Bio und Spielnamen sowie erlaubte Plattformwerte werden an einer Stelle definiert.
-- Speicherausfälle beim Profil und beim Hinzufügen eines Spiels werden sichtbar gemeldet.
+- Automatisierte Tests für Profil- und Spieleingabevalidierung ergänzt.
+- Tests für JSON-/Textspeicher, beschädigte JSON-Daten, fehlenden Speicher und Speicherfehler ergänzt.
+- Fehler behoben: Schreibvorgänge melden bei nicht verfügbarem localStorage jetzt korrekt einen Fehler statt einen Erfolg.
+- App- und Service-Worker-Cache-Version gemeinsam auf 0.1.7 angehoben.
 
-## Version 0.1.5
+## Tests ausführen
 
-- Browser-Speicherzugriffe für Profil, Spielebibliothek und Feedback über ein gemeinsames Kernmodul gebündelt.
-- JSON-Lese-/Schreibzugriffe sind gegen beschädigte Daten, blockierten Speicher und Speicherquota abgesichert.
-- Moduldatei wird vom Service Worker in den App-Shell-Cache aufgenommen.
-- Die Daten bleiben weiterhin lokal und sind nicht zwischen Geräten synchronisiert.
+Im Ordner `v2`:
 
-## Version 0.1.4
+```bash
+npm test
+```
 
-- Fehler in der Funktion zum Schließen des Diagnosefensters behoben.
-- App- und Service-Worker-Cache-Version gemeinsam auf 0.1.4 angehoben, damit Browser die korrigierte App-Shell laden.
-- Diese Korrektur ist noch nicht durch einen echten Browser-End-to-End-Test auf einer veröffentlichten Seite bestätigt.
+Der Testlauf verwendet den integrierten Node.js-Test-Runner und benötigt keine zusätzlichen Pakete.
 
 ## Wichtige Einschränkungen
 
