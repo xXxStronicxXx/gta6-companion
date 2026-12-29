@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.3.0
+## Aktueller Entwicklungsstand — v0.4.0
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
@@ -10,8 +10,9 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - Einführungs-Tutorial beim ersten Start, jederzeit erneut aufrufbar
 - Lokales Demo-Spielerprofil mit Spielername und Bio
 - Persönliche lokale Spielebibliothek mit Plattformauswahl
-- Game Hub pro Bibliothekseintrag mit Status, eigenen Notizen und individuellen Spielzielen
+- Game Hub pro Bibliothekseintrag mit Status, eigenen Notizen, individuellen Spielzielen und manuell gepflegten Erfolgen
 - Spielziele abhaken und den persönlichen Ziel-Fortschritt pro Spiel sehen
+- Erfolge manuell mit Gamerscore eintragen, abhaken und Freischaltungsfortschritt sehen
 - Feedback- und Fehlerformular mit Kategorie, Beschreibung, App-Version und Geräteinformationen
 - Developer Assistant mit technischer Diagnoseübersicht und JSON-Export
 - Automatische Selbsttests für wichtige Oberflächenelemente, lokalen Speicher sowie Profil- und Bibliotheksdaten
@@ -39,6 +40,13 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - `database/` — review-only SQL-Entwürfe, nicht deployed
 - `manifest.webmanifest` — PWA-Metadaten
 - `ARCHITECTURE.md` — technische Gesamtarchitektur
+
+## Version 0.4.0
+
+- Game Hub um manuelle Erfolgslisten mit Gamerscore ergänzt.
+- Erfolge können eingetragen und als freigeschaltet markiert werden; Gesamt- und freigeschalteter Gamerscore werden berechnet.
+- Keine Xbox-Synchronisierung: Einträge und Status sind manuell und lokal.
+- Kernfunktionen für Erfolgslisten und Gamerscore-Berechnung mit Tests abgesichert.
 
 ## Version 0.3.0
 
