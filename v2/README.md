@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.5.1
+## Aktueller Entwicklungsstand — v0.6.0
 
 - Responsive App-Oberfläche für Desktop und Mobilgeräte
 - Gamer Place Branding, Desktop-Sidebar und mobile Navigation
