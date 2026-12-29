@@ -109,10 +109,77 @@ function initProfile() {
   });
 }
 
+function readGames() {
+  try {
+    const games = JSON.parse(localStorage.getItem("gamer-place-demo-games") || "[]");
+    return Array.isArray(games) ? games : [];
+  } catch {
+    return [];
+  }
+}
+
+function renderGames() {
+  const games = readGames();
+  const list = document.querySelector("#library-list");
+  document.querySelector("#game-count").textContent = `${games.length} ${games.length === 1 ? "SPIEL" : "SPIELE"}`;
+  document.querySelector(".overview-card:nth-child(2) .metric").textContent = String(games.length);
+  if (!games.length) {
+    list.innerHTML = '<div class="library-empty"><span>▣</span><strong>Deine Bibliothek wartet auf dich.</strong><p>Füge dein erstes Spiel hinzu. Deine Einträge bleiben in dieser Demo lokal auf diesem Gerät.</p></div>';
+    return;
+  }
+  list.replaceChildren();
+  games.forEach(game => {
+    const card = document.createElement("article");
+    card.className = "library-game";
+    const platform = document.createElement("span");
+    platform.className = "game-platform";
+    platform.textContent = game.platform.toUpperCase();
+    const title = document.createElement("h3");
+    title.textContent = game.name;
+    const status = document.createElement("p");
+    status.textContent = "In deiner Bibliothek";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Aus Bibliothek entfernen";
+    remove.setAttribute("aria-label", `${game.name} entfernen`);
+    remove.addEventListener("click", () => {
+      const remaining = readGames().filter(item => item.id !== game.id);
+      localStorage.setItem("gamer-place-demo-games", JSON.stringify(remaining));
+      renderGames();
+    });
+    card.append(platform, title, status, remove);
+    list.append(card);
+  });
+}
+
+function initGames() {
+  renderGames();
+  document.querySelector("#add-game-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const nameInput = document.querySelector("#new-game-name");
+    const name = nameInput.value.trim();
+    const platform = document.querySelector("#new-game-platform").value;
+    if (!name) return;
+    const games = readGames();
+    if (games.some(game => game.name.toLocaleLowerCase() === name.toLocaleLowerCase() && game.platform === platform)) {
+      nameInput.setCustomValidity("Dieses Spiel ist bereits in deiner Bibliothek.");
+      nameInput.reportValidity();
+      return;
+    }
+    nameInput.setCustomValidity("");
+    games.push({ id: `game-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, platform, addedAt: new Date().toISOString() });
+    localStorage.setItem("gamer-place-demo-games", JSON.stringify(games));
+    nameInput.value = "";
+    renderGames();
+  });
+  document.querySelector("#new-game-name").addEventListener("input", event => event.target.setCustomValidity(""));
+}
+
 function init() {
   document.documentElement.dataset.appVersion = app.version;
   initNavigation();
   initProfile();
+  initGames();
   ["#start-setup", "#reopen-tutorial", "#bottom-tutorial"].forEach(selector => {
     document.querySelector(selector)?.addEventListener("click", openTutorial);
   });
