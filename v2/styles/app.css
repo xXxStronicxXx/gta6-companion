@@ -160,3 +160,22 @@
 .diagnostic-check>span{font-size:8px;font-weight:800;color:#9bd0a7}
 .diagnostic-check>span[data-status="PRÜFEN"]{color:#e5b878}
 .diagnostic-check small{grid-column:1/-1;color:var(--muted);font-size:8px;line-height:1.5}
+
+
+/* Per-game objectives */
+.game-objectives{margin:18px 0;padding:13px;border:1px solid var(--line);border-radius:10px;background:#151b22}
+.game-objectives-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.game-objectives-heading h3{margin:0;font-size:12px}
+.game-objectives-heading span{color:var(--muted);font-size:9px}
+.objective-progress-track{height:5px;margin:12px 0;background:#303a45;border-radius:99px;overflow:hidden}
+.objective-progress-track span{display:block;width:0;height:100%;background:var(--gold);transition:width .2s ease}
+.objective-form{display:grid;grid-template-columns:1fr auto;gap:7px;margin:12px 0}
+.objective-form input{min-width:0;padding:9px 10px;border:1px solid #3b4652;border-radius:7px;background:#10161d;color:var(--text);font:inherit;font-size:11px}
+.objective-form button{padding:8px 11px;font-size:9px}
+.objective-list{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.objective-list li{padding:8px 9px;border:1px solid #303a45;border-radius:7px;background:#1b232c}
+.objective-list label{display:flex;align-items:center;gap:9px;font-size:10px;cursor:pointer}
+.objective-list input{accent-color:var(--gold);width:16px;height:16px;flex:0 0 auto}
+.objective-list .is-complete{text-decoration:line-through;color:var(--muted)}
+.objective-empty{margin:8px 0 0;color:var(--muted);font-size:9px}
+@media(max-width:420px){.objective-form{grid-template-columns:1fr}.objective-form button{width:100%}}
