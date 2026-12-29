@@ -177,11 +177,11 @@
         <section class="game-objectives" aria-labelledby="game-objectives-title">
           <div class="game-objectives-heading"><h3 id="game-objectives-title">Deine Spielziele</h3><span id="objective-progress-label">0 / 0 erledigt</span></div>
           <div class="objective-progress-track"><span id="objective-progress-bar"></span></div>
-          <form id="objective-form" class="objective-form">
+          <div id="objective-form" class="objective-form">
             <label class="sr-only" for="new-objective">Neues Spielziel</label>
             <input id="new-objective" maxlength="120" placeholder="Neues Ziel hinzufügen …" autocomplete="off">
-            <button class="primary-button" type="submit">Hinzufügen</button>
-          </form>
+            <button class="primary-button" id="objective-add-button" type="button">Hinzufügen</button>
+          </div>
           <ul id="objective-list" class="objective-list"></ul>
           <p id="objective-empty" class="objective-empty">Noch keine Ziele angelegt.</p>
         </section>
