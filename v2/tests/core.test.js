@@ -186,3 +186,58 @@ test("manual achievement removal deletes only the selected entry", () => {
   assert.equal(items.length, 2);
   assert.deepEqual(removeAchievementById(null, "a1"), []);
 });
+
+
+import { addHistoryEvent, createHistoryEvent, filterHistoryEvents } from "../src/core/history.js";
+
+test("gaming history validates events and normalizes timestamps", () => {
+  const result = createHistoryEvent({
+    title: "  Erfolg freigeschaltet  ",
+    type: "achievement-unlocked",
+    source: "manual",
+    occurredAt: "2026-12-30T10:00:00+01:00",
+    gameId: "game-1"
+  }, "h1");
+  assert.equal(result.valid, true);
+  assert.equal(result.value.title, "Erfolg freigeschaltet");
+  assert.equal(result.value.occurredAt, "2026-12-30T09:00:00.000Z");
+  assert.equal(result.value.gameId, "game-1");
+});
+
+test("gaming history rejects invalid event type, source, title and date", () => {
+  assert.equal(createHistoryEvent({ title: "x", type: "unknown" }).valid, false);
+  assert.equal(createHistoryEvent({ title: "x", type: "note", source: "cloud" }).valid, false);
+  assert.equal(createHistoryEvent({ title: " ", type: "note" }).valid, false);
+  assert.equal(createHistoryEvent({ title: "x", type: "note", occurredAt: "not-a-date" }).valid, false);
+});
+
+test("gaming history adds newest first and prevents duplicate keys", () => {
+  const first = addHistoryEvent([], {
+    title: "Erfolg freigeschaltet", type: "achievement-unlocked",
+    source: "manual", occurredAt: "2026-12-29T10:00:00Z", dedupeKey: "game-1:achievement-1"
+  }, "h1");
+  const second = addHistoryEvent(first.events, {
+    title: "Spiel hinzugefügt", type: "game-added",
+    source: "manual", occurredAt: "2026-12-30T10:00:00Z"
+  }, "h2");
+  assert.equal(second.events[0].id, "h2");
+  const duplicate = addHistoryEvent(second.events, {
+    title: "Erfolg erneut erkannt", type: "achievement-unlocked",
+    source: "screenshot", dedupeKey: "game-1:achievement-1"
+  }, "h3");
+  assert.equal(duplicate.added, false);
+  assert.equal(duplicate.reason, "duplicate");
+  assert.equal(second.events.length, 2);
+});
+
+test("gaming history filters by type, game, source and text", () => {
+  const events = [
+    { id: "1", type: "achievement-unlocked", gameId: "g1", source: "manual", title: "First Win", details: "Campaign" },
+    { id: "2", type: "collectible-found", gameId: "g1", source: "screenshot", title: "Hidden package", details: "North area" },
+    { id: "3", type: "note", gameId: "g2", source: "manual", title: "Remember", details: "" }
+  ];
+  assert.deepEqual(filterHistoryEvents(events, { type: "collectible-found" }).map(e => e.id), ["2"]);
+  assert.deepEqual(filterHistoryEvents(events, { gameId: "g1", source: "manual" }).map(e => e.id), ["1"]);
+  assert.deepEqual(filterHistoryEvents(events, { query: "north" }).map(e => e.id), ["2"]);
+  assert.equal(filterHistoryEvents(events, { gameId: "missing" }).length, 0);
+});
