@@ -2,7 +2,11 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.6.2
+## Aktueller Entwicklungsstand — v0.7.0
+
+- Dashboard-Layout an die bestätigte Referenz angepasst: kompakte dunkle Karten, reduzierte warme Akzentfarbe und rechte Spieler-/Aktivitätsleiste auf großen Bildschirmen
+- Responsive Darstellung für Smartphone, Tablet und Desktop überarbeitet
+- Daten in der rechten Profilübersicht bleiben als Demo-/Platzhalter gekennzeichnet
 
 - Eigenes Gamer-Place-App-Symbol als skalierbares SVG für PWA, Browser und Desktop-Verknüpfungen
 - Animierter Startbildschirm beim App-Start mit Berücksichtigung der Systemeinstellung für reduzierte Bewegung
