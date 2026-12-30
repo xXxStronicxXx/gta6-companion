@@ -215,7 +215,9 @@ function awardExperience(amount, key) {
   const result = awardRankXp(readRankState(), amount, key);
   if (!result.awarded) return false;
   if (!writeJson(rankKey, result.state)) { showAppMessage("XP konnten nicht gespeichert werden. Bitte prüfe den Gerätespeicher.", "error"); return false; }
+  const previousLevel = getRankProgress({ ...result.state, xp: Math.max(0, result.state.xp - amount) }).level;
   renderRank();
+  if (result.rank && result.rank.level > previousLevel) playRankUpSound();
   showAppMessage(`+${amount} XP gesammelt!`, "success");
   return true;
 }
