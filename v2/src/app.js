@@ -5,7 +5,7 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 
 const app = {
-  version: "0.10.0",
+  version: "0.11.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -843,6 +843,9 @@ function init() {
   initHistory();
   initFeedback();
   document.querySelector("#export-backup")?.addEventListener("click", exportLocalBackup);
+  document.querySelector("#support-export-backup")?.addEventListener("click", exportLocalBackup);
+  document.querySelector("#support-open-feedback")?.addEventListener("click", () => document.querySelector("#open-feedback")?.click());
+  document.querySelector("#support-open-diagnostics")?.addEventListener("click", () => document.querySelector("#open-diagnostics")?.click());
   initDiagnostics();
   registerOfflineSupport().then(result => {
     app.offlineSupport = result;
