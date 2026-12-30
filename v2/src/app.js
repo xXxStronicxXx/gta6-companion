@@ -407,9 +407,14 @@ function renderDashboardPreview() {
       });
     }
   }
-  const achievements = readGames().reduce((sum, game) => sum + (Array.isArray(game.achievements) ? game.achievements.filter(item => item.unlocked).length : 0), 0);
+  const achievementStats = allGames.reduce((totals, game) => {
+    const entries = Array.isArray(game.achievements) ? game.achievements : [];
+    totals.total += entries.length;
+    totals.unlocked += entries.filter(item => item?.unlocked).length;
+    return totals;
+  }, { unlocked: 0, total: 0 });
   const achievementTotal = document.querySelector("#achievement-total");
-  if (achievementTotal) achievementTotal.textContent = String(achievements);
+  if (achievementTotal) achievementTotal.textContent = `${achievementStats.unlocked} / ${achievementStats.total}`;
   renderActivitySummary();
   const rail = document.querySelector("#rail-activity-list");
   if (rail) {
