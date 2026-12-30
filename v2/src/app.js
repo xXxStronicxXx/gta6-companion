@@ -8,7 +8,7 @@ import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
 
 const app = {
-  version: "0.23.0",
+  version: "0.24.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -351,7 +351,9 @@ function renderDashboardPreview() {
     } else {
       games.forEach((game, index) => {
         const tile = document.createElement("article");
-        tile.className = `game-tile ${index ? "game-placeholder-two" : "game-placeholder-one"}`;
+        const gameKey = String(game.name || "").toLowerCase();
+        const artClass = /forza|need for speed|the crew|gran turismo/.test(gameKey) ? "game-art-racing" : /minecraft|elden ring|witcher|red dead|rdr2|cyberpunk/.test(gameKey) ? "game-art-fantasy" : /call of duty|warzone|fortnite|gta|grand theft auto/.test(gameKey) ? "game-art-urban" : index ? "game-placeholder-two" : "game-placeholder-one";
+        tile.className = `game-tile ${artClass}`;
         const label = document.createElement("div");
         label.className = "game-art-label";
         label.textContent = game.platform.toUpperCase();
