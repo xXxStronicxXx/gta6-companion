@@ -2,12 +2,19 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.24.0
+## Aktueller Entwicklungsstand — v0.25.0
 
 - Smart Sync erhält eine lokale Batch-Aufnahme für Screenshots und Clips
 - Dateitypen, Dateigröße, Batch-Limit und doppelte Dateieinträge werden geprüft
 - Scan-Ergebnisse haben ausdrücklich einen Review-Zustand und werden nie automatisch bestätigt
 - Noch keine OCR-/Videoanalyse, Dateispeicherung oder Übernahme in die Gaming-History; diese Schritte benötigen die spätere Scan-Engine und Nutzerbestätigung
+
+## Version 0.25.0
+
+- Smart Sync bietet eine kamerafreundliche Foto-/Screenshot-Auswahl für Spielkarten.
+- Kartenbilder können im Abgleichbereich geöffnet und mit antippbaren, nummerierten privaten Fundort-Pins versehen werden.
+- Pins werden lokal pro Bild gespeichert und können einzeln entfernt werden.
+- Noch keine automatische OCR, Objekterkennung, Xbox-Live-Verbindung oder automatische Fortschrittsübernahme.
 
 ## Version 0.24.0
 
