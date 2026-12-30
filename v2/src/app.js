@@ -5,7 +5,7 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 
 const app = {
-  version: "0.12.0",
+  version: "0.13.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -863,12 +863,77 @@ function finishStartupScreen() {
   }, delay);
 }
 
+const settingsKey = "gamer-place-settings";
+const defaultSettings = { theme: "graphite", reducedMotion: false, sounds: false, privateProfile: true };
+
+function readSettings() {
+  const saved = readJson(settingsKey, {});
+  return { ...defaultSettings, ...(saved && typeof saved === "object" ? saved : {}) };
+}
+
+function applySettings(settings) {
+  const safeTheme = ["graphite", "moss", "earth"].includes(settings.theme) ? settings.theme : "graphite";
+  document.documentElement.dataset.theme = safeTheme;
+  document.documentElement.classList.toggle("user-reduced-motion", settings.reducedMotion === true);
+  const theme = document.querySelector("#setting-theme");
+  const motion = document.querySelector("#setting-reduced-motion");
+  const sounds = document.querySelector("#setting-sounds");
+  const privacy = document.querySelector("#setting-private-profile");
+  if (theme) theme.value = safeTheme;
+  if (motion) motion.checked = settings.reducedMotion === true;
+  if (sounds) sounds.checked = settings.sounds === true;
+  if (privacy) privacy.checked = settings.privateProfile !== false;
+}
+
+function initSettings() {
+  const settings = readSettings();
+  applySettings(settings);
+  const save = patch => {
+    const next = { ...readSettings(), ...patch };
+    if (!writeJson(settingsKey, next)) {
+      showAppMessage("Einstellung konnte nicht gespeichert werden. Prüfe den Gerätespeicher.", "error");
+      applySettings(readSettings());
+      return;
+    }
+    applySettings(next);
+    const status = document.querySelector("#settings-status");
+    if (status) status.textContent = "Einstellungen gespeichert · nur auf diesem Gerät.";
+  };
+  document.querySelector("#setting-theme").addEventListener("change", event => save({ theme: event.target.value }));
+  document.querySelector("#setting-reduced-motion").addEventListener("change", event => save({ reducedMotion: event.target.checked }));
+  document.querySelector("#setting-sounds").addEventListener("change", event => save({ sounds: event.target.checked }));
+  document.querySelector("#setting-private-profile").addEventListener("change", event => save({ privateProfile: event.target.checked }));
+  document.querySelector("#settings-open-profile").addEventListener("click", openProfile);
+  document.querySelector("#settings-export-backup").addEventListener("click", exportLocalBackup);
+  document.addEventListener("click", event => {
+    if (!readSettings().sounds || !event.target.closest("button")) return;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      const context = new AudioContextClass();
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = 620;
+      gain.gain.setValueAtTime(0.0001, context.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035, context.currentTime + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.075);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start();
+      oscillator.stop(context.currentTime + 0.08);
+      oscillator.onended = () => context.close();
+    } catch { /* Audio is optional; the app remains usable without it. */ }
+  });
+}
+
 function init() {
   finishStartupScreen();
   captureRuntimeDiagnostics();
   document.documentElement.dataset.appVersion = app.version;
   document.querySelector("#app-version").textContent = `v${app.version}`;
   initNavigation();
+  initSettings();
   initProfile();
   initGames();
   initGameHub();
