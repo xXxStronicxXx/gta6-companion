@@ -391,6 +391,7 @@ test("authentication input normalizes email and validates password confirmation"
   assert.equal(validateAuthInput({ email: "not-an-email", password: "securepass" }).valid, false);
   assert.equal(validateAuthInput({ email: "player@example.com", password: "short" }).valid, false);
   assert.equal(validateAuthInput({ email: "player@example.com", password: "securepass", confirmPassword: "different" }).valid, false);
+  assert.equal(validateAuthInput({ email: "player@example.com", password: "securepass", confirmPassword: "" }).valid, false);
 });
 
 test("authentication errors are translated without exposing raw server details", () => {
