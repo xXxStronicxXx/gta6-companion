@@ -22,7 +22,7 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - Smart-Sync-Batches bleiben nach einem Neuladen im lokalen Browser erhalten
 - Gespeichert werden ausschließlich Dateimetadaten und Prüfstatus, niemals die ausgewählten Bild-/Videodateien
 - Wiederherstellung validiert Dateityp, Größe, Status und Metadaten; ungültige Einträge werden verworfen
-- Smart-Sync-Metadaten sind Bestandteil des lokalen JSON-Backups
+- Smart-Sync-Metadaten sind Bestandteil des lokalen JSON-Backups und werden beim Wiederherstellen wieder in die Importliste geladen
 - Batch-Metadaten bleiben lokal und werden nicht zwischen Geräten synchronisiert
 
 ## Version 0.17.0
