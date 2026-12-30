@@ -255,7 +255,7 @@ test("gaming history filters by type, game, source and text", () => {
 import { createRankState, getRankProgress, awardRankXp, prestigeRank } from "../src/core/ranks.js";
 
 test("rank progression starts at level one and calculates XP to next level", () => {
-  assert.deepEqual(getRankProgress({}), { xp: 0, totalXp: 0, prestige: 0, awardedKeys: [], level: 1, currentLevelXp: 0, xpToNextLevel: 1000, progress: 0, canPrestige: false, title: "Neuling" });
+  assert.deepEqual(getRankProgress({}), { xp: 0, totalXp: 0, prestige: 0, awardedKeys: [], level: 1, currentLevelXp: 0, xpToNextLevel: 1000, progress: 0, maxLevel: 70, maxPrestige: 10, canPrestige: false, isPrestigeComplete: false, title: "Rekrut" });
   const progress = getRankProgress({ xp: 2450, totalXp: 2450 });
   assert.equal(progress.level, 3);
   assert.equal(progress.currentLevelXp, 450);
