@@ -11,7 +11,9 @@ export function validateProfile(input = {}) {
     return { valid: false, message: "Deine Bio darf höchstens 300 Zeichen enthalten." };
   }
   const background = ["graphite", "arena", "forest", "sunset"].includes(input.background) ? input.background : "graphite";
-  const avatarData = typeof input.avatarData === "string" && /^data:image\\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(input.avatarData) && input.avatarData.length <= 700000 ? input.avatarData : "";
+  const allowedImagePrefix = typeof input.avatarData === "string" && ["data:image/png;base64,", "data:image/jpeg;base64,", "data:image/webp;base64,"].some(prefix => input.avatarData.startsWith(prefix));
+  const avatarPayload = typeof input.avatarData === "string" ? input.avatarData.slice(input.avatarData.indexOf(",") + 1) : "";
+  const avatarData = allowedImagePrefix && /^[A-Za-z0-9+/=]+$/.test(avatarPayload) && input.avatarData.length <= 700000 ? input.avatarData : "";
   if (input.avatarData && !avatarData) return { valid: false, message: "Das Profilbild ist ungültig oder zu groß." };
   return { valid: true, value: { name, bio, avatarStyle, avatarData, background } };
 }
