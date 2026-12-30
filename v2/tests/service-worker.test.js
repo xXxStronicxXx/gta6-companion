@@ -52,3 +52,13 @@ test("local backup exports and restores rank progress with validation", async ()
   const restoreBody = appSource.slice(appSource.indexOf("async function importLocalBackup"), appSource.indexOf("function readFeedback"));
   assert.match(restoreBody, /renderRank\(\)/, "restoring a backup must refresh the visible rank and XP display");
 });
+
+
+test("open modal dialogs keep keyboard focus inside the active dialog", async () => {
+  const appSource = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
+  assert.match(appSource, /event\.key !== "Tab"/);
+  assert.match(appSource, /\.modal-backdrop:not\(\[hidden\]\) \[role='dialog'\]/);
+  assert.match(appSource, /event\.shiftKey/);
+  assert.match(appSource, /last\.focus\(\)/);
+  assert.match(appSource, /first\.focus\(\)/);
+});

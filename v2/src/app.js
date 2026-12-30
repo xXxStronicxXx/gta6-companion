@@ -1364,6 +1364,22 @@ function init() {
     if (event.key === "Escape" && !document.querySelector("#game-modal").hidden) closeGameHub();
     if (event.key === "Escape" && !document.querySelector("#feedback-modal").hidden) closeFeedback();
     if (event.key === "Escape" && !document.querySelector("#diagnostics-modal").hidden) closeDiagnostics();
+
+    if (event.key !== "Tab") return;
+    const dialog = [...document.querySelectorAll(".modal-backdrop:not([hidden]) [role='dialog']")].at(-1);
+    if (!dialog) return;
+    const focusable = [...dialog.querySelectorAll("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])")]
+      .filter(node => !node.hidden && node.getClientRects().length > 0);
+    if (!focusable.length) { event.preventDefault(); dialog.focus(); return; }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
   });
   if (!readText(app.tutorialKey, "")) openTutorial();
 }
