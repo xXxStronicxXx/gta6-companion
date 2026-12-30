@@ -241,9 +241,9 @@ test("gaming history adds newest first and prevents duplicate keys", () => {
 
 test("gaming history filters by type, game, source and text", () => {
   const events = [
-    { id: "1", type: "achievement-unlocked", gameId: "g1", source: "manual", title: "First Win", details: "Campaign" },
-    { id: "2", type: "collectible-found", gameId: "g1", source: "screenshot", title: "Hidden package", details: "North area" },
-    { id: "3", type: "note", gameId: "g2", source: "manual", title: "Remember", details: "" }
+    { id: "1", type: "achievement-unlocked", gameId: "g1", source: "manual", title: "First Win", details: "Campaign", occurredAt: "2026-12-30T10:00:00.000Z" },
+    { id: "2", type: "collectible-found", gameId: "g1", source: "screenshot", title: "Hidden package", details: "North area", occurredAt: "2026-12-30T11:00:00.000Z" },
+    { id: "3", type: "note", gameId: "g2", source: "manual", title: "Remember", details: "", occurredAt: "2026-12-30T12:00:00.000Z" }
   ];
   assert.deepEqual(filterHistoryEvents(events, { type: "collectible-found" }).map(e => e.id), ["2"]);
   assert.deepEqual(filterHistoryEvents(events, { gameId: "g1", source: "manual" }).map(e => e.id), ["1"]);
