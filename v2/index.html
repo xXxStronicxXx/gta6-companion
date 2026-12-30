@@ -173,6 +173,15 @@
         <div class="history-list" id="history-list" aria-live="polite"></div>
       </section>
 
+      <section class="smart-sync-center" id="scanner" aria-labelledby="scanner-title">
+        <div class="section-title-row"><div><p class="eyebrow">FORTSCHRITT ZUSAMMENFÜHREN</p><h2 id="scanner-title">Smart Sync</h2></div><span class="section-meta">BATCH-IMPORT · TEST</span></div>
+        <p class="sync-intro">Sammle Screenshots und Clips in einem Durchgang. Dateien werden hier zunächst nur geprüft und vorgemerkt – noch ohne OCR, Videoanalyse oder automatische Übernahme.</p>
+        <div class="sync-upload"><label for="sync-files">Screenshots oder Clips auswählen</label><input id="sync-files" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" multiple><small>JPG, PNG, WebP, MP4 oder MOV · maximal 20 MB je Datei · bis zu 30 Dateien pro Batch.</small></div>
+        <div class="sync-summary" id="sync-summary" aria-live="polite">Noch keine Dateien vorgemerkt.</div>
+        <div class="sync-file-list" id="sync-file-list"></div>
+        <p class="sync-note">Doppelte Dateieinträge werden anhand von Name, Größe und Änderungszeit erkannt. Eine echte Inhaltsprüfung und sichere Fortschrittsbestätigung folgen erst mit der Scan-Engine.</p>
+      </section>
+
       <section class="settings-center" id="settings" aria-labelledby="settings-title">
         <div class="section-title-row">
           <div><p class="eyebrow">DEIN GAMER PLACE</p><h2 id="settings-title">Einstellungen</h2></div>
