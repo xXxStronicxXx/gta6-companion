@@ -27,19 +27,19 @@ export function buildAssistantContext({ profile, games, rank, history }) {
 export function getLocalAssistantReply(message, context) {
   const query = String(message || "").trim().toLocaleLowerCase("de-DE");
   if (!query) return "Schreib mir kurz, wobei ich helfen soll.";
-  if (/^(hi|hallo|hey|moin)\\b/.test(query)) return `Hey ${context.profile.name}! Was möchtest du in Gamer Place machen?`;
+  if (/^(hi|hallo|hey|moin)\b/.test(query)) return `Hey ${context.profile.name}! Was möchtest du in Gamer Place machen?`;
   if (/level|rang|prestige|xp/.test(query)) {
     const next = context.rank.level >= 70 ? (context.rank.prestige < 10 ? "Du kannst Prestige aktivieren." : "Du hast das maximale Prestige erreicht.") : `Noch ${context.rank.xpToNextLevel} XP bis zum nächsten Level.`;
     return `Dein aktueller Rang: ${context.rank.title}, Level ${context.rank.level}, Prestige ${context.rank.prestige}. Insgesamt ${context.rank.totalXp.toLocaleString("de-DE")} XP. ${next}`;
   }
   if (/spiel|game|bibliothek|library/.test(query)) {
     if (!context.games.length) return "Deine Spielebibliothek ist noch leer. Füge zuerst ein Spiel hinzu; danach kann ich dir den Überblick anzeigen.";
-    const list = context.games.slice(0, 8).map(game => `• ${game.name} — ${game.progress} (${game.platform})`).join("\\n");
-    return `Du hast ${context.games.length} Spiel(e) in deiner lokalen Bibliothek:\\n${list}`;
+    const list = context.games.slice(0, 8).map(game => `• ${game.name} — ${game.progress} (${game.platform})`).join("\n");
+    return `Du hast ${context.games.length} Spiel(e) in deiner lokalen Bibliothek:\n${list}`;
   }
   if (/aktivität|history|chronik/.test(query)) {
     if (!context.history.length) return "In deiner Gaming-History sind noch keine Aktivitäten gespeichert.";
-    return "Deine letzten Aktivitäten:\\n" + context.history.map(event => `• ${event.title}`).join("\\n");
+    return "Deine letzten Aktivitäten:\n" + context.history.map(event => `• ${event.title}`).join("\n");
   }
   if (/hilfe|kannst du|was kannst/.test(query)) return "Ich kann in dieser Vorschau deinen lokalen Rang, deine Spielebibliothek und die letzten Aktivitäten zusammenfassen. Eine echte KI-Verbindung und Aktionen wie Änderungen an Spielständen sind noch nicht aktiv.";
   return "Ich bin aktuell im lokalen Vorschau-Modus. Ich kann Rang, XP, deine Spielebibliothek und die letzten Aktivitäten aus Gamer Place anzeigen. Für freie KI-Antworten fehlt noch die geschützte Backend-Verbindung.";
