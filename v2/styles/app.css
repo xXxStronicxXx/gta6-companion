@@ -473,3 +473,15 @@ html.user-reduced-motion *,html.user-reduced-motion *::before,html.user-reduced-
 .emblem-ring{position:relative}.emblem-ring:before,.emblem-ring:after{content:"";position:absolute;inset:-13px;border:1px solid rgba(206,184,121,.23);transform:rotate(45deg)}
 .emblem-ring:after{inset:-25px;opacity:.5}
 @media(prefers-reduced-motion:no-preference){.xp-track span,.rail-xp span{transition:width .85s cubic-bezier(.2,.8,.2,1)}.rank-badge{transition:transform .25s ease,filter .25s ease}.rank-badge:hover{transform:translateY(-2px);filter:brightness(1.15)}}
+
+/* Original Gamer Place artwork */
+.hero-panel{
+ background-image:linear-gradient(90deg,rgba(13,17,14,.94) 0%,rgba(15,18,15,.72) 43%,rgba(15,18,15,.18) 100%),url("../assets/gamer-place-world.svg");
+ background-size:cover;background-position:center 55%;
+}
+.game-placeholder-one,.game-placeholder-two{
+ background-image:linear-gradient(0deg,rgba(11,14,12,.94),rgba(11,14,12,.12) 80%),url("../assets/gamer-place-world.svg");
+ background-size:cover;background-position:center;
+}
+.game-placeholder-two{background-position:72% center;filter:saturate(.78)}
+@media(max-width:760px){.hero-panel{background-position:61% center}.hero-panel:before{opacity:.22}}
