@@ -54,9 +54,9 @@
         <button class="rail-edit" type="button" id="rail-open-profile" aria-label="Profil bearbeiten">•••</button>
       </div>
       <section class="rail-panel">
-        <div class="rail-heading"><span>XP-FORTSCHRITT</span><span>0%</span></div>
-        <div class="rail-xp"><span></span></div>
-        <div class="rail-meta"><span>0 XP</span><span>1.000 XP</span></div>
+        <div class="rail-heading"><span>XP-FORTSCHRITT</span><span id="rail-xp-percent">0%</span></div>
+        <div class="rail-xp"><span id="rail-xp-bar"></span></div>
+        <div class="rail-meta"><span id="rail-xp-current">0 XP</span><span id="rail-xp-next">1.000 XP</span></div>
       </section>
       <section class="rail-panel">
         <div class="rail-heading"><span>AKTIVITÄTEN</span><span class="rail-dot"></span></div>
@@ -110,11 +110,12 @@
       </section>
       <section class="overview-grid" aria-label="Spielerübersicht">
         <article class="overview-card rank-card">
-          <div class="card-topline"><span>DEIN RANG</span><span class="tiny-emblem">✧</span></div>
-          <div class="rank-main"><div class="rank-badge">I</div><div><strong>Level 1</strong><small>Neuling</small></div></div>
-          <div class="xp-line"><span>0 XP</span><span>1.000 XP bis Level 2</span></div>
-          <div class="xp-track"><span style="width:0%"></span></div>
-          <small class="muted">Dein Fortschritt wird nach der Einrichtung erfasst.</small>
+          <div class="card-topline"><span>DEIN RANG</span><span class="tiny-emblem" id="rank-prestige-emblem">✧</span></div>
+          <div class="rank-main"><div class="rank-badge" id="rank-badge">I</div><div><strong id="rank-level">Level 1</strong><small id="rank-title">Neuling</small></div></div>
+          <div class="xp-line"><span id="rank-xp">0 XP</span><span id="rank-next">1.000 XP bis Level 2</span></div>
+          <div class="xp-track"><span id="rank-progress-bar" style="width:0%"></span></div>
+          <small class="muted" id="rank-total-xp">0 XP insgesamt gesammelt</small>
+          <button class="secondary-button rank-prestige-button" id="rank-prestige" type="button" hidden>Prestige aktivieren</button>
         </article>
         <article class="overview-card">
           <div class="card-topline"><span>MEINE GAMES</span><span class="card-icon">▣</span></div>
