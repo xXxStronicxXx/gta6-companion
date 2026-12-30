@@ -2,7 +2,11 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.32.0
+## Aktueller Entwicklungsstand — v0.33.0
+
+- Neuer Assistent als schwebendes Chatfenster mit Schnellfragen zu Rang, Spielebibliothek und Gaming-History.
+- Lokale Vorschau liest ausschließlich ausgewählte, bereinigte Profildaten, Rangwerte, Spielnamen/-status und die letzten fünf Chronik-Einträge.
+- Keine Übertragung, keine schreibenden Aktionen und keine echte KI-API-Anbindung. Die Backend-Verbindung bleibt ein späterer, geschützter Schritt.
 
 - Die 70 Level zeigen jetzt zusätzlich den jeweiligen Rangabschnitt (Rekrut bis Kommandant); das aktuelle Level ist semantisch markiert und erhält einen erklärenden Tooltip.
 - Aktuelles Rangabzeichen und Rangtitel werden auch in der großen Rangübersicht, im Profilchip und in der rechten Spielerleiste live angezeigt.
