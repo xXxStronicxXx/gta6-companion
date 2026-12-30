@@ -300,7 +300,7 @@ test("game catalog lookup is case-insensitive and returns supported platform met
   assert.equal(findCatalogGame("unknown game"), null);
 });
 
-import { createScanBatch, addScanFiles, setScanDetection, getScanBatchSummary } from "../src/core/smart-sync.js";
+import { createScanBatch, addScanFiles, setScanDetection, getScanBatchSummary, removeScanItem, clearScanBatch } from "../src/core/smart-sync.js";
 
 test("Smart Sync batch intake validates files and rejects duplicates", () => {
   const file = (name, type, size, lastModified = 1) => ({ name, type, size, lastModified });
@@ -319,4 +319,17 @@ test("Smart Sync stores detections for review but never auto-confirms them", () 
   assert.equal(reviewed.items[0].detected.confidence, 1);
   assert.equal(getScanBatchSummary(reviewed).confirmed, 0);
   assert.equal(setScanDetection(reviewed, "missing", {}).items[0].status, "review");
+});
+
+
+test("Smart Sync removes one queued item and clears a batch", () => {
+  const added = addScanFiles(createScanBatch("batch-3"), [
+    { name: "one.png", type: "image/png", size: 100, lastModified: 1 },
+    { name: "two.png", type: "image/png", size: 200, lastModified: 2 }
+  ]);
+  const remaining = removeScanItem(added.batch, added.batch.items[0].id);
+  assert.deepEqual(remaining.items.map(item => item.name), ["two.png"]);
+  assert.equal(added.batch.items.length, 2);
+  assert.equal(clearScanBatch(remaining).items.length, 0);
+  assert.equal(clearScanBatch(null).items.length, 0);
 });
