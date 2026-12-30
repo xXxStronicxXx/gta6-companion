@@ -809,6 +809,7 @@ async function importLocalBackup(file) {
   activeScanBatch = normalizeScanBatch(readJson(scanBatchKey, null));
   renderSyncBatch();
   renderProfile(readProfile());
+  renderRank();
   renderGames();
   renderHistory();
   renderSupportTickets();
