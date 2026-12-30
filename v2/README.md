@@ -11,7 +11,7 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 
 ## Version 0.26.0
 
-- Smart Sync kann den Text eines importierten Karten-Screenshots optional im Browser mit Tesseract.js 7 (Apache-2.0) auslesen.
+- Smart Sync kann den Text eines importierten Karten-Screenshots optional im Browser mit Tesseract.js 7 (Apache-2.0) auf Englisch und Deutsch auslesen.
 - OCR startet nur nach aktivem Klick; beim ersten Start werden Engine und englische Sprachdaten von jsDelivr geladen.
 - Die erkannte Beschriftung wird nur angezeigt und muss manuell geprüft werden. Keine automatische Fundort- oder Fortschrittsbestätigung.
 - Sichtbarer Bereich „Bildquellen & Rechte“ und Rechte-/Attributionsrichtlinie für Game-Artworks ergänzt.
