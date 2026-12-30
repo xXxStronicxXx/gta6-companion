@@ -29,6 +29,9 @@ export function initScanMap(picker) {
     if (games.some(game => game?.id === selected)) gameSelect.value = selected;
   }
 
+  gameSelect?.addEventListener("focus", refreshGameOptions);
+  window.addEventListener("focus", refreshGameOptions);
+
   function renderPins() {
     const allPins = readPins();
     const pins = allPins[activeFingerprint] || [];
