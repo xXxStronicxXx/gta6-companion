@@ -1,5 +1,5 @@
-const CACHE_NAME = "gamer-place-shell-v0.24.0";
-const APP_SHELL = ["./", "./index.html", "./styles/app.css", "./src/app.js", "./src/core/storage.js", "./src/core/validation.js", "./src/core/library.js", "./src/core/profile.js", "./src/core/history.js", "./src/core/ranks.js", "./src/core/catalog.js", "./src/core/smart-sync.js", "./manifest.webmanifest", "./assets/gamer-place-icon.svg", "./assets/gamer-place-world.svg", "./assets/art-urban-ops.svg", "./assets/art-racing.svg", "./assets/art-fantasy.svg"];
+const CACHE_NAME = "gamer-place-shell-v0.25.0";
+const APP_SHELL = ["./", "./index.html", "./styles/app.css", "./src/app.js", "./src/core/storage.js", "./src/core/validation.js", "./src/core/library.js", "./src/core/profile.js", "./src/core/history.js", "./src/core/ranks.js", "./src/core/catalog.js", "./src/core/smart-sync.js", "./src/core/scan-map.js", "./manifest.webmanifest", "./assets/gamer-place-icon.svg", "./assets/gamer-place-world.svg", "./assets/art-urban-ops.svg", "./assets/art-racing.svg", "./assets/art-fantasy.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
