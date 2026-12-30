@@ -49,12 +49,20 @@ Deno.serve(async (request: Request) => {
   const { data: { user }, error: authError } = await admin.auth.getUser(token);
   if (authError || !user) return json({ error: "unauthorized" }, 401, appOrigin);
 
-  const contentLength = Number(request.headers.get("Content-Length") || 0);
-  if (contentLength > 12000) return json({ error: "request_too_large" }, 413, appOrigin);
+  let rawBody: string;
+  try {
+    rawBody = await request.text();
+  } catch {
+    return json({ error: "invalid_request" }, 400, appOrigin);
+  }
+  if (new TextEncoder().encode(rawBody).byteLength > 12000) {
+    return json({ error: "request_too_large" }, 413, appOrigin);
+  }
 
   let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    body = JSON.parse(rawBody);
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("invalid_body");
   } catch {
     return json({ error: "invalid_request" }, 400, appOrigin);
   }
@@ -97,7 +105,7 @@ Deno.serve(async (request: Request) => {
     })
   };
 
-  const model = Deno.env.get("OPENAI_MODEL") || "gpt-6.3-astra";
+  const model = Deno.env.get("OPENAI_MODEL") || "gpt-6.2-sol";
   const aiResponse = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
     headers: {
