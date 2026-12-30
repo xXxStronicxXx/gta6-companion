@@ -113,3 +113,22 @@ export function removeAchievementById(achievements, id) {
   if (!Array.isArray(achievements)) return [];
   return achievements.filter(item => item?.id !== id);
 }
+
+/** Return a sorted copy of a game library without mutating stored order. */
+export function sortGames(games, sortBy = "recent") {
+  if (!Array.isArray(games)) return [];
+  const statusOrder = { "In Arbeit": 0, "Nicht begonnen": 1, "Abgeschlossen": 2 };
+  const collator = new Intl.Collator("de", { sensitivity: "base", numeric: true });
+  return [...games].sort((a, b) => {
+    if (sortBy === "name") return collator.compare(String(a?.name || ""), String(b?.name || ""));
+    if (sortBy === "status") {
+      const statusDifference = (statusOrder[a?.progress || "Nicht begonnen"] ?? 3) -
+        (statusOrder[b?.progress || "Nicht begonnen"] ?? 3);
+      if (statusDifference) return statusDifference;
+      return collator.compare(String(a?.name || ""), String(b?.name || ""));
+    }
+    const aTime = Date.parse(a?.addedAt || "") || 0;
+    const bTime = Date.parse(b?.addedAt || "") || 0;
+    return bTime - aTime || collator.compare(String(a?.name || ""), String(b?.name || ""));
+  });
+}

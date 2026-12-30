@@ -1,6 +1,6 @@
 import { readJson, readText, writeJson, writeText } from "./core/storage.js";
 import { validateGame } from "./core/validation.js";
-import { addGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "./core/library.js";
+import { addGame, removeGameById, searchGames, sortGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "./core/library.js";
 import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
@@ -436,10 +436,11 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
   const allGames = readGames();
   const platformFilter = document.querySelector("#library-platform-filter")?.value || "";
   const statusFilter = document.querySelector("#library-status-filter")?.value || "";
-  const games = searchGames(allGames, query).filter(game =>
+  const sortBy = document.querySelector("#library-sort")?.value || "recent";
+  const games = sortGames(searchGames(allGames, query).filter(game =>
     (!platformFilter || game.platform === platformFilter) &&
     (!statusFilter || (game.progress || "Nicht begonnen") === statusFilter)
-  );
+  ), sortBy);
   const list = document.querySelector("#library-list");
   document.querySelector("#game-count").textContent = games.length === allGames.length
     ? allGames.length + (allGames.length === 1 ? " SPIEL" : " SPIELE")
@@ -688,6 +689,7 @@ function initGames() {
   document.querySelector("#library-search").addEventListener("input", event => renderGames(event.target.value));
   document.querySelector("#library-platform-filter").addEventListener("change", () => renderGames());
   document.querySelector("#library-status-filter").addEventListener("change", () => renderGames());
+  document.querySelector("#library-sort").addEventListener("change", () => renderGames());
   document.querySelector("#add-game-form").addEventListener("submit", event => {
     event.preventDefault();
     const nameInput = document.querySelector("#new-game-name");

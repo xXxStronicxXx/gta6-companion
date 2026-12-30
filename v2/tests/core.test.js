@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validateGame, validateProfile } from "../src/core/validation.js";
 import { readJson, readText, writeJson, writeText } from "../src/core/storage.js";
-import { addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "../src/core/library.js";
+import { addGame, isDuplicateGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById, sortGames } from "../src/core/library.js";
 import { buildProfile } from "../src/core/profile.js";
 
 
@@ -591,4 +591,17 @@ test("gaming history filters out malformed backup entries before rendering", () 
     { title: "Valid note", type: "note", source: "manual", occurredAt: "2026-12-30T10:00:00Z" }
   ];
   assert.deepEqual(filterHistoryEvents(events).map(event => event.title), ["Valid note"]);
+});
+
+
+test("game library sorting supports newest, alphabetical and progress order without mutation", () => {
+  const games = [
+    { id: "old", name: "Zelda", progress: "Abgeschlossen", addedAt: "2026-01-01T10:00:00Z" },
+    { id: "new", name: "Halo", progress: "In Arbeit", addedAt: "2026-12-30T10:00:00Z" },
+    { id: "middle", name: "Apex", progress: "Nicht begonnen", addedAt: "2026-06-01T10:00:00Z" }
+  ];
+  assert.deepEqual(sortGames(games).map(game => game.id), ["new", "middle", "old"]);
+  assert.deepEqual(sortGames(games, "name").map(game => game.id), ["middle", "new", "old"]);
+  assert.deepEqual(sortGames(games, "status").map(game => game.id), ["new", "middle", "old"]);
+  assert.deepEqual(games.map(game => game.id), ["old", "new", "middle"]);
 });
