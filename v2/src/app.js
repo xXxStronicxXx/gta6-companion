@@ -495,6 +495,9 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
       const achievementStat = document.createElement("span");
       achievementStat.textContent = `Erfolge ${achievements.unlocked}/${achievements.total}`;
       stats.append(achievementStat);
+      const scoreStat = document.createElement("span");
+      scoreStat.textContent = `GS ${achievements.unlockedGamerscore}/${achievements.gamerscore}`;
+      stats.append(scoreStat);
     }
     if (objectives.total) {
       const track = document.createElement("div");
