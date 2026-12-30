@@ -8,7 +8,7 @@ import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
 
 const app = {
-  version: "0.22.0",
+  version: "0.23.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -185,6 +185,32 @@ function renderRank() {
   if (prestige) prestige.hidden = !rank.canPrestige;
 }
 
+function playRankUpSound() {
+  if (!readSettings().sounds) return;
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    const context = new AudioContextClass();
+    const master = context.createGain();
+    master.gain.setValueAtTime(0.0001, context.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.05, context.currentTime + 0.035);
+    master.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 1.05);
+    master.connect(context.destination);
+    [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
+      const oscillator = context.createOscillator();
+      const envelope = context.createGain();
+      oscillator.type = index === 3 ? "triangle" : "sine";
+      oscillator.frequency.value = frequency;
+      envelope.gain.setValueAtTime(0.0001, context.currentTime + index * 0.105);
+      envelope.gain.exponentialRampToValueAtTime(index === 3 ? 0.48 : 0.24, context.currentTime + index * 0.105 + 0.025);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + index * 0.105 + 0.48);
+      oscillator.connect(envelope); envelope.connect(master);
+      oscillator.start(context.currentTime + index * 0.105);
+      oscillator.stop(context.currentTime + index * 0.105 + 0.5);
+    });
+    window.setTimeout(() => context.close(), 1500);
+  } catch { /* Audio remains optional. */ }
+}
 function awardExperience(amount, key) {
   const result = awardRankXp(readRankState(), amount, key);
   if (!result.awarded) return false;
