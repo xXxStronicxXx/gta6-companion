@@ -2,8 +2,10 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.7.1
+## Aktueller Entwicklungsstand — v0.8.0
 
+- Wochenaktivität wird aus echten lokalen Chronik-Einträgen berechnet; leere Tage bleiben ohne erfundene Aktivität
+- Dashboard zeigt die Zahl der manuell freigeschalteten Erfolge statt eines nicht vorhandenen Coins-Guthabens
 - Dashboard-Kacheln für zuletzt hinzugefügte Spiele werden aus der lokalen Bibliothek befüllt und öffnen direkt den passenden Game Hub
 - Rechte Aktivitätsleiste zeigt die letzten lokal protokollierten Aktionen
 - Dashboard-Layout an die bestätigte Referenz angepasst: kompakte dunkle Karten, reduzierte warme Akzentfarbe und rechte Spieler-/Aktivitätsleiste auf großen Bildschirmen
