@@ -74,4 +74,16 @@ export function initScanMap(picker) {
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => initScanMap(document.querySelector("#sync-files")));
+document.addEventListener("DOMContentLoaded", () => {
+  const picker = document.querySelector("#sync-files");
+  initScanMap(picker);
+  const camera = document.querySelector("#sync-camera-input");
+  camera?.addEventListener("change", () => {
+    if (!camera.files?.length || !picker) return;
+    const transfer = new DataTransfer();
+    Array.from(camera.files).forEach(file => transfer.items.add(file));
+    picker.files = transfer.files;
+    picker.dispatchEvent(new Event("change", { bubbles: true }));
+    camera.value = "";
+  });
+});
