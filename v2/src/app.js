@@ -5,7 +5,7 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 
 const app = {
-  version: "0.9.0",
+  version: "0.10.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -558,6 +558,36 @@ function showAppMessage(message, type = "info") {
   app.messageTimer = window.setTimeout(() => { region.hidden = true; }, 4800);
 }
 
+function exportLocalBackup() {
+  const keys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete"];
+  const data = {};
+  keys.forEach(key => {
+    const raw = readText(key, null);
+    if (raw !== null) {
+      try { data[key] = JSON.parse(raw); }
+      catch { data[key] = raw; }
+    }
+  });
+  const backup = {
+    product: "Gamer Place",
+    backupVersion: 1,
+    appVersion: app.version,
+    createdAt: new Date().toISOString(),
+    note: "Lokale Demo-Sicherung. Enthält nur die aufgeführten Gamer Place-Daten dieses Browsers.",
+    data
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `gamer-place-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showAppMessage("Lokales Backup erstellt. Bewahre die JSON-Datei sicher auf.", "success");
+}
+
 function readFeedback() {
   const reports = readJson("gamer-place-demo-feedback", []);
   return Array.isArray(reports) ? reports : [];
@@ -812,6 +842,7 @@ function init() {
   initGameHub();
   initHistory();
   initFeedback();
+  document.querySelector("#export-backup")?.addEventListener("click", exportLocalBackup);
   initDiagnostics();
   registerOfflineSupport().then(result => {
     app.offlineSupport = result;
