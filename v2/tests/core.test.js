@@ -490,3 +490,41 @@ test("cloud game ID mapping rejects missing local IDs and invalid UUID generatio
   assert.equal(buildStableGameIdMap([{ name: "No ID" }], {}, () => "bad").valid, false);
   assert.equal(buildStableGameIdMap([{ id: "local-1" }], {}, () => "bad").valid, false);
 });
+
+
+import { prepareAndStoreCloudGameIds, CLOUD_GAME_ID_MAP_KEY } from "../src/core/cloud-game-id-storage.js";
+
+test("cloud game ID storage creates and persists stable IDs only when explicitly called", () => {
+  const values = installStorage();
+  const ids = [
+    "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+  ];
+  let index = 0;
+  const first = prepareAndStoreCloudGameIds([{ id: "local-1" }, { id: "local-2" }], globalThis.localStorage, () => ids[index++]);
+  assert.equal(first.valid, true);
+  assert.equal(first.stored, true);
+  assert.equal(first.added, 2);
+  assert.deepEqual(JSON.parse(values.get(CLOUD_GAME_ID_MAP_KEY)), first.map);
+
+  const second = prepareAndStoreCloudGameIds([{ id: "local-1" }, { id: "local-2" }], globalThis.localStorage, () => {
+    throw new Error("must not create another ID");
+  });
+  assert.equal(second.valid, true);
+  assert.equal(second.stored, false);
+  assert.deepEqual(second.map, first.map);
+});
+
+test("cloud game ID storage refuses damaged mappings without overwriting them", () => {
+  const values = installStorage({ [CLOUD_GAME_ID_MAP_KEY]: "{broken" });
+  const result = prepareAndStoreCloudGameIds([{ id: "local-1" }], globalThis.localStorage);
+  assert.equal(result.valid, false);
+  assert.equal(values.get(CLOUD_GAME_ID_MAP_KEY), "{broken");
+});
+
+test("cloud game ID storage does not write when UUID creation fails", () => {
+  const values = installStorage();
+  const result = prepareAndStoreCloudGameIds([{ id: "local-1" }], globalThis.localStorage, () => "invalid");
+  assert.equal(result.valid, false);
+  assert.equal(values.has(CLOUD_GAME_ID_MAP_KEY), false);
+});
