@@ -459,3 +459,32 @@ test("cloud mapping preview does not emit a profile row when no profile exists",
   assert.equal(result.valid, true);
   assert.deepEqual(result.preview.player_profiles, []);
 });
+
+
+import { buildStableGameIdMap } from "../src/core/cloud-game-ids.js";
+
+test("cloud game ID mapping preserves existing UUIDs and adds stable IDs for new games", () => {
+  const games = [{ id: "local-1" }, { id: "local-2" }];
+  const first = buildStableGameIdMap(games, {}, () => "11111111-1111-4111-8111-111111111111");
+  assert.equal(first.valid, true);
+  assert.equal(first.added, 2);
+  assert.equal(first.map["local-1"], "11111111-1111-4111-8111-111111111111");
+  const second = buildStableGameIdMap([...games, { id: "local-3" }], first.map, () => "22222222-2222-4222-8222-222222222222");
+  assert.equal(second.valid, true);
+  assert.equal(second.added, 1);
+  assert.equal(second.map["local-1"], first.map["local-1"]);
+  assert.equal(second.map["local-2"], first.map["local-2"]);
+  assert.equal(second.map["local-3"], "22222222-2222-4222-8222-222222222222");
+});
+
+test("cloud game ID mapping rejects invalid or duplicate stored UUIDs", () => {
+  const duplicate = "11111111-1111-4111-8111-111111111111";
+  const result = buildStableGameIdMap([{ id: "local-1" }], { old: duplicate, other: duplicate }, () => "22222222-2222-4222-8222-222222222222");
+  assert.equal(result.valid, false);
+  assert.match(result.errors[0], /ungültig|doppelte/);
+});
+
+test("cloud game ID mapping rejects missing local IDs and invalid UUID generation", () => {
+  assert.equal(buildStableGameIdMap([{ name: "No ID" }], {}, () => "bad").valid, false);
+  assert.equal(buildStableGameIdMap([{ id: "local-1" }], {}, () => "bad").valid, false);
+});
