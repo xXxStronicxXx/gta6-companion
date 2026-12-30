@@ -2,8 +2,10 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.7.0
+## Aktueller Entwicklungsstand — v0.7.1
 
+- Dashboard-Kacheln für zuletzt hinzugefügte Spiele werden aus der lokalen Bibliothek befüllt und öffnen direkt den passenden Game Hub
+- Rechte Aktivitätsleiste zeigt die letzten lokal protokollierten Aktionen
 - Dashboard-Layout an die bestätigte Referenz angepasst: kompakte dunkle Karten, reduzierte warme Akzentfarbe und rechte Spieler-/Aktivitätsleiste auf großen Bildschirmen
 - Responsive Darstellung für Smartphone, Tablet und Desktop überarbeitet
 - Daten in der rechten Profilübersicht bleiben als Demo-/Platzhalter gekennzeichnet
