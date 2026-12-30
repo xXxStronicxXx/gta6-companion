@@ -2,8 +2,9 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.31.0
+## Aktueller Entwicklungsstand — v0.32.0
 
+- Die 70 Level zeigen jetzt zusätzlich den jeweiligen Rangabschnitt (Rekrut bis Kommandant); das aktuelle Level ist semantisch markiert und erhält einen erklärenden Tooltip.
 - Aktuelles Rangabzeichen und Rangtitel werden auch in der großen Rangübersicht, im Profilchip und in der rechten Spielerleiste live angezeigt.
 - Prestige-Schaltfläche zeigt die konkrete nächste Prestige-Stufe.
 
