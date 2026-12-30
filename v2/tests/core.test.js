@@ -581,3 +581,14 @@ test("objectives and achievements receive unique IDs when timestamps collide", (
   const achievementSecond = addAchievement(achievementFirst.achievements, "Second", 20, "same-id");
   assert.deepEqual(achievementSecond.achievements.map(item => item.id), ["same-id", "same-id-2"]);
 });
+
+
+test("gaming history filters out malformed backup entries before rendering", () => {
+  const events = [
+    null,
+    { title: "Missing date", type: "note", source: "manual" },
+    { title: "Bad type", type: "other", source: "manual", occurredAt: "2026-12-30T10:00:00Z" },
+    { title: "Valid note", type: "note", source: "manual", occurredAt: "2026-12-30T10:00:00Z" }
+  ];
+  assert.deepEqual(filterHistoryEvents(events).map(event => event.title), ["Valid note"]);
+});

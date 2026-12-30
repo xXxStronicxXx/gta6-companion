@@ -56,10 +56,14 @@ export function filterHistoryEvents(events, filters = {}) {
   const source = String(filters.source || "");
   const query = String(filters.query || "").trim().toLocaleLowerCase();
   return events.filter(event =>
-    (!type || event?.type === type) &&
-    (!gameId || event?.gameId === gameId) &&
-    (!source || event?.source === source) &&
-    (!query || [event?.title, event?.details].some(value =>
+    event && typeof event === "object" &&
+    typeof event.title === "string" && event.title.trim().length > 0 &&
+    ALLOWED_TYPES.has(event.type) && ALLOWED_SOURCES.has(event.source) &&
+    typeof event.occurredAt === "string" && Number.isFinite(Date.parse(event.occurredAt)) &&
+    (!type || event.type === type) &&
+    (!gameId || event.gameId === gameId) &&
+    (!source || event.source === source) &&
+    (!query || [event.title, event.details].some(value =>
       String(value || "").toLocaleLowerCase().includes(query)
     ))
   );
