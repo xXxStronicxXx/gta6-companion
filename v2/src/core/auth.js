@@ -13,6 +13,7 @@ export function validateAuthInput({ email = "", password = "", confirmPassword =
 
 export function getAuthErrorMessage(error) {
   const code = error?.code || error?.message || "";
+  if (error?.code === "auth_validation" && error?.message) return error.message;
   if (/invalid_credentials|invalid login credentials/i.test(code)) return "E-Mail-Adresse oder Passwort ist nicht korrekt.";
   if (/user_already_exists|already registered/i.test(code)) return "Für diese E-Mail-Adresse besteht bereits ein Konto.";
   if (/email_not_confirmed/i.test(code)) return "Bitte bestätige zuerst deine E-Mail-Adresse. Wir können dir die Bestätigung erneut senden.";
@@ -35,7 +36,7 @@ export async function createAuthClient() {
 
 export async function registerAccount(client, input) {
   const check = validateAuthInput(input);
-  if (!check.valid) return { error: { message: check.message } };
+  if (!check.valid) return { error: { code: "auth_validation", message: check.message } };
   return client.auth.signUp({
     email: check.email,
     password: input.password,
@@ -105,6 +106,9 @@ export function initAuthUI() {
     submit.textContent = view.button;
     password.closest(".auth-field").hidden = !view.password;
     confirm.closest(".auth-field").hidden = !view.confirm;
+    email.required = mode !== "reset";
+    password.required = view.password;
+    confirm.required = view.confirm;
     forgot.hidden = mode !== "login";
     document.querySelectorAll("[data-auth-mode]").forEach(button => button.classList.toggle("active", button.dataset.authMode === mode));
     email.closest(".auth-field").hidden = mode === "reset";
