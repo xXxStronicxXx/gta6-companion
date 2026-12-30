@@ -33,7 +33,7 @@ export function buildCloudSyncPreview(input = {}) {
   const userId = String(input.userId || "");
   if (!UUID_RE.test(userId)) errors.push("Eine gültige angemeldete Benutzer-ID fehlt.");
 
-  const profile = cleanObject(input.profile);
+  const hasProfile = input.profile && typeof input.profile === "object" && !Array.isArray(input.profile);\n  const profile = cleanObject(input.profile);
   const games = Array.isArray(input.games) ? input.games : [];
   const history = Array.isArray(input.history) ? input.history : [];
   const rank = cleanObject(input.rank);
@@ -51,7 +51,7 @@ export function buildCloudSyncPreview(input = {}) {
       errors.push(`Für das lokale Spiel „${String(game?.name || "Unbenannt")}“ fehlt eine stabile Cloud-UUID.`);
       continue;
     }
-    if (seenGameIds.has(cloudId)) {
+    const gameName = String(game?.name || "").trim();\n    const platform = String(game?.platform || "").trim();\n    if (!gameName || gameName.length > 120 || !platform || platform.length > 40) {\n      errors.push(`Das Spiel „${gameName || "Unbenannt"}“ hat keinen gültigen Namen oder keine gültige Plattform.`);\n      continue;\n    }\n    if (seenGameIds.has(cloudId)) {
       errors.push(`Die Cloud-UUID für „${String(game?.name || localId)}“ ist doppelt vergeben.`);
       continue;
     }
@@ -70,7 +70,7 @@ export function buildCloudSyncPreview(input = {}) {
 
     for (const objective of Array.isArray(game.objectives) ? game.objectives : []) {
       const key = String(objective?.id || "");
-      if (!key) { warnings.push(`Ein Ziel in „${game.name}“ ohne ID wurde ausgelassen.`); continue; }
+      if (!key || key.length > 180) { warnings.push(`Ein Ziel in „${game.name}“ ohne gültige ID wurde ausgelassen.`); continue; }
       mappedProgress.push({
         user_id: userId, user_game_id: cloudId, item_type: "objective",
         item_key: key, state: objective.done ? "completed" : "unknown",
@@ -79,7 +79,7 @@ export function buildCloudSyncPreview(input = {}) {
     }
     for (const achievement of Array.isArray(game.achievements) ? game.achievements : []) {
       const key = String(achievement?.id || "");
-      if (!key) { warnings.push(`Ein Erfolg in „${game.name}“ ohne ID wurde ausgelassen.`); continue; }
+      if (!key || key.length > 180) { warnings.push(`Ein Erfolg in „${game.name}“ ohne gültige ID wurde ausgelassen.`); continue; }
       mappedProgress.push({
         user_id: userId, user_game_id: cloudId, item_type: "achievement",
         item_key: key, state: achievement.unlocked ? "completed" : "unknown",
@@ -141,7 +141,7 @@ export function buildCloudSyncPreview(input = {}) {
     errors,
     warnings,
     preview: {
-      player_profiles: profile ? [profileRow] : [],
+      player_profiles: hasProfile ? [profileRow] : [],
       user_games: mappedGames,
       game_progress: mappedProgress,
       game_history: mappedHistory,
