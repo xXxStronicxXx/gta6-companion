@@ -40,3 +40,13 @@ export function getScanBatchSummary(batch) {
   const items = Array.isArray(batch?.items) ? batch.items : [];
   return { total: items.length, pending: items.filter(item => item.status === "pending").length, review: items.filter(item => item.status === "review").length, confirmed: items.filter(item => item.status === "confirmed").length };
 }
+
+export function removeScanItem(batch, itemId) {
+  if (!batch || !Array.isArray(batch.items)) return batch;
+  return { ...batch, items: batch.items.filter(item => item.id !== itemId) };
+}
+
+export function clearScanBatch(batch) {
+  if (!batch || typeof batch !== "object") return createScanBatch();
+  return { ...batch, status: "collecting", items: [] };
+}
