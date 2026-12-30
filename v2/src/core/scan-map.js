@@ -34,7 +34,7 @@ export function initScanMap(picker) {
 
   function renderPins() {
     const allPins = readPins();
-    const pins = allPins[activeFingerprint] || [];
+    const pins = Array.isArray(allPins[activeFingerprint]) ? allPins[activeFingerprint] : [];
     markerLayer.replaceChildren();
     pinList.replaceChildren();
     pins.forEach((pin, index) => {
@@ -53,9 +53,14 @@ export function initScanMap(picker) {
       remove.textContent = "Entfernen";
       remove.addEventListener("click", () => {
         const latest = readPins();
-        latest[activeFingerprint] = (latest[activeFingerprint] || []).filter((_, i) => i !== index);
-        localStorage.setItem(PINS_KEY, JSON.stringify(latest));
-        renderPins();
+        const currentPins = Array.isArray(latest[activeFingerprint]) ? latest[activeFingerprint] : [];
+        latest[activeFingerprint] = currentPins.filter((_, i) => i !== index);
+        try {
+          localStorage.setItem(PINS_KEY, JSON.stringify(latest));
+          renderPins();
+        } catch {
+          window.alert("Der Karten-Pin konnte nicht entfernt werden. Der Gerätespeicher ist möglicherweise voll.");
+        }
       });
       row.append(label, remove);
       pinList.append(row);
