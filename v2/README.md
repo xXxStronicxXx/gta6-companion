@@ -4,17 +4,15 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 
 ## Aktueller Entwicklungsstand — v0.35.0
 
-- Konto löschen ist in der Oberfläche mit zweifacher Bestätigung vorbereitet und ruft ausschließlich eine serverseitige Edge Function auf.
-- `supabase/functions/delete-account/index.ts` prüft das angemeldete JWT und löscht nur die zugehörige Auth-Identität; der Entwurf ist nicht deployed.
-- `PRIVACY_DRAFT.md` enthält einen Vorab-Entwurf mit korrekten Hinweisen zur aktuellen lokalen Vorschau und offenen Veröffentlichungspflichten.
-- Keine Supabase-Migration, kein Edge-Function-Deployment und keine Änderungen am gehosteten Projekt vorgenommen.
+- Die Supabase-Datenbank für Gamer Place ist eingerichtet. Die Migrationen für `player_profiles`, `user_games`, `game_progress`, `game_history`, `xp_ledger` und `coin_ledger` wurden auf das Projekt angewendet.
+- Row Level Security ist auf allen sechs Tabellen aktiviert. Richtlinien begrenzen persönliche Datensätze auf den jeweiligen angemeldeten Nutzer; XP- und Coin-Ledger sind für Browser-Clients nur lesbar.
+- Die Supabase-Projekt-URL und der öffentliche Publishable Key sind in `src/core/auth-config.js` hinterlegt. Es wird kein Service-Role-Schlüssel im Browser verwendet.
+- Die Auth-Oberfläche unterstützt im Code Anmeldung, Registrierung, Passwort-Reset, E-Mail-Bestätigung und Abmeldung. Der echte Anmeldeablauf ist noch nicht mit der veröffentlichten GitHub-Pages-Adresse verifiziert; erlaubte Redirect-URLs und E-Mail-Flows müssen geprüft werden.
+- Lokale Profile, Spiele, Fortschritte, Chronik und Smart-Sync-Metadaten bleiben weiterhin im Browser gespeichert. Es gibt noch keine Cloud-Synchronisierung und keine automatische Übertragung in die neuen Tabellen.
+- Vor einer Synchronisierung sind Datenmapping, Backup, Konfliktregeln und eine sichere Zusammenführung zu implementieren und zu testen.
+- Konto löschen bleibt in der Oberfläche deaktiviert. Die Edge Function unter `supabase/functions/delete-account/index.ts` ist nur ein Entwurf und nicht deployed.
+- `PRIVACY_DRAFT.md` ist ein Vorab-Entwurf und muss vor einer öffentlichen Freigabe an die tatsächliche Konfiguration angepasst und rechtlich geprüft werden.
 
-
-- Konto-Oberfläche mit Anmeldung, Registrierung, Passwort-Reset, E-Mail-Bestätigung und Abmeldung vorbereitet.
-- Authentifizierungsmodul nutzt Supabase Auth über den offiziellen JavaScript-Client, sobald URL und Publishable/Anon-Key in `src/core/auth-config.js` eingetragen sind.
-- Keine Zugangsdaten oder Server-Schlüssel hinterlegt; echte Konten funktionieren erst nach Freigabe und Einrichtung des Supabase-Projekts.
-- Bestehende lokale Spieldaten sind noch nicht an Benutzerkonten gebunden und werden nicht zwischen Geräten synchronisiert.
-- Keine Änderungen am gehosteten Supabase-Projekt vorgenommen.
 
 
 - Neuer Assistent als schwebendes Chatfenster mit Schnellfragen zu Rang, Spielebibliothek und Gaming-History.
@@ -204,7 +202,7 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - `src/core/smart-sync.js` — validierte Smart-Sync-Batchaufnahme und Review-Status
 - `tests/core.test.js` — automatisierte Tests der Kernmodule
 - `package.json` — Testbefehl auf Basis von Node.js
-- `database/` — review-only SQL-Entwürfe, nicht deployed
+- `database/` — SQL-Entwürfe und angewendete, versionierte Migrationen
 - `manifest.webmanifest` — PWA-Metadaten und Installationssymbol
 - `assets/gamer-place-icon.svg` — skalierbares App- und Browser-Symbol
 - `ARCHITECTURE.md` — technische Gesamtarchitektur
@@ -264,9 +262,7 @@ Dies ist weiterhin eine lokale Frontend-Demo. Profil, Spiele, Notizen und Feedba
 
 Die Offline-Grundlage cached nur die App-Shell. Lokale Daten bleiben browsergebunden; es gibt noch keine geräteübergreifende Synchronisierung oder Konfliktauflösung.
 
-Noch nicht verbunden sind Benutzerkonten, Datenbank, Xbox-Synchronisierung, echter Screenshot-/Video-Scanner, Rewards-Backend, Community und Karten-Backend. Level- und Coins-Werte bleiben Demo-Platzhalter.
-
-Es wurden keine Änderungen an einem gehosteten Supabase-Projekt vorgenommen.
+Noch nicht abgeschlossen sind der verifizierte Auth-Produktivtest, die geräteübergreifende Datensynchronisierung, Xbox-Synchronisierung, ein echter Screenshot-/Video-Scanner, das Rewards-Backend, Community und Karten-Backend. Level- und Coins-Werte bleiben lokal bzw. Demo-Platzhalter. Die Supabase-Datenbank und ihre RLS-Regeln sind bereits auf dem gehosteten Projekt eingerichtet; weitere gehostete Auth-, Storage- oder Edge-Function-Konfigurationen wurden nicht vorgenommen.
 
 ## Entwicklung
 
