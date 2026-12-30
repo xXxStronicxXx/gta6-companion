@@ -2,7 +2,13 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.34.0
+## Aktueller Entwicklungsstand — v0.35.0
+
+- Konto löschen ist in der Oberfläche mit zweifacher Bestätigung vorbereitet und ruft ausschließlich eine serverseitige Edge Function auf.
+- `supabase/functions/delete-account/index.ts` prüft das angemeldete JWT und löscht nur die zugehörige Auth-Identität; der Entwurf ist nicht deployed.
+- `PRIVACY_DRAFT.md` enthält einen Vorab-Entwurf mit korrekten Hinweisen zur aktuellen lokalen Vorschau und offenen Veröffentlichungspflichten.
+- Keine Supabase-Migration, kein Edge-Function-Deployment und keine Änderungen am gehosteten Projekt vorgenommen.
+
 
 - Konto-Oberfläche mit Anmeldung, Registrierung, Passwort-Reset, E-Mail-Bestätigung und Abmeldung vorbereitet.
 - Authentifizierungsmodul nutzt Supabase Auth über den offiziellen JavaScript-Client, sobald URL und Publishable/Anon-Key in `src/core/auth-config.js` eingetragen sind.
