@@ -103,9 +103,9 @@
 .add-game-form input,.add-game-form select{min-width:0;height:40px;padding:0 12px;border:1px solid #394451;border-radius:8px;background:#11171e;color:var(--text);font:inherit;font-size:11px;outline:none}
 .add-game-form input:focus,.add-game-form select:focus{border-color:var(--gold)}
 .add-game-form .primary-button{min-height:40px;white-space:nowrap}
-.library-filter-bar{display:grid;grid-template-columns:minmax(0,1fr) 150px 170px;gap:9px;margin-top:14px}
-.library-filter-bar input,.library-filter-bar select{min-width:0;height:40px;padding:0 12px;border:1px solid #394451;border-radius:8px;background:#11171e;color:var(--text);font:inherit;font-size:11px;outline:none}
-.library-filter-bar input:focus,.library-filter-bar select:focus{border-color:var(--gold)}
+.library-filter-bar{display:grid;grid-template-columns:150px 170px;gap:9px;margin-top:14px}
+.library-filter-bar select{min-width:0;height:40px;padding:0 12px;border:1px solid #394451;border-radius:8px;background:#11171e;color:var(--text);font:inherit;font-size:11px;outline:none}
+.library-filter-bar select:focus{border-color:var(--gold)}
 .library-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
 .library-empty{grid-column:1/-1;display:grid;justify-items:center;text-align:center;padding:26px 15px;border:1px dashed #3a4551;border-radius:10px;color:#aab3bd}
 .library-empty>span{display:grid;place-items:center;width:39px;height:39px;margin-bottom:10px;border-radius:11px;background:#252e38;color:var(--gold);font-size:20px}
@@ -119,7 +119,7 @@
 .library-game button:hover{color:#f0a0a0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:900px){.library-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.library-filter-bar{grid-template-columns:1fr 1fr}.library-filter-bar input{grid-column:1/-1}.games-library{padding:14px;margin-top:28px}.add-game-form{grid-template-columns:1fr 1fr}.add-game-form input{grid-column:1/-1}.add-game-form .primary-button{grid-column:1/-1}.library-list{grid-template-columns:1fr 1fr;gap:8px}}
+@media(max-width:600px){.library-filter-bar{grid-template-columns:1fr 1fr}.games-library{padding:14px;margin-top:28px}.add-game-form{grid-template-columns:1fr 1fr}.add-game-form input{grid-column:1/-1}.add-game-form .primary-button{grid-column:1/-1}.library-list{grid-template-columns:1fr 1fr;gap:8px}}
 @media(max-width:390px){.library-list{grid-template-columns:1fr}.add-game-form select{font-size:10px}}
 
 
