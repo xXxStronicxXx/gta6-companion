@@ -494,3 +494,8 @@ html.user-reduced-motion *,html.user-reduced-motion *::before,html.user-reduced-
 .rank-badge[data-tier="commander"]{border-radius:50%;font-size:2rem;border-width:2px;box-shadow:inset 0 0 0 4px rgba(205,183,120,.2),0 0 24px rgba(205,183,120,.28)}
 .rank-badge[data-tier="prestige"]{border-radius:12px;transform:rotate(45deg);font-size:1.1rem;background:linear-gradient(145deg,#5b533b,#25271f);box-shadow:0 0 22px rgba(205,183,120,.2)}
 .rank-badge[data-tier="prestige"]::first-letter{transform:rotate(-45deg)}
+
+/* Original genre-based game artwork */
+.game-art-urban{background-image:linear-gradient(0deg,rgba(10,14,12,.95),rgba(10,14,12,.06) 80%),url("../assets/art-urban-ops.svg");background-size:cover;background-position:center}
+.game-art-racing{background-image:linear-gradient(0deg,rgba(10,14,12,.95),rgba(10,14,12,.05) 80%),url("../assets/art-racing.svg");background-size:cover;background-position:center}
+.game-art-fantasy{background-image:linear-gradient(0deg,rgba(10,14,12,.95),rgba(10,14,12,.06) 80%),url("../assets/art-fantasy.svg");background-size:cover;background-position:center}
