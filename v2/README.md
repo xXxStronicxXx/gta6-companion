@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.35.0
+## Aktueller Entwicklungsstand — v0.35.1
 
 - Die Supabase-Datenbank für Gamer Place ist eingerichtet. Die Migrationen für `player_profiles`, `user_games`, `game_progress`, `game_history`, `xp_ledger` und `coin_ledger` wurden auf das Projekt angewendet.
 - Row Level Security ist auf allen sechs Tabellen aktiviert. Richtlinien begrenzen persönliche Datensätze auf den jeweiligen angemeldeten Nutzer; XP- und Coin-Ledger sind für Browser-Clients nur lesbar.
