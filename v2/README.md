@@ -2,12 +2,18 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.27.0
+## Aktueller Entwicklungsstand — v0.28.0
 
 - Smart Sync nimmt Screenshots und Clips lokal als Batch auf und erkennt lesbaren Text auf Kartenbildern mit OCR.
 - Erkannte Beschriftungen müssen manuell geprüft werden. Eine geprüfte Beschriftung kann als Vorschlag für den nächsten Karten-Pin dienen.
 - Pins werden nur an der vom Nutzer angetippten Position gespeichert; OCR bestätigt keine Symbole, Sammelobjekte oder Spielfortschritte.
 - Kein Upload, keine Xbox-Live-Verbindung und keine automatische Fortschrittsübernahme.
+
+## Version 0.28.0
+
+- Vor dem Setzen von Karten-Pins kann ein Spiel aus der lokalen Bibliothek ausgewählt werden.
+- Neue Pins speichern die optionale Spielzuordnung und zeigen den Spielnamen in der lokalen Pin-Liste.
+- Bestehende Pins bleiben kompatibel; nicht zugeordnete Pins behalten ihre bisherige Darstellung.
 
 ## Version 0.27.0
 
