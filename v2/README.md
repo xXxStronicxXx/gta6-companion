@@ -2,7 +2,13 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.15.0\n\n- Spielerprofil erweitert: eigenes Profilbild (JPG/PNG/WebP bis 500 KB), sechs Avatar-Stile und vier abgestimmte Profilhintergründe\n- Profilbild und Hintergrund werden lokal gespeichert und in Profilvorschau, Kopfzeile und Spielerleiste angezeigt\n- Bildtyp und Größe werden geprüft; ungültige Bilddaten werden abgewiesen\n- Keine öffentliche Profilfreigabe oder Cloud-Synchronisierung: Profil bleibt lokal in diesem Browser\n
+## Aktueller Entwicklungsstand — v0.15.0
+
+- Spielerprofil erweitert: eigenes Profilbild (JPG/PNG/WebP bis 500 KB), sechs Avatar-Stile und vier abgestimmte Profilhintergründe
+- Profilbild und Hintergrund werden lokal gespeichert und in Profilvorschau, Kopfzeile und Spielerleiste angezeigt
+- Bildtyp und Größe werden geprüft; ungültige Bilddaten werden abgewiesen
+- Keine öffentliche Profilfreigabe oder Cloud-Synchronisierung: Profil bleibt lokal in diesem Browser
+
 
 - Backup-Wiederherstellung aus einer JSON-Datei mit Prüfung von Produktkennung, Version und Datenformat
 - Vor dem Ersetzen lokaler Daten wird ein Sicherheits-Backup heruntergeladen; bei Speicherfehlern wird eine Rücksetzung versucht
