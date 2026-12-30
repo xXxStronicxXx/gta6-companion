@@ -5,10 +5,10 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
-import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
+import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
 
 const app = {
-  version: "0.19.0",
+  version: "0.20.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -1068,12 +1068,14 @@ function initSettings() {
   });
 }
 
-let activeScanBatch = createScanBatch();
+const scanBatchKey = "gamer-place-smart-sync-batch";
+let activeScanBatch = normalizeScanBatch(readJson(scanBatchKey, null));
 
 function renderSyncBatch() {
   const list = document.querySelector("#sync-file-list");
   const summary = document.querySelector("#sync-summary");
   if (!list || !summary) return;
+  if (!writeJson(scanBatchKey, activeScanBatch)) showAppMessage("Smart-Sync-Liste konnte nicht lokal gespeichert werden.", "error");
   const stats = getScanBatchSummary(activeScanBatch);
   summary.textContent = stats.total ? `${stats.total} Dateien vorgemerkt · ${stats.pending} warten auf Analyse` : "Noch keine Dateien vorgemerkt.";
   list.replaceChildren();
