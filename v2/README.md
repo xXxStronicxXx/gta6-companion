@@ -2,7 +2,11 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.10.0
+## Aktueller Entwicklungsstand — v0.11.0
+
+- Integrierter Support-Bereich mit FAQ zu lokaler Speicherung, Backups, Xbox-Synchronisierung und Browserdaten
+- Direkte Verknüpfungen zu lokalem Feedbackformular, Diagnosewerkzeug und Backup-Export
+- Support-Status klar gekennzeichnet: noch kein Server-Posteingang oder Ticket-System; Meldungen bleiben lokal
 
 - Lokales Backup als JSON-Datei: exportiert Spiele, Profil, Gaming-History, Feedback-Meldungen und Tutorial-Status aus diesem Browser; keine Cloud-Übertragung.
 
