@@ -260,3 +260,7 @@ body{background:#111210;color:var(--text)}
 .recent-game-list .game-tile:focus-visible{outline:2px solid #a69a62;outline-offset:3px}
 .rail-activity-list{display:grid;gap:7px}
 @media(max-width:760px){.recent-game-list{display:contents}}
+
+/* Real activity chart: zero days stay quiet, recorded days are emphasized */
+.activity-bars{align-items:end}.activity-bars i{height:3%;min-height:2px;transition:height .25s ease,background .25s ease;background:#414239;border-radius:3px 3px 1px 1px}.activity-bars i.has-activity{background:linear-gradient(180deg,#b8ad7d,#77704f)}
+.activity-days{font-size:7px}.activity-tile>p{min-height:24px}
