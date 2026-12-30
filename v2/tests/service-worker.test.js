@@ -31,3 +31,14 @@ test("index module entry points are present in the service-worker cache", () => 
   const scripts = [...indexSource.matchAll(/<script[^>]+type=["']module["'][^>]+src=["']([^"']+)["']/g)];
   for (const script of scripts) assert.ok(cached.has(script[1]), `${script[1]} must be cached`);
 });
+
+test("app version, service-worker cache and visible build label stay aligned", async () => {
+  const appSource = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
+  const html = indexSource;
+  const appVersion = appSource.match(/version:\s*"([0-9.]+)"/)?.[1];
+  const cacheVersion = appShellSource.match(/gamer-place-shell-v([0-9.]+)/)?.[1];
+  const visibleVersion = html.match(/GAMER PLACE <span>VERSION ([0-9.]+)<\/span>/)?.[1];
+  assert.ok(appVersion, "app must declare a version");
+  assert.equal(cacheVersion, appVersion, "service-worker cache version must match app version");
+  assert.equal(visibleVersion, appVersion, "visible build label must match app version");
+});
