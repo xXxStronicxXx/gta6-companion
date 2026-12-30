@@ -62,3 +62,12 @@ test("open modal dialogs keep keyboard focus inside the active dialog", async ()
   assert.match(appSource, /last\.focus\(\)/);
   assert.match(appSource, /first\.focus\(\)/);
 });
+
+
+test("scan map ignores damaged pins and limits each image to 500 pins", async () => {
+  const mapSource = await readFile(new URL("../src/core/scan-map.js", import.meta.url), "utf8");
+  assert.match(mapSource, /Number\.isFinite\(pin\.x\)/);
+  assert.match(mapSource, /Number\.isFinite\(pin\.y\)/);
+  assert.match(mapSource, /\.slice\(0, 500\)/);
+  assert.match(mapSource, /pins\.length >= 500/);
+});
