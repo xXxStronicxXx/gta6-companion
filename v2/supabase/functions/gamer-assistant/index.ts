@@ -1,7 +1,7 @@
 // Supabase Edge Function: gamer-assistant
 // Draft only. Do not deploy or configure secrets without explicit approval.
-// Required server-side secrets: APP_ORIGIN, SUPABASE_URL,
-// SUPABASE_SERVICE_ROLE_KEY, OPENAI_API_KEY. Optional: OPENAI_MODEL.
+// Required server-side secret: OPENAI_API_KEY. Supabase URL and anon key
+// are injected by Supabase. Optional: OPENAI_MODEL. No privileged DB key is used.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const json = (body: unknown, status = 200, origin = "") =>
@@ -16,13 +16,15 @@ const json = (body: unknown, status = 200, origin = "") =>
     }
   });
 
+const APP_ORIGIN = "https://xxxstronicxxx.github.io";
+
 const asText = (value: unknown, max: number, fallback = "") =>
   typeof value === "string" ? value.trim().slice(0, max) : fallback;
 
 Deno.serve(async (request: Request) => {
-  const appOrigin = Deno.env.get("APP_ORIGIN");
+  const appOrigin = APP_ORIGIN;
   const requestOrigin = request.headers.get("Origin") || "";
-  if (!appOrigin || requestOrigin !== appOrigin) return json({ error: "origin_not_allowed" }, 403);
+  if (requestOrigin !== appOrigin) return json({ error: "origin_not_allowed" }, 403);
 
   if (request.method === "OPTIONS") return new Response("ok", {
     headers: {
@@ -38,15 +40,15 @@ Deno.serve(async (request: Request) => {
   if (!authorization?.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401, appOrigin);
 
   const url = Deno.env.get("SUPABASE_URL");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const openAiKey = Deno.env.get("OPENAI_API_KEY");
-  if (!url || !serviceKey || !openAiKey) return json({ error: "server_not_configured" }, 503, appOrigin);
+  if (!url || !anonKey || !openAiKey) return json({ error: "server_not_configured" }, 503, appOrigin);
 
-  const admin = createClient(url, serviceKey, {
+  const authClient = createClient(url, anonKey, {
     auth: { autoRefreshToken: false, persistSession: false }
   });
   const token = authorization.slice("Bearer ".length);
-  const { data: { user }, error: authError } = await admin.auth.getUser(token);
+  const { data: { user }, error: authError } = await authClient.auth.getUser(token);
   if (authError || !user) return json({ error: "unauthorized" }, 401, appOrigin);
 
   let rawBody: string;
@@ -135,7 +137,13 @@ Deno.serve(async (request: Request) => {
   }
 
   const result = await aiResponse.json();
-  const answer = typeof result.output_text === "string" ? result.output_text.trim() : "";
+  const answer = Array.isArray(result.output)
+    ? result.output.flatMap((item: { content?: Array<{ type?: string; text?: string }> }) =>
+        Array.isArray(item.content) ? item.content : [])
+        .filter((item: { type?: string; text?: string }) => item.type === "output_text" && typeof item.text === "string")
+        .map((item: { text?: string }) => item.text || "")
+        .join("\\n").trim()
+    : "";
   if (!answer) return json({ error: "empty_ai_response" }, 502, appOrigin);
   return json({ answer }, 200, appOrigin);
 });
