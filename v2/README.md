@@ -2,8 +2,11 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.13.0
+## Aktueller Entwicklungsstand — v0.14.0
 
+- Backup-Wiederherstellung aus einer JSON-Datei mit Prüfung von Produktkennung, Version und Datenformat
+- Vor dem Ersetzen lokaler Daten wird ein Sicherheits-Backup heruntergeladen; bei Speicherfehlern wird eine Rücksetzung versucht
+- Lokales Backup enthält jetzt auch die persönlichen Einstellungen
 - Einstellungsbereich mit drei lokal gespeicherten Farbschemata, reduzierter Bewegung und optionalen Oberflächen-Tönen
 - Profilbearbeitung und lokale Backup-Erstellung direkt aus den Einstellungen
 - Privatsphäre-Voreinstellung für das künftige Community-Profil; derzeit ohne öffentliche Profile
