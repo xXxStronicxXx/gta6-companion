@@ -2,12 +2,20 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.25.0
+## Aktueller Entwicklungsstand — v0.26.0
 
 - Smart Sync erhält eine lokale Batch-Aufnahme für Screenshots und Clips
 - Dateitypen, Dateigröße, Batch-Limit und doppelte Dateieinträge werden geprüft
 - Scan-Ergebnisse haben ausdrücklich einen Review-Zustand und werden nie automatisch bestätigt
 - Noch keine OCR-/Videoanalyse, Dateispeicherung oder Übernahme in die Gaming-History; diese Schritte benötigen die spätere Scan-Engine und Nutzerbestätigung
+
+## Version 0.26.0
+
+- Smart Sync kann den Text eines importierten Karten-Screenshots optional im Browser mit Tesseract.js 7 (Apache-2.0) auslesen.
+- OCR startet nur nach aktivem Klick; beim ersten Start werden Engine und englische Sprachdaten von jsDelivr geladen.
+- Die erkannte Beschriftung wird nur angezeigt und muss manuell geprüft werden. Keine automatische Fundort- oder Fortschrittsbestätigung.
+- Sichtbarer Bereich „Bildquellen & Rechte“ und Rechte-/Attributionsrichtlinie für Game-Artworks ergänzt.
+- IGDB-Partnerschaft ist noch nicht beantragt; Publisher-Rechte bleiben separat zu prüfen.
 
 ## Version 0.25.0
 
