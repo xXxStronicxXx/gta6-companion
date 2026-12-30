@@ -8,7 +8,7 @@ import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
 
 const app = {
-  version: "0.29.0",
+  version: "0.30.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -165,26 +165,35 @@ function readRankState() {
 
 function renderRank() {
   const rank = getRankProgress(readRankState());
-  const insignia = rank.prestige ? `P${rank.prestige}` : rank.level >= 50 ? "✦" : rank.level >= 40 ? "★" : rank.level >= 25 ? "Ⅲ" : rank.level >= 10 ? "Ⅱ" : "Ⅰ";
-  const tier = rank.prestige ? "prestige" : rank.level >= 50 ? "commander" : rank.level >= 40 ? "veteran" : rank.level >= 25 ? "elite" : rank.level >= 10 ? "experienced" : "recruit";
+  const insignia = rank.prestige ? `P${rank.prestige}` : rank.level >= 60 ? "✦" : rank.level >= 40 ? "★" : rank.level >= 20 ? "Ⅲ" : rank.level >= 10 ? "Ⅱ" : "Ⅰ";
+  const tier = rank.prestige ? "prestige" : rank.level >= 60 ? "commander" : rank.level >= 40 ? "veteran" : rank.level >= 20 ? "elite" : rank.level >= 10 ? "experienced" : "recruit";
   const setText = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
   const badge = document.querySelector("#rank-badge");
   if (badge) { badge.textContent = insignia; badge.dataset.tier = tier; badge.setAttribute("aria-label", `Level ${rank.level}, ${rank.title}`); }
-  setText("#rank-prestige-emblem", rank.prestige ? `PRESTIGE ${rank.prestige}` : "✧");
+  setText("#rank-prestige-emblem", rank.prestige ? `PRESTIGE ${rank.prestige} / 10` : "STANDARD");
   setText("#rank-level", `Level ${rank.level}`);
   setText("#rank-title", rank.title);
   setText("#rank-xp", `${rank.currentLevelXp.toLocaleString("de-DE")} XP`);
-  setText("#rank-next", rank.level === 55 ? "Prestige verfügbar" : `${rank.xpToNextLevel.toLocaleString("de-DE")} XP bis Level ${rank.level + 1}`);
+  setText("#rank-next", rank.level === 70 ? "Prestige verfügbar" : `${rank.xpToNextLevel.toLocaleString("de-DE")} XP bis Level ${rank.level + 1}`);
   setText("#rank-total-xp", `${rank.totalXp.toLocaleString("de-DE")} XP insgesamt gesammelt`);
   const bar = document.querySelector("#rank-progress-bar");
   if (bar) bar.style.width = `${rank.progress}%`;
   setText("#rail-xp-percent", `${rank.progress}%`);
   setText("#rail-xp-current", `${rank.currentLevelXp.toLocaleString("de-DE")} XP`);
-  setText("#rail-xp-next", rank.level === 55 ? "Prestige" : `${(rank.level * 1000).toLocaleString("de-DE")} XP`);
+  setText("#rail-xp-next", rank.level === 70 ? "Prestige" : `${(rank.level * 1000).toLocaleString("de-DE")} XP`);
   const railBar = document.querySelector("#rail-xp-bar");
   if (railBar) railBar.style.width = `${rank.progress}%`;
   const prestige = document.querySelector("#rank-prestige");
   if (prestige) prestige.hidden = !rank.canPrestige;
+  setText("#rank-screen-level", `LEVEL ${rank.level} / 70`);
+  setText("#rank-screen-prestige", `PRESTIGE ${rank.prestige} / 10`);
+  setText("#rank-screen-total-xp", `${rank.totalXp.toLocaleString("de-DE")} XP GESAMT`);
+  const screenBar = document.querySelector("#rank-screen-progress");
+  if (screenBar) screenBar.style.width = `${rank.progress}%`;
+  const prestigeList = document.querySelector("#prestige-ladder");
+  if (prestigeList) prestigeList.innerHTML = Array.from({ length: 10 }, (_, i) => { const n = i + 1; const state = n <= rank.prestige ? "ERREICHT" : n === rank.prestige + 1 && rank.canPrestige ? "BEREIT" : "GESPERRT"; return `<div class="prestige-item"><b>${String(n).padStart(2, "0")}</b><strong>PRESTIGE ${n}</strong><small>${state}</small></div>`; }).join("");
+  const levelList = document.querySelector("#rank-level-ladder");
+  if (levelList) levelList.innerHTML = Array.from({ length: 70 }, (_, i) => { const n = i + 1; const state = n < rank.level ? "✓" : n === rank.level ? "AKTUELL" : "—"; return `<div class="rank-level-item${n === rank.level ? " current" : ""}"><b>${String(n).padStart(2, "0")}</b><span>LEVEL</span><small>${state}</small></div>`; }).join("");
 }
 
 function playRankUpSound() {
