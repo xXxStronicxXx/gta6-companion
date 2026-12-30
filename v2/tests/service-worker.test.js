@@ -17,7 +17,7 @@ test("all local JavaScript modules referenced by the app are in the offline app 
   for (const entry of entryFiles) {
     assert.ok(cached.has(entry), `${entry} must be cached`);
     const source = await readFile(new URL(`../${entry.slice(2)}`, import.meta.url), "utf8");
-    const imports = [...source.matchAll(/(?:from\\s*|import\\s*)["'](\\.[^"']+)["']/g)];
+    const imports = [...source.matchAll(/(?:from\s*|import\s*)["'](\.[^"']+)["']/g)];
     for (const imported of imports) {
       const resolved = new URL(imported[1], `https://app.example/v2/${entry.slice(2)}`);
       const relativePath = "./" + resolved.pathname.split("/v2/")[1];
