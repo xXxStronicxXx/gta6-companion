@@ -149,6 +149,7 @@ function renderHistory() {
   const list = document.querySelector("#history-list");
   list.replaceChildren();
   document.querySelector("#history-count").textContent = String(readHistory().length);
+  renderDashboardPreview();
   if (!events.length) {
     const empty = document.createElement("p");
     empty.className = "history-empty";
@@ -186,6 +187,71 @@ function initHistory() {
   renderHistory();
 }
 
+
+function renderDashboardPreview() {
+  const games = readGames().slice().sort((a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || ""))).slice(0, 2);
+  const recent = document.querySelector("#recent-game-list");
+  if (recent) {
+    recent.replaceChildren();
+    if (!games.length) {
+      const empty = document.createElement("article");
+      empty.className = "game-tile game-placeholder-one";
+      empty.innerHTML = '<div class="game-art-label">DEINE BIBLIOTHEK</div><div><span class="game-status">NOCH NICHT VERKNÜPFT</span><h3>Dein erstes Game</h3><p>Füge ein Spiel hinzu, um hier deinen Fortschritt zu sehen.</p></div>';
+      recent.append(empty);
+      const sync = document.createElement("article");
+      sync.className = "game-tile game-placeholder-two";
+      sync.innerHTML = '<div class="game-art-label">SMART SYNC</div><div><span class="game-status">BEREIT FÜR DEINEN START</span><h3>Fortschritt synchronisieren</h3><p>Scans und Spielstände später gesammelt abgleichen.</p></div>';
+      recent.append(sync);
+    } else {
+      games.forEach((game, index) => {
+        const tile = document.createElement("article");
+        tile.className = `game-tile ${index ? "game-placeholder-two" : "game-placeholder-one"}`;
+        const label = document.createElement("div");
+        label.className = "game-art-label";
+        label.textContent = game.platform.toUpperCase();
+        const body = document.createElement("div");
+        const status = document.createElement("span");
+        status.className = "game-status";
+        status.textContent = game.progress || "NICHT BEGONNEN";
+        const title = document.createElement("h3");
+        title.textContent = game.name;
+        const copy = document.createElement("p");
+        copy.textContent = "Dein persönlicher Game Hub";
+        body.append(status, title, copy);
+        tile.append(label, body);
+        tile.addEventListener("click", () => openGameHub(game.id));
+        tile.setAttribute("role", "button");
+        tile.setAttribute("tabindex", "0");
+        tile.setAttribute("aria-label", `${game.name} Game Hub öffnen`);
+        tile.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openGameHub(game.id); } });
+        recent.append(tile);
+      });
+    }
+  }
+  const rail = document.querySelector("#rail-activity-list");
+  if (rail) {
+    rail.replaceChildren();
+    const events = readHistory().slice(0, 3);
+    if (!events.length) {
+      const empty = document.createElement("div");
+      empty.className = "rail-notice";
+      empty.innerHTML = "<b>Willkommen bei Gamer Place</b><small>Füge dein erstes Spiel hinzu.</small>";
+      rail.append(empty);
+    } else {
+      events.forEach(event => {
+        const item = document.createElement("div");
+        item.className = "rail-notice";
+        const title = document.createElement("b");
+        title.textContent = event.title;
+        const detail = document.createElement("small");
+        detail.textContent = new Date(event.occurredAt).toLocaleString("de-DE");
+        item.append(title, detail);
+        rail.append(item);
+      });
+    }
+  }
+}
+
 function renderGames(query = document.querySelector("#library-search")?.value || "") {
   const allGames = readGames();
   const games = searchGames(allGames, query);
@@ -194,6 +260,7 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
   document.querySelector(".overview-card:nth-child(2) .metric").textContent = String(allGames.length);
   const railTotal = document.querySelector("#rail-game-total");
   if (railTotal) railTotal.textContent = String(allGames.length);
+  renderDashboardPreview();
   if (!allGames.length) {
     list.innerHTML = '<div class="library-empty"><span>▣</span><strong>Deine Bibliothek wartet auf dich.</strong><p>Füge dein erstes Spiel hinzu. Deine Einträge bleiben in dieser Demo lokal auf diesem Gerät.</p></div>';
     return;
