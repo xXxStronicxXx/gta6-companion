@@ -5,6 +5,7 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
+import { createScanBatch, addScanFiles, getScanBatchSummary } from "./core/smart-sync.js";
 
 const app = {
   version: "0.17.0",
@@ -1067,6 +1068,35 @@ function initSettings() {
   });
 }
 
+let activeScanBatch = createScanBatch();
+
+function initSmartSync() {
+  const picker = document.querySelector("#sync-files");
+  const list = document.querySelector("#sync-file-list");
+  const summary = document.querySelector("#sync-summary");
+  if (!picker || !list || !summary) return;
+  picker.addEventListener("change", () => {
+    const result = addScanFiles(activeScanBatch, picker.files);
+    activeScanBatch = result.batch;
+    const stats = getScanBatchSummary(activeScanBatch);
+    summary.textContent = `${stats.total} Dateien vorgemerkt · ${stats.pending} warten auf Analyse`;
+    list.replaceChildren();
+    activeScanBatch.items.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "sync-file-row";
+      const name = document.createElement("strong");
+      name.textContent = item.name;
+      const meta = document.createElement("small");
+      meta.textContent = `${item.type} · ${(item.size / 1024 / 1024).toFixed(2)} MB · wartet auf Analyse`;
+      row.append(name, meta);
+      list.append(row);
+    });
+    if (result.rejected.length) showAppMessage(`${result.added} hinzugefügt, ${result.rejected.length} abgewiesen.`, result.added ? "success" : "error");
+    else if (result.added) showAppMessage(`${result.added} Datei(en) für Smart Sync vorgemerkt.`, "success");
+    picker.value = "";
+  });
+}
+
 function init() {
   finishStartupScreen();
   captureRuntimeDiagnostics();
@@ -1079,6 +1109,7 @@ function init() {
   initGames();
   initGameHub();
   initHistory();
+  initSmartSync();
   initFeedback();
   document.querySelector("#export-backup")?.addEventListener("click", exportLocalBackup);
   document.querySelector("#support-export-backup")?.addEventListener("click", exportLocalBackup);
