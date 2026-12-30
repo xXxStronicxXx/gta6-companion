@@ -2,7 +2,10 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.29.0
+## Aktueller Entwicklungsstand — v0.30.0
+
+- Rangsystem auf den klassischen MW2-Rahmen umgestellt: Level 1–70 und 10 Prestige-Stufen.
+- Neue Rangübersicht zeigt alle 70 Level und die zehn Prestige-Stufen. Prestige setzt das Level zurück; Gesamt-XP bleiben erhalten.
 
 - Smart Sync nimmt Screenshots und Clips lokal als Batch auf und erkennt lesbaren Text auf Kartenbildern mit OCR.
 - Erkannte Beschriftungen müssen manuell geprüft werden. Eine geprüfte Beschriftung kann als Vorschlag für den nächsten Karten-Pin dienen.
