@@ -264,3 +264,7 @@ body{background:#111210;color:var(--text)}
 /* Real activity chart: zero days stay quiet, recorded days are emphasized */
 .activity-bars{align-items:end}.activity-bars i{height:3%;min-height:2px;transition:height .25s ease,background .25s ease;background:#414239;border-radius:3px 3px 1px 1px}.activity-bars i.has-activity{background:linear-gradient(180deg,#b8ad7d,#77704f)}
 .activity-days{font-size:7px}.activity-tile>p{min-height:24px}
+
+/* Profile avatar presets, restrained to the dashboard's graphite and muted khaki palette */
+#player-avatar-style{width:100%;padding:11px 12px;border:1px solid #34362e;border-radius:8px;background:#1a1b18;color:#e8e8df;font:inherit}
+.profile-preview .avatar{background:#34352d;color:#c3b987;border:1px solid #6c674e}
