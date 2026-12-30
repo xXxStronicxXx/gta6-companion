@@ -16,6 +16,13 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - Pins werden lokal pro Bild gespeichert und können einzeln entfernt werden.
 - Noch keine automatische OCR, Objekterkennung, Xbox-Live-Verbindung oder automatische Fortschrittsübernahme.
 
+## Version 0.25.0
+
+- Smart Sync bietet eine direkte Rückkamera-Aufnahme auf unterstützten iPhones und eine Auswahl vorhandener Screenshots.
+- Kartenbilder können im Abgleichbereich geöffnet und mit antippbaren, nummerierten privaten Fundort-Pins versehen werden.
+- Pins werden lokal pro Bild gespeichert und können einzeln entfernt werden.
+- Noch keine automatische OCR, Objekterkennung, Xbox-Live-Verbindung oder automatische Fortschrittsübernahme.
+
 ## Version 0.24.0
 
 - Spielkarten erhalten je nach erkanntem Spielgenre passende, eigens erstellte Bildwelten (Urban/Action, Racing und Fantasy/Open World).
