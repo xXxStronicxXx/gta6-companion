@@ -1,0 +1,66 @@
+name: Gamer Place v2 tests and preview
+
+on:
+  push:
+    branches: [v2-rebuild]
+    paths:
+      - "v2/**"
+      - ".github/workflows/gamer-place-v2-tests.yml"
+      - ".github/workflows/gamer-place-v2-preview.yml"
+  pull_request:
+    paths:
+      - "v2/**"
+      - ".github/workflows/gamer-place-v2-preview.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: gamer-place-preview
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: v2
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run core tests
+        run: npm test
+      - name: Validate app files
+        run: |
+          test -s index.html
+          test -s styles/app.css
+          test -s src/app.js
+          node --check src/app.js
+          node --check sw.js
+          node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
+
+  deploy-preview:
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Gamer Place v2
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: v2
+      - name: Deploy preview
+        id: deployment
+        uses: actions/deploy-pages@v4
