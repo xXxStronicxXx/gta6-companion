@@ -79,6 +79,24 @@ export async function getAuthenticatedUser() {
   }
 }
 
+export async function askGamingAssistant({ message, context } = {}) {
+  if (!activeAuthClient) return { error: "unauthorized" };
+  const { data: sessionData, error: sessionError } = await activeAuthClient.auth.getSession();
+  if (sessionError || !sessionData?.session?.access_token) return { error: "unauthorized" };
+  const { data, error } = await activeAuthClient.functions.invoke("gamer-assistant", {
+    body: { message: String(message || "").slice(0, 500), context }
+  });
+  if (error) {
+    const status = error.context?.status;
+    if (status === 401) return { error: "unauthorized" };
+    if (status === 503 || status === 404) return { error: "ai_not_configured" };
+    return { error: "ai_unavailable" };
+  }
+  return typeof data?.answer === "string" && data.answer.trim()
+    ? { answer: data.answer.trim() }
+    : { error: "ai_unavailable" };
+}
+
 export function initAuthUI() {
   const modal = document.querySelector("#auth-modal");
   const openButton = document.querySelector("#open-auth");
