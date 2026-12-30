@@ -363,7 +363,10 @@ function renderActivitySummary() {
 }
 
 function renderDashboardPreview() {
-  const games = readGames().slice().sort((a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || ""))).slice(0, 2);
+  const allGames = readGames();
+  const gameMetric = document.querySelector("#dashboard-game-total");
+  if (gameMetric) gameMetric.textContent = String(allGames.length);
+  const games = allGames.slice().sort((a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || ""))).slice(0, 2);
   const recent = document.querySelector("#recent-game-list");
   if (recent) {
     recent.replaceChildren();
