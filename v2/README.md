@@ -2,7 +2,9 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.9.0
+## Aktueller Entwicklungsstand — v0.10.0
+
+- Lokales Backup als JSON-Datei: exportiert Spiele, Profil, Gaming-History, Feedback-Meldungen und Tutorial-Status aus diesem Browser; keine Cloud-Übertragung.
 
 - Spielerprofil bietet sechs dezente Avatar-Varianten; Auswahl wird lokal gespeichert und in Profilchip sowie Seitenleiste angezeigt
 - Wochenaktivität wird aus echten lokalen Chronik-Einträgen berechnet; leere Tage bleiben ohne erfundene Aktivität
