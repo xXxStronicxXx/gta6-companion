@@ -165,10 +165,12 @@ function readRankState() {
 
 function renderRank() {
   const rank = getRankProgress(readRankState());
-  const emblem = rank.prestige ? `P${rank.prestige}` : "I";
+  const insignia = rank.prestige ? `P${rank.prestige}` : rank.level >= 50 ? "✦" : rank.level >= 40 ? "★" : rank.level >= 25 ? "Ⅲ" : rank.level >= 10 ? "Ⅱ" : "Ⅰ";
+  const tier = rank.prestige ? "prestige" : rank.level >= 50 ? "commander" : rank.level >= 40 ? "veteran" : rank.level >= 25 ? "elite" : rank.level >= 10 ? "experienced" : "recruit";
   const setText = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
+  const badge = document.querySelector("#rank-badge");
+  if (badge) { badge.textContent = insignia; badge.dataset.tier = tier; badge.setAttribute("aria-label", `Level ${rank.level}, ${rank.title}`); }
   setText("#rank-prestige-emblem", rank.prestige ? `PRESTIGE ${rank.prestige}` : "✧");
-  setText("#rank-badge", emblem);
   setText("#rank-level", `Level ${rank.level}`);
   setText("#rank-title", rank.title);
   setText("#rank-xp", `${rank.currentLevelXp.toLocaleString("de-DE")} XP`);
