@@ -2,7 +2,14 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.17.0
+## Aktueller Entwicklungsstand — v0.18.0
+
+- Smart Sync erhält eine lokale Batch-Aufnahme für Screenshots und Clips
+- Dateitypen, Dateigröße, Batch-Limit und doppelte Dateieinträge werden geprüft
+- Scan-Ergebnisse haben ausdrücklich einen Review-Zustand und werden nie automatisch bestätigt
+- Noch keine OCR-/Videoanalyse, Dateispeicherung oder Übernahme in die Gaming-History; diese Schritte benötigen die spätere Scan-Engine und Nutzerbestätigung
+
+## Version 0.17.0
 
 - Integrierter lokaler Spielkatalog mit Suche nach bekannten Titeln und passenden Plattformvorschlägen
 - Eigene Spiele können weiterhin frei eingetragen werden; der Katalog ist eine Hilfe und keine Einschränkung
@@ -84,6 +91,8 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - `src/core/library.js` — reine Funktionen zum Hinzufügen, Entfernen, Aktualisieren, Suchen und Erkennen doppelter Spiele
 - `src/core/profile.js` — einheitliche Profil-Erstellung mit Validierung und Zeitstempel
 - `src/core/history.js` — lokale Chronik-Ereignisse, Deduplizierung und Filter
+- `src/core/catalog.js` — lokaler Spielkatalog mit Suche und Plattformmetadaten
+- `src/core/smart-sync.js` — validierte Smart-Sync-Batchaufnahme und Review-Status
 - `tests/core.test.js` — automatisierte Tests der Kernmodule
 - `package.json` — Testbefehl auf Basis von Node.js
 - `database/` — review-only SQL-Entwürfe, nicht deployed
