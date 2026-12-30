@@ -147,6 +147,7 @@ export function initAuthUI() {
       const setup = await createAuthClient();
       configured = setup.configured;
       client = setup.client;
+      activeAuthClient = client;
       if (client) {
         const { data } = await client.auth.getSession();
         updateAccountUI(data.session?.user || null);
