@@ -691,7 +691,7 @@ function showAppMessage(message, type = "info") {
 }
 
 function exportLocalBackup() {
-  const keys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch"];
+  const keys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch", "gamer-place-cloud-game-id-map"];
   const data = {};
   keys.forEach(key => {
     const raw = readText(key, null);
@@ -729,6 +729,13 @@ function validateBackup(backup) {
   const data = backup.data;
   if (data["gamer-place-demo-games"] !== undefined && (!Array.isArray(data["gamer-place-demo-games"]) || data["gamer-place-demo-games"].some(game => !game || typeof game !== "object" || typeof game.id !== "string" || typeof game.name !== "string" || typeof game.platform !== "string"))) return { valid: false, message: "Die Spieleliste im Backup ist beschädigt." };
   if (data["gamer-place-demo-profile"] !== undefined && data["gamer-place-demo-profile"] !== null && (!data["gamer-place-demo-profile"] || typeof data["gamer-place-demo-profile"] !== "object" || typeof data["gamer-place-demo-profile"].name !== "string")) return { valid: false, message: "Das Profil im Backup ist ungültig." };
+  if (data["gamer-place-cloud-game-id-map"] !== undefined) {
+    const mapping = data["gamer-place-cloud-game-id-map"];
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    if (!mapping || typeof mapping !== "object" || Array.isArray(mapping) || Object.entries(mapping).some(([localId, cloudId]) => !localId || typeof cloudId !== "string" || !uuidPattern.test(cloudId)) || new Set(Object.values(mapping).map(value => String(value).toLowerCase())).size !== Object.keys(mapping).length) {
+      return { valid: false, message: "Die Cloud-ID-Zuordnung im Backup ist ungültig." };
+    }
+  }
   for (const key of ["gamer-place-demo-history", "gamer-place-demo-feedback"]) if (data[key] !== undefined && !Array.isArray(data[key])) return { valid: false, message: "Ein Listenbereich im Backup ist ungültig." };
   if (data["gamer-place-tutorial-complete"] !== undefined && typeof data["gamer-place-tutorial-complete"] !== "string") return { valid: false, message: "Der Tutorial-Status im Backup ist ungültig." };
   if (data["gamer-place-settings"] !== undefined) {
