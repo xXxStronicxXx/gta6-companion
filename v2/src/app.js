@@ -5,7 +5,7 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 
 const app = {
-  version: "0.13.0",
+  version: "0.14.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -559,7 +559,7 @@ function showAppMessage(message, type = "info") {
 }
 
 function exportLocalBackup() {
-  const keys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete"];
+  const keys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings"];
   const data = {};
   keys.forEach(key => {
     const raw = readText(key, null);
@@ -586,6 +586,58 @@ function exportLocalBackup() {
   link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   showAppMessage("Lokales Backup erstellt. Bewahre die JSON-Datei sicher auf.", "success");
+}
+
+const backupKeys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings"];
+
+function validateBackup(backup) {
+  if (!backup || typeof backup !== "object" || backup.product !== "Gamer Place" || backup.backupVersion !== 1 || !backup.data || typeof backup.data !== "object" || Array.isArray(backup.data)) {
+    return { valid: false, message: "Diese Datei ist kein unterstütztes Gamer Place-Backup." };
+  }
+  const data = backup.data;
+  if (data["gamer-place-demo-games"] !== undefined && (!Array.isArray(data["gamer-place-demo-games"]) || data["gamer-place-demo-games"].some(game => !game || typeof game !== "object" || typeof game.id !== "string" || typeof game.name !== "string" || typeof game.platform !== "string"))) return { valid: false, message: "Die Spieleliste im Backup ist beschädigt." };
+  if (data["gamer-place-demo-profile"] !== undefined && data["gamer-place-demo-profile"] !== null && (!data["gamer-place-demo-profile"] || typeof data["gamer-place-demo-profile"] !== "object" || typeof data["gamer-place-demo-profile"].name !== "string")) return { valid: false, message: "Das Profil im Backup ist ungültig." };
+  for (const key of ["gamer-place-demo-history", "gamer-place-demo-feedback"]) if (data[key] !== undefined && !Array.isArray(data[key])) return { valid: false, message: "Ein Listenbereich im Backup ist ungültig." };
+  if (data["gamer-place-tutorial-complete"] !== undefined && typeof data["gamer-place-tutorial-complete"] !== "string") return { valid: false, message: "Der Tutorial-Status im Backup ist ungültig." };
+  if (data["gamer-place-settings"] !== undefined) {
+    const settings = data["gamer-place-settings"];
+    if (!settings || typeof settings !== "object" || Array.isArray(settings) || !["graphite", "moss", "earth"].includes(settings.theme) || ["reducedMotion", "sounds", "privateProfile"].some(key => settings[key] !== undefined && typeof settings[key] !== "boolean")) return { valid: false, message: "Die Einstellungen im Backup sind ungültig." };
+  }
+  return { valid: true };
+}
+
+async function importLocalBackup(file) {
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { showAppMessage("Die Backup-Datei ist größer als 5 MB.", "error"); return; }
+  let backup;
+  try { backup = JSON.parse(await file.text()); }
+  catch { showAppMessage("Die Datei konnte nicht als gültiges JSON gelesen werden.", "error"); return; }
+  const validation = validateBackup(backup);
+  if (!validation.valid) { showAppMessage(validation.message, "error"); return; }
+  if (!window.confirm("Backup wirklich wiederherstellen? Deine aktuellen lokalen Gamer-Place-Daten werden ersetzt. Vorher wird ein Sicherheits-Backup heruntergeladen.")) return;
+  exportLocalBackup();
+  const previous = new Map();
+  try {
+    backupKeys.forEach(key => previous.set(key, localStorage.getItem(key)));
+    backupKeys.forEach(key => {
+      if (Object.prototype.hasOwnProperty.call(backup.data, key)) {
+        const value = backup.data[key];
+        localStorage.setItem(key, key === "gamer-place-tutorial-complete" ? value : JSON.stringify(value));
+      } else localStorage.removeItem(key);
+    });
+  } catch {
+    for (const [key, value] of previous) {
+      try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); } catch { /* Best-effort rollback if storage is blocked. */ }
+    }
+    showAppMessage("Wiederherstellung fehlgeschlagen. Die vorherigen Daten wurden soweit möglich zurückgesetzt.", "error");
+    return;
+  }
+  renderProfile(readProfile());
+  renderGames();
+  renderHistory();
+  renderSupportTickets();
+  applySettings(readSettings());
+  showAppMessage("Backup wurde wiederhergestellt.", "success");
 }
 
 function readFeedback() {
@@ -905,6 +957,11 @@ function initSettings() {
   document.querySelector("#setting-private-profile").addEventListener("change", event => save({ privateProfile: event.target.checked }));
   document.querySelector("#settings-open-profile").addEventListener("click", openProfile);
   document.querySelector("#settings-export-backup").addEventListener("click", exportLocalBackup);
+  document.querySelector("#settings-import-backup").addEventListener("change", async event => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    await importLocalBackup(file);
+  });
   document.addEventListener("click", event => {
     if (!readSettings().sounds || !event.target.closest("button")) return;
     try {
