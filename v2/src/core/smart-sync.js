@@ -15,10 +15,12 @@ export function addScanFiles(batch, files) {
     if (next.length >= MAX_ITEMS) { rejected.push({ name: file?.name || "Datei", reason: "limit" }); continue; }
     if (!file || !ALLOWED_TYPES.has(file.type)) { rejected.push({ name: file?.name || "Datei", reason: "type" }); continue; }
     if (!Number.isFinite(file.size) || file.size <= 0 || file.size > MAX_FILE_BYTES) { rejected.push({ name: file.name, reason: "size" }); continue; }
-    const fingerprint = [file.name, file.size, file.type, file.lastModified || 0].join(":").toLocaleLowerCase();
+    const fingerprint = [file.name, file.size, file.type, file.lastModified || 0].join(":").toLowerCase();
     if (seen.has(fingerprint)) { rejected.push({ name: file.name, reason: "duplicate" }); continue; }
     seen.add(fingerprint);
-    next.push({ id: `scan-item-${next.length + 1}`, fingerprint, name: String(file.name).slice(0, 180), type: file.type, size: file.size, status: "pending", detected: null });
+    let sequence = next.length + 1;
+    while (next.some(item => item.id === `scan-item-${sequence}`)) sequence += 1;
+    next.push({ id: `scan-item-${sequence}`, fingerprint, name: String(file.name).slice(0, 180), type: file.type, size: file.size, status: "pending", detected: null });
   }
   return { batch: { ...current, items: next }, added: next.length - current.items.length, rejected };
 }
