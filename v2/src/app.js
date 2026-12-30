@@ -5,7 +5,7 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 
 const app = {
-  version: "0.7.1",
+  version: "0.8.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -188,6 +188,40 @@ function initHistory() {
 }
 
 
+
+function renderActivitySummary() {
+  const events = readHistory();
+  const today = new Date();
+  const days = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(today);
+    date.setHours(0, 0, 0, 0);
+    date.setDate(today.getDate() - (6 - index));
+    const next = new Date(date);
+    next.setDate(date.getDate() + 1);
+    const count = events.filter(event => {
+      const time = new Date(event.occurredAt);
+      return time >= date && time < next;
+    }).length;
+    return { date, count };
+  });
+  const max = Math.max(1, ...days.map(day => day.count));
+  const bars = document.querySelectorAll("#activity-bars i");
+  const labels = document.querySelectorAll("#activity-days span");
+  days.forEach((day, index) => {
+    const height = day.count ? Math.max(12, Math.round(day.count / max * 100)) : 3;
+    if (bars[index]) {
+      bars[index].style.height = `${height}%`;
+      bars[index].title = `${day.count} Aktivität(en)`;
+      bars[index].setAttribute("aria-label", `${day.date.toLocaleDateString("de-DE")}: ${day.count} Aktivitäten`);
+      bars[index].classList.toggle("has-activity", day.count > 0);
+    }
+    if (labels[index]) labels[index].textContent = day.date.toLocaleDateString("de-DE", { weekday: "short" }).replace(".", "").toUpperCase();
+  });
+  const total = days.reduce((sum, day) => sum + day.count, 0);
+  const summary = document.querySelector("#activity-summary");
+  if (summary) summary.textContent = total ? `${total} protokollierte Aktion(en) in den letzten 7 Tagen.` : "Noch keine protokollierten Aktionen in den letzten 7 Tagen.";
+}
+
 function renderDashboardPreview() {
   const games = readGames().slice().sort((a, b) => String(b.addedAt || "").localeCompare(String(a.addedAt || ""))).slice(0, 2);
   const recent = document.querySelector("#recent-game-list");
@@ -228,6 +262,10 @@ function renderDashboardPreview() {
       });
     }
   }
+  const achievements = readGames().reduce((sum, game) => sum + (Array.isArray(game.achievements) ? game.achievements.filter(item => item.unlocked).length : 0), 0);
+  const achievementTotal = document.querySelector("#achievement-total");
+  if (achievementTotal) achievementTotal.textContent = String(achievements);
+  renderActivitySummary();
   const rail = document.querySelector("#rail-activity-list");
   if (rail) {
     rail.replaceChildren();
