@@ -50,3 +50,26 @@ export function clearScanBatch(batch) {
   if (!batch || typeof batch !== "object") return createScanBatch();
   return { ...batch, status: "collecting", items: [] };
 }
+
+export function normalizeScanBatch(input) {
+  if (!input || typeof input !== "object" || !Array.isArray(input.items)) return createScanBatch();
+  const items = input.items.slice(0, MAX_ITEMS).filter(item =>
+    item && typeof item.id === "string" && typeof item.name === "string" &&
+    typeof item.fingerprint === "string" && ALLOWED_TYPES.has(item.type) &&
+    Number.isFinite(item.size) && item.size > 0 && item.size <= MAX_FILE_BYTES &&
+    ["pending", "review"].includes(item.status)
+  ).map(item => ({
+    id: item.id.slice(0, 80), name: item.name.slice(0, 180), fingerprint: item.fingerprint.slice(0, 500),
+    type: item.type, size: item.size, status: item.status,
+    detected: item.status === "review" && item.detected && typeof item.detected === "object" ? {
+      gameName: String(item.detected.gameName || "").slice(0, 100),
+      summary: String(item.detected.summary || "").slice(0, 300),
+      confidence: Number.isFinite(Number(item.detected.confidence)) ? Math.min(1, Math.max(0, Number(item.detected.confidence))) : 0
+    } : null
+  }));
+  return {
+    id: typeof input.id === "string" ? input.id.slice(0, 100) : "scan-restored",
+    createdAt: typeof input.createdAt === "string" && Number.isFinite(Date.parse(input.createdAt)) ? input.createdAt : new Date().toISOString(),
+    status: "collecting", items
+  };
+}
