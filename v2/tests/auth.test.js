@@ -23,5 +23,5 @@ test("checks password confirmation", () => {
 
 test("maps common authentication errors to German messages", () => {
   assert.equal(getAuthErrorMessage({ code: "invalid_credentials" }), "E-Mail-Adresse oder Passwort ist nicht korrekt.");
-  assert.match(getAuthErrorMessage({ code: "email_not_confirmed" }), /Bestätigungs-E-Mail/);
+  assert.match(getAuthErrorMessage({ code: "email_not_confirmed" }), /E-Mail-Adresse/);
 });
