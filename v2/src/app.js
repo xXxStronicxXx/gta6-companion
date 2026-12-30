@@ -643,7 +643,7 @@ function showAppMessage(message, type = "info") {
 }
 
 function exportLocalBackup() {
-  const keys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings"];
+  const keys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch"];
   const data = {};
   keys.forEach(key => {
     const raw = readText(key, null);
