@@ -6,10 +6,11 @@ export function validateProfile(input = {}) {
   if (name.length < 1 || name.length > 40) {
     return { valid: false, message: "Der Spielername muss zwischen 1 und 40 Zeichen lang sein." };
   }
+  const avatarStyle = ["initials", "pilot", "ghost", "crown", "bolt", "orbit"].includes(input.avatarStyle) ? input.avatarStyle : "initials";
   if (bio.length > 300) {
     return { valid: false, message: "Deine Bio darf höchstens 300 Zeichen enthalten." };
   }
-  return { valid: true, value: { name, bio } };
+  return { valid: true, value: { name, bio, avatarStyle } };
 }
 
 export function validateGame(input = {}) {
