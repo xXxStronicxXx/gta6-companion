@@ -73,3 +73,5 @@ export function initScanMap(picker) {
     catch { window.alert("Der Karten-Pin konnte nicht gespeichert werden. Der Gerätespeicher ist möglicherweise voll."); }
   });
 }
+
+document.addEventListener("DOMContentLoaded", () => initScanMap(document.querySelector("#sync-files")));
