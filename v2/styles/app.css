@@ -528,3 +528,12 @@ html.user-reduced-motion *,html.user-reduced-motion *::before,html.user-reduced-
 .media-credits-panel p,.media-credits-panel small{color:var(--muted);font-size:11px;line-height:1.6}
 .media-credits-panel a{color:#d7c18c}
 .footer-feedback{color:inherit;text-decoration:none}
+
+.rank-progression{scroll-margin-top:24px;margin:34px 0;padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#191f27,#151a20)}
+.rank-command-panel{display:grid;grid-template-columns:75px 1fr;gap:15px;align-items:center;padding:16px;border:1px solid #414a53;border-radius:10px;background:#202730}
+.rank-command-emblem{width:64px;height:64px;display:grid;place-items:center;border:2px solid #9d895b;border-radius:50%;background:#272c2d;color:#e3d2a4;font:38px Georgia,serif}
+.rank-command-panel>div:nth-child(2){display:grid;gap:7px}.rank-command-panel strong{font-size:20px;letter-spacing:.04em}.rank-command-panel small{color:var(--muted);font-size:8px;letter-spacing:.1em}
+.rank-command-track{height:5px;overflow:hidden;border-radius:8px;background:#37414b}.rank-command-track span{display:block;width:0;height:100%;background:var(--gold)}
+.rank-progression h3{margin:20px 0 9px;font-size:12px}.prestige-ladder{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}.prestige-item{display:grid;justify-items:center;gap:4px;padding:9px 3px;border:1px solid #35404a;border-radius:7px;background:#171d24;text-align:center}.prestige-item b{font:18px Georgia,serif;color:var(--gold2)}.prestige-item strong{font-size:6px}.prestige-item small{font-size:6px;color:var(--muted)}
+.rank-level-ladder{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.rank-level-item{display:grid;grid-template-columns:24px 1fr;gap:2px 5px;padding:7px;border:1px solid #303a45;border-radius:6px;background:#171d24}.rank-level-item b{grid-row:span 2;color:#b9c1c9;font:13px Georgia,serif}.rank-level-item span,.rank-level-item small{font-size:6px;color:var(--muted)}.rank-level-item.current{border-color:var(--gold);background:#29271f}.rank-level-item.current b,.rank-level-item.current small{color:var(--gold2)}.rank-system-note{color:var(--muted);font-size:8px;line-height:1.6}
+@media(max-width:760px){.rank-progression{padding:13px}.prestige-ladder{grid-template-columns:repeat(5,minmax(0,1fr))}.rank-level-ladder{grid-template-columns:repeat(4,minmax(0,1fr))}.rank-command-panel strong{font-size:17px}}
