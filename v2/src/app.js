@@ -3,9 +3,10 @@ import { validateGame } from "./core/validation.js";
 import { addGame, removeGameById, searchGames, updateGameById, addObjective, toggleObjective, getObjectiveProgress, addAchievement, toggleAchievement, getAchievementProgress, removeAchievementById } from "./core/library.js";
 import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
+import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
 
 const app = {
-  version: "0.15.0",
+  version: "0.16.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -153,6 +154,55 @@ function initProfile() {
   });
 }
 
+const rankKey = "gamer-place-rank-state";
+
+function readRankState() {
+  const saved = readJson(rankKey, {});
+  return saved && typeof saved === "object" ? saved : {};
+}
+
+function renderRank() {
+  const rank = getRankProgress(readRankState());
+  const emblem = rank.prestige ? `P${rank.prestige}` : "I";
+  const setText = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
+  setText("#rank-prestige-emblem", rank.prestige ? `PRESTIGE ${rank.prestige}` : "✧");
+  setText("#rank-badge", emblem);
+  setText("#rank-level", `Level ${rank.level}`);
+  setText("#rank-title", rank.title);
+  setText("#rank-xp", `${rank.currentLevelXp.toLocaleString("de-DE")} XP`);
+  setText("#rank-next", rank.level === 55 ? "Prestige verfügbar" : `${rank.xpToNextLevel.toLocaleString("de-DE")} XP bis Level ${rank.level + 1}`);
+  setText("#rank-total-xp", `${rank.totalXp.toLocaleString("de-DE")} XP insgesamt gesammelt`);
+  const bar = document.querySelector("#rank-progress-bar");
+  if (bar) bar.style.width = `${rank.progress}%`;
+  setText("#rail-xp-percent", `${rank.progress}%`);
+  setText("#rail-xp-current", `${rank.currentLevelXp.toLocaleString("de-DE")} XP`);
+  setText("#rail-xp-next", rank.level === 55 ? "Prestige" : `${(rank.level * 1000).toLocaleString("de-DE")} XP`);
+  const railBar = document.querySelector("#rail-xp-bar");
+  if (railBar) railBar.style.width = `${rank.progress}%`;
+  const prestige = document.querySelector("#rank-prestige");
+  if (prestige) prestige.hidden = !rank.canPrestige;
+}
+
+function awardExperience(amount, key) {
+  const result = awardRankXp(readRankState(), amount, key);
+  if (!result.awarded) return false;
+  if (!writeJson(rankKey, result.state)) { showAppMessage("XP konnten nicht gespeichert werden. Bitte prüfe den Gerätespeicher.", "error"); return false; }
+  renderRank();
+  showAppMessage(`+${amount} XP gesammelt!`, "success");
+  return true;
+}
+
+function initRank() {
+  renderRank();
+  document.querySelector("#rank-prestige").addEventListener("click", () => {
+    const result = prestigeRank(readRankState());
+    if (!result.changed) return;
+    if (!window.confirm(`Prestige ${result.state.prestige} aktivieren? Dein Level startet wieder bei 1. Deine gesamte XP bleibt erhalten.`)) return;
+    if (!writeJson(rankKey, result.state)) { showAppMessage("Prestige konnte nicht gespeichert werden.", "error"); return; }
+    renderRank();
+    showAppMessage(`Prestige ${result.state.prestige} erreicht!`, "success");
+  });
+}
 function readGames() {
   const games = readJson("gamer-place-demo-games", []);
   return Array.isArray(games) ? games : [];
@@ -407,7 +457,7 @@ function renderObjectives(game) {
       const next = toggleObjective(currentGame?.objectives || [], objective.id, checkbox.checked);
       const games = updateGameById(readGames(), activeGameId, { objectives: next, updatedAt: new Date().toISOString() });
       if (!writeJson("gamer-place-demo-games", games)) { checkbox.checked = !checkbox.checked; showAppMessage("Zielstatus konnte nicht gespeichert werden.", "error"); return; }
-      if (checkbox.checked && !objective.done) recordHistory({ type: "objective-completed", title: `Spielziel erledigt: ${objective.text}`, gameId: activeGameId, dedupeKey: `objective:${activeGameId}:${objective.id}` });
+      if (checkbox.checked && !objective.done) { recordHistory({ type: "objective-completed", title: `Spielziel erledigt: ${objective.text}`, gameId: activeGameId, dedupeKey: `objective:${activeGameId}:${objective.id}` }); awardExperience(25, `objective:${activeGameId}:${objective.id}`); }
       renderObjectives(games.find(entry => entry.id === activeGameId));
       renderGames();
       renderHistory();
@@ -441,7 +491,7 @@ function renderAchievements(game) {
       const next = toggleAchievement(currentGame?.achievements || [], achievement.id, checkbox.checked);
       const games = updateGameById(readGames(), activeGameId, { achievements: next, updatedAt: new Date().toISOString() });
       if (!writeJson("gamer-place-demo-games", games)) { checkbox.checked = !checkbox.checked; showAppMessage("Erfolgsstatus konnte nicht gespeichert werden.", "error"); return; }
-      if (checkbox.checked && !achievement.unlocked) recordHistory({ type: "achievement-unlocked", title: `Erfolg freigeschaltet: ${achievement.name}`, details: `${achievement.gamerscore} Gamerscore · manuell bestätigt`, gameId: activeGameId, dedupeKey: `achievement:${activeGameId}:${achievement.id}` });
+      if (checkbox.checked && !achievement.unlocked) { recordHistory({ type: "achievement-unlocked", title: `Erfolg freigeschaltet: ${achievement.name}`, details: `${achievement.gamerscore} Gamerscore · manuell bestätigt`, gameId: activeGameId, dedupeKey: `achievement:${activeGameId}:${achievement.id}` }); awardExperience(100, `achievement:${activeGameId}:${achievement.id}`); }
       renderAchievements(games.find(entry => entry.id === activeGameId));
       renderGames();
     });
@@ -1013,6 +1063,7 @@ function init() {
   initNavigation();
   initSettings();
   initProfile();
+  initRank();
   initGames();
   initGameHub();
   initHistory();
