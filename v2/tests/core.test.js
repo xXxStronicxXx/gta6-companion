@@ -284,3 +284,18 @@ test("rank caps at level 55 and prestige resets current XP but preserves lifetim
   assert.equal(result.state.totalXp, 54000);
   assert.equal(prestigeRank({ xp: 1000 }).changed, false);
 });
+
+import { GAME_CATALOG, searchCatalog, findCatalogGame } from "../src/core/catalog.js";
+
+test("game catalog searches known titles without changing the catalog", () => {
+  assert.ok(GAME_CATALOG.length >= 10);
+  assert.equal(searchCatalog("grand theft").some(game => game.name === "Grand Theft Auto V"), true);
+  assert.equal(searchCatalog("not a real title").length, 0);
+  assert.equal(searchCatalog("").length, 0);
+});
+
+test("game catalog lookup is case-insensitive and returns supported platform metadata", () => {
+  const game = findCatalogGame("  MINECRAFT ");
+  assert.deepEqual(game.platforms, ["xbox", "playstation", "pc", "nintendo"]);
+  assert.equal(findCatalogGame("unknown game"), null);
+});
