@@ -10,7 +10,7 @@ import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normaliz
 import { initAuthUI } from "./core/auth.js";
 
 const app = {
-  version: "0.33.0",
+  version: "0.34.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
