@@ -5,7 +5,7 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 
 const app = {
-  version: "0.8.0",
+  version: "0.9.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -67,7 +67,8 @@ function initials(name) {
 
 function renderProfile(profile) {
   const name = profile?.name || "Dein Profil";
-  const mark = profile?.name ? initials(profile.name) : "GP";
+  const avatarMarks = { initials: profile?.name ? initials(profile.name) : "GP", pilot: "✦", ghost: "◈", crown: "♛", bolt: "ϟ", orbit: "◎" };
+  const mark = avatarMarks[profile?.avatarStyle || "initials"] || avatarMarks.initials;
   document.querySelectorAll(".profile-chip strong").forEach(node => node.textContent = name);
   document.querySelectorAll(".profile-chip .avatar, #rail-avatar").forEach(node => node.textContent = mark);
   const railName = document.querySelector("#rail-player-name");
@@ -80,6 +81,7 @@ function openProfile() {
   const profile = readProfile();
   document.querySelector("#player-name").value = profile?.name || "";
   document.querySelector("#player-bio").value = profile?.bio || "";
+  document.querySelector("#player-avatar-style").value = profile?.avatarStyle || "initials";
   renderProfile(profile);
   document.querySelector("#profile-modal").hidden = false;
   document.querySelector("#player-name").focus();
@@ -96,16 +98,23 @@ function initProfile() {
   document.querySelector("#rail-open-profile")?.addEventListener("click", openProfile);
   document.querySelector("#close-profile").addEventListener("click", closeProfile);
   document.querySelector("#cancel-profile").addEventListener("click", closeProfile);
+  document.querySelector("#player-avatar-style").addEventListener("change", () => {
+    const current = readProfile() || {};
+    renderProfile({ ...current, name: document.querySelector("#player-name").value.trim() || "Dein Profil", avatarStyle: document.querySelector("#player-avatar-style").value });
+  });
   document.querySelector("#player-name").addEventListener("input", event => {
     const name = event.target.value.trim() || "Dein Profil";
     document.querySelector("#profile-preview-name").textContent = name;
-    document.querySelector("#profile-preview-avatar").textContent = name === "Dein Profil" ? "GP" : initials(name);
+    const style = document.querySelector("#player-avatar-style").value;
+    const marks = { initials: name === "Dein Profil" ? "GP" : initials(name), pilot: "✦", ghost: "◈", crown: "♛", bolt: "ϟ", orbit: "◎" };
+    document.querySelector("#profile-preview-avatar").textContent = marks[style] || marks.initials;
   });
   document.querySelector("#profile-form").addEventListener("submit", event => {
     event.preventDefault();
     const name = document.querySelector("#player-name").value.trim();
     const bio = document.querySelector("#player-bio").value.trim();
-    const validation = buildProfile({ name, bio });
+    const avatarStyle = document.querySelector("#player-avatar-style").value;
+    const validation = buildProfile({ name, bio, avatarStyle });
     if (!validation.valid) {
       showAppMessage(validation.message, "error");
       return;
