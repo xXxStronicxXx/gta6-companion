@@ -2,12 +2,17 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.23.0
+## Aktueller Entwicklungsstand — v0.23.1
 
 - Smart Sync erhält eine lokale Batch-Aufnahme für Screenshots und Clips
 - Dateitypen, Dateigröße, Batch-Limit und doppelte Dateieinträge werden geprüft
 - Scan-Ergebnisse haben ausdrücklich einen Review-Zustand und werden nie automatisch bestätigt
 - Noch keine OCR-/Videoanalyse, Dateispeicherung oder Übernahme in die Gaming-History; diese Schritte benötigen die spätere Scan-Engine und Nutzerbestätigung
+
+## Version 0.23.1
+
+- Rangabzeichen verändern ihre Form und Darstellung passend zu den erreichten Rangstufen und Prestige.
+- Rangstufen bleiben lokal und sind weiterhin keine serverseitig verifizierten Rewards.
 
 ## Version 0.23.0
 
