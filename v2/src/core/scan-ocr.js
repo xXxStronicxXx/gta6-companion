@@ -3,7 +3,7 @@ let workerPromise = null;
 async function getOcrWorker(onProgress) {
   if (!workerPromise) {
     workerPromise = import("https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.esm.min.js")
-      .then(module => module.createWorker("eng", 1, { logger: message => onProgress?.(message) }))
+      .then(module => module.createWorker("eng+deu", 1, { logger: message => onProgress?.(message) }))
       .catch(error => { workerPromise = null; throw error; });
   }
   return workerPromise;
