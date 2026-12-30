@@ -2,8 +2,9 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.8.0
+## Aktueller Entwicklungsstand — v0.9.0
 
+- Spielerprofil bietet sechs dezente Avatar-Varianten; Auswahl wird lokal gespeichert und in Profilchip sowie Seitenleiste angezeigt
 - Wochenaktivität wird aus echten lokalen Chronik-Einträgen berechnet; leere Tage bleiben ohne erfundene Aktivität
 - Dashboard zeigt die Zahl der manuell freigeschalteten Erfolge statt eines nicht vorhandenen Coins-Guthabens
 - Dashboard-Kacheln für zuletzt hinzugefügte Spiele werden aus der lokalen Bibliothek befüllt und öffnen direkt den passenden Game Hub
