@@ -148,13 +148,14 @@
         </div>
         <form class="add-game-form" id="add-game-form">
           <label class="sr-only" for="new-game-name">Spielname</label>
-          <input id="new-game-name" name="gameName" maxlength="100" placeholder="Spiel hinzufügen …" required>
+          <input id="new-game-name" name="gameName" list="game-catalog-options" maxlength="100" placeholder="Spiel suchen oder selbst eintragen …" autocomplete="off" required>
+          <datalist id="game-catalog-options"></datalist>
           <label class="sr-only" for="new-game-platform">Plattform</label>
           <select id="new-game-platform" name="platform"><option value="xbox">Xbox</option><option value="playstation">PlayStation</option><option value="pc">PC</option><option value="nintendo">Nintendo</option><option value="other">Andere</option></select>
           <button class="primary-button" type="submit">+ Spiel hinzufügen</button>
         </form>
         <div class="library-list" id="library-list" aria-live="polite">
-          <div class="library-empty"><span>▣</span><strong>Deine Bibliothek wartet auf dich.</strong><p>Füge dein erstes Spiel hinzu. Deine Einträge bleiben in dieser Demo lokal auf diesem Gerät.</p></div>
+          <div class="library-empty"><span>▣</span><strong>Deine Bibliothek wartet auf dich.</strong><p>Suche im integrierten Katalog oder trage ein beliebiges Spiel selbst ein. Deine Einträge bleiben lokal auf diesem Gerät.</p></div>
         </div>
       </section>
 
