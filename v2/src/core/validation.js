@@ -10,7 +10,10 @@ export function validateProfile(input = {}) {
   if (bio.length > 300) {
     return { valid: false, message: "Deine Bio darf höchstens 300 Zeichen enthalten." };
   }
-  const background = ["graphite", "arena", "forest", "sunset"].includes(input.background) ? input.background : "graphite";\n  const avatarData = typeof input.avatarData === "string" && /^data:image\\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(input.avatarData) && input.avatarData.length <= 700000 ? input.avatarData : "";\n  if (input.avatarData && !avatarData) return { valid: false, message: "Das Profilbild ist ungültig oder zu groß." };\n  return { valid: true, value: { name, bio, avatarStyle, avatarData, background } };
+  const background = ["graphite", "arena", "forest", "sunset"].includes(input.background) ? input.background : "graphite";
+  const avatarData = typeof input.avatarData === "string" && /^data:image\\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(input.avatarData) && input.avatarData.length <= 700000 ? input.avatarData : "";
+  if (input.avatarData && !avatarData) return { valid: false, message: "Das Profilbild ist ungültig oder zu groß." };
+  return { valid: true, value: { name, bio, avatarStyle, avatarData, background } };
 }
 
 export function validateGame(input = {}) {
