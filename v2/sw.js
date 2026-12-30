@@ -1,4 +1,4 @@
-const CACHE_NAME = "gamer-place-shell-v0.7.1";
+const CACHE_NAME = "gamer-place-shell-v0.8.0";
 const APP_SHELL = ["./", "./index.html", "./styles/app.css", "./src/app.js", "./src/core/storage.js", "./src/core/validation.js", "./src/core/library.js", "./src/core/profile.js", "./src/core/history.js", "./manifest.webmanifest", "./assets/gamer-place-icon.svg"];
 
 self.addEventListener("install", event => {
