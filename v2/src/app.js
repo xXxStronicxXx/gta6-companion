@@ -5,13 +5,13 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 
 const app = {
-  version: "0.14.0",
+  version: "0.15.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
   tutorialStep: 0,
   messageTimer: null,
-  runtimeErrors: []
+  runtimeErrors: [],\n  profileAvatarData: ""
 };
 
 const tutorialSteps = [
@@ -70,18 +70,25 @@ function renderProfile(profile) {
   const avatarMarks = { initials: profile?.name ? initials(profile.name) : "GP", pilot: "✦", ghost: "◈", crown: "♛", bolt: "ϟ", orbit: "◎" };
   const mark = avatarMarks[profile?.avatarStyle || "initials"] || avatarMarks.initials;
   document.querySelectorAll(".profile-chip strong").forEach(node => node.textContent = name);
-  document.querySelectorAll(".profile-chip .avatar, #rail-avatar").forEach(node => node.textContent = mark);
+  document.querySelectorAll(".profile-chip .avatar, #rail-avatar, #profile-preview-avatar").forEach(node => {
+    node.textContent = mark;
+    node.style.backgroundImage = profile?.avatarData ? `url("${profile.avatarData}")` : "";
+    node.classList.toggle("has-custom-image", Boolean(profile?.avatarData));
+  });
   const railName = document.querySelector("#rail-player-name");
   if (railName) railName.textContent = name;
   document.querySelector("#profile-preview-name").textContent = name;
-  document.querySelector("#profile-preview-avatar").textContent = mark;
+  const preview = document.querySelector(".profile-preview");
+  if (preview) preview.dataset.profileBackground = profile?.background || "graphite";
+  const upload = document.querySelector("#player-avatar-upload");
+  if (upload) upload.value = "";
 }
 
 function openProfile() {
   const profile = readProfile();
   document.querySelector("#player-name").value = profile?.name || "";
   document.querySelector("#player-bio").value = profile?.bio || "";
-  document.querySelector("#player-avatar-style").value = profile?.avatarStyle || "initials";
+  document.querySelector("#player-avatar-style").value = profile?.avatarStyle || "initials";\n  document.querySelector("#player-background").value = profile?.background || "graphite";\n  app.profileAvatarData = profile?.avatarData || "";
   renderProfile(profile);
   document.querySelector("#profile-modal").hidden = false;
   document.querySelector("#player-name").focus();
@@ -98,7 +105,7 @@ function initProfile() {
   document.querySelector("#rail-open-profile")?.addEventListener("click", openProfile);
   document.querySelector("#close-profile").addEventListener("click", closeProfile);
   document.querySelector("#cancel-profile").addEventListener("click", closeProfile);
-  document.querySelector("#player-avatar-style").addEventListener("change", () => {
+  document.querySelector("#player-background").addEventListener("change", event => { document.querySelector(".profile-preview").dataset.profileBackground = event.target.value; });\n  document.querySelector("#player-avatar-upload").addEventListener("change", event => {\n    const file = event.target.files?.[0];\n    if (!file) return;\n    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 500 * 1024) { event.target.value = ""; showAppMessage("Bitte ein JPG-, PNG- oder WebP-Bild bis 500 KB wählen.", "error"); return; }\n    const reader = new FileReader();\n    reader.onload = () => { app.profileAvatarData = String(reader.result || ""); const previewAvatar = document.querySelector("#profile-preview-avatar"); previewAvatar.style.backgroundImage = app.profileAvatarData ? `url("${app.profileAvatarData}")` : ""; previewAvatar.classList.toggle("has-custom-image", Boolean(app.profileAvatarData)); };\n    reader.onerror = () => showAppMessage("Das Bild konnte nicht gelesen werden.", "error");\n    reader.readAsDataURL(file);\n  });\n  document.querySelector("#remove-profile-image").addEventListener("click", () => { app.profileAvatarData = ""; const avatar = document.querySelector("#profile-preview-avatar"); avatar.style.backgroundImage = ""; avatar.classList.remove("has-custom-image"); document.querySelector("#player-avatar-upload").value = ""; });\n  document.querySelector("#player-avatar-style").addEventListener("change", () => {
     const current = readProfile() || {};
     renderProfile({ ...current, name: document.querySelector("#player-name").value.trim() || "Dein Profil", avatarStyle: document.querySelector("#player-avatar-style").value });
   });
@@ -114,7 +121,7 @@ function initProfile() {
     const name = document.querySelector("#player-name").value.trim();
     const bio = document.querySelector("#player-bio").value.trim();
     const avatarStyle = document.querySelector("#player-avatar-style").value;
-    const validation = buildProfile({ name, bio, avatarStyle });
+    const validation = buildProfile({ name, bio, avatarStyle, avatarData: app.profileAvatarData, background: document.querySelector("#player-background").value });
     if (!validation.valid) {
       showAppMessage(validation.message, "error");
       return;
