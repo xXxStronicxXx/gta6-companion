@@ -505,6 +505,8 @@ html.user-reduced-motion *,html.user-reduced-motion *::before,html.user-reduced-
 .sync-camera-actions>span{color:var(--muted);font-size:10px}
 .sync-map-workbench{margin-top:20px;padding:14px;border:1px solid rgba(201,178,116,.32);border-radius:12px;background:linear-gradient(145deg,#1d211c,#121613)}
 .sync-map-heading{display:grid;gap:5px;margin-bottom:12px}.sync-map-heading strong{font-size:14px}.sync-map-heading small{color:var(--muted);font-size:10px}
+.sync-game-context-label{display:block;margin:0 0 6px;color:#d9d4c6;font-size:10px;font-weight:700}
+#sync-map-game{width:100%;max-width:420px;margin:0 0 13px;padding:10px;border:1px solid #444638;border-radius:8px;background:#111612;color:#eee9d9;font:inherit;font-size:11px}
 .sync-map-stage{position:relative;overflow:hidden;border-radius:9px;background:#090d0b;cursor:crosshair;touch-action:manipulation}
 .sync-map-stage img{display:block;width:100%;max-height:520px;object-fit:contain}
 .sync-map-pins{position:absolute;inset:0;pointer-events:none}
