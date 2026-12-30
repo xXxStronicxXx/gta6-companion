@@ -399,3 +399,41 @@ test("authentication errors are translated without exposing raw server details",
   assert.equal(getAuthErrorMessage({ code: "email_not_confirmed" }), "Bitte bestätige zuerst deine E-Mail-Adresse. Wir können dir die Bestätigung erneut senden.");
   assert.equal(getAuthErrorMessage({ message: "internal database detail" }), "Die Anfrage konnte nicht abgeschlossen werden. Bitte versuche es später erneut.");
 });
+
+
+import { buildCloudSyncPreview } from "../src/core/cloud-mapping.js";
+
+test("cloud mapping preview preserves local IDs and maps objectives without uploading", () => {
+  const userId = "11111111-1111-4111-8111-111111111111";
+  const cloudGameId = "22222222-2222-4222-8222-222222222222";
+  const result = buildCloudSyncPreview({
+    userId,
+    profile: { name: "Player", bio: "Hallo", avatarStyle: "crown", background: "graphite", avatarData: "data:image/png;base64,abc" },
+    rank: { xp: 125, totalXp: 125, prestige: 0 },
+    games: [{ id: "local-game-1", name: "Example", platform: "xbox", objectives: [{ id: "obj-1", text: "Finish", done: true }], achievements: [{ id: "ach-1", name: "Win", unlocked: false }] }],
+    history: [{ id: "h1", title: "Ziel erledigt", type: "objective-completed", source: "manual", occurredAt: "2026-12-30T10:00:00Z", gameId: "local-game-1" }],
+    gameIdMap: { "local-game-1": cloudGameId }
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.preview.user_games[0].id, cloudGameId);
+  assert.equal(result.preview.user_games[0].game_data.localId, "local-game-1");
+  assert.deepEqual(result.preview.game_progress.map(row => [row.item_type, row.item_key, row.state]), [
+    ["objective", "obj-1", "completed"], ["achievement", "ach-1", "unknown"]
+  ]);
+  assert.equal(result.preview.game_history[0].user_game_id, cloudGameId);
+  assert.equal(result.preview.player_profiles[0].profile_data.rank.xp, 125);
+  assert.equal(result.preview.player_profiles[0].profile_data.avatarData, undefined);
+  assert.ok(result.warnings.some(warning => warning.includes("Profilbild")));
+  assert.deepEqual(result.preview.xp_ledger, []);
+});
+
+test("cloud mapping preview refuses missing user or stable game UUIDs", () => {
+  const result = buildCloudSyncPreview({
+    profile: {}, games: [{ id: "local-1", name: "Example", platform: "pc" }],
+    history: [], gameIdMap: {}
+  });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.includes("Benutzer-ID")));
+  assert.ok(result.errors.some(error => error.includes("stabile Cloud-UUID")));
+  assert.equal("preview" in result, false);
+});
