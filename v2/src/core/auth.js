@@ -179,7 +179,8 @@ export function initAuthUI() {
       if (mode === "register") {
         showStatus("Fast geschafft! Bitte öffne die Bestätigungs-E-Mail und bestätige deine Adresse.", "success");
         resend.hidden = false;
-        form.reset();
+        password.value = "";
+        confirm.value = "";
       } else if (mode === "forgot") {
         showStatus("Wenn ein Konto zu dieser Adresse gehört, wurde ein Link zum Zurücksetzen versendet. Prüfe auch deinen Spam-Ordner.", "success");
         form.reset();
