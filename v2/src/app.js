@@ -5,7 +5,7 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 
 const app = {
-  version: "0.11.0",
+  version: "0.12.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -593,6 +593,36 @@ function readFeedback() {
   return Array.isArray(reports) ? reports : [];
 }
 
+function renderSupportTickets() {
+  const list = document.querySelector("#support-ticket-list");
+  if (!list) return;
+  const reports = readFeedback().slice().sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || ""))).slice(0, 5);
+  list.replaceChildren();
+  if (!reports.length) {
+    const empty = document.createElement("p");
+    empty.className = "support-ticket-empty";
+    empty.textContent = "Noch keine Meldungen gespeichert.";
+    list.append(empty);
+    return;
+  }
+  reports.forEach(report => {
+    const item = document.createElement("article");
+    item.className = "support-ticket";
+    const heading = document.createElement("div");
+    heading.className = "support-ticket-heading";
+    const title = document.createElement("strong");
+    title.textContent = report.title || "Ohne Titel";
+    const status = document.createElement("span");
+    status.textContent = report.status || "Lokal gespeichert";
+    heading.append(title, status);
+    const meta = document.createElement("small");
+    const date = report.createdAt ? new Date(report.createdAt).toLocaleString("de-DE") : "Datum unbekannt";
+    meta.textContent = [report.type || "Sonstiges", date, report.id ? "ID " + report.id.replace(/^feedback-/, "GP-") : ""].filter(Boolean).join(" · ");
+    item.append(heading, meta);
+    list.append(item);
+  });
+}
+
 function closeFeedback() {
   document.querySelector("#feedback-modal").hidden = true;
 }
@@ -605,6 +635,7 @@ function initFeedback() {
   });
   document.querySelector("#close-feedback").addEventListener("click", closeFeedback);
   document.querySelector("#cancel-feedback").addEventListener("click", closeFeedback);
+  renderSupportTickets();
   document.querySelector("#feedback-modal").addEventListener("click", event => {
     if (event.target.id === "feedback-modal") closeFeedback();
   });
@@ -618,7 +649,7 @@ function initFeedback() {
     }
     const reports = readFeedback();
     reports.push({
-      id: `feedback-${Date.now()}`,
+      id: `feedback-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       type: document.querySelector("#feedback-type").value,
       title,
       description,
@@ -631,6 +662,7 @@ function initFeedback() {
       if (!writeJson("gamer-place-demo-feedback", reports)) throw new Error("Lokaler Speicher nicht verfügbar");
       document.querySelector("#feedback-form").reset();
       closeFeedback();
+      renderSupportTickets();
       showAppMessage("Deine Meldung wurde auf diesem Gerät gespeichert. Noch nicht an einen Server gesendet.", "success");
     } catch {
       showAppMessage("Die Meldung konnte nicht gespeichert werden. Möglicherweise ist der lokale Speicher voll.", "error");
