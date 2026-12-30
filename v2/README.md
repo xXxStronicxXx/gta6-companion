@@ -2,12 +2,18 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.23.1
+## Aktueller Entwicklungsstand — v0.24.0
 
 - Smart Sync erhält eine lokale Batch-Aufnahme für Screenshots und Clips
 - Dateitypen, Dateigröße, Batch-Limit und doppelte Dateieinträge werden geprüft
 - Scan-Ergebnisse haben ausdrücklich einen Review-Zustand und werden nie automatisch bestätigt
 - Noch keine OCR-/Videoanalyse, Dateispeicherung oder Übernahme in die Gaming-History; diese Schritte benötigen die spätere Scan-Engine und Nutzerbestätigung
+
+## Version 0.24.0
+
+- Spielkarten erhalten je nach erkanntem Spielgenre passende, eigens erstellte Bildwelten (Urban/Action, Racing und Fantasy/Open World).
+- Artwork wird lokal aus dem App-Paket geladen und funktioniert auch offline.
+- Keine fremden Coverbilder oder Markenlogos eingebettet; offizielle Cover-Integration bleibt ein eigener späterer Schritt mit geprüften Bildquellen.
 
 ## Version 0.23.1
 
