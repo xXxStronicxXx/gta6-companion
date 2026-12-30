@@ -38,6 +38,7 @@
         <a class="nav-link" href="#rewards"><span class="nav-icon">✧</span>Rewards</a>
         <a class="nav-link" href="#community"><span class="nav-icon">◎</span>Community</a>
         <a class="nav-link" href="#calendar"><span class="nav-icon">▦</span>Kalender & News</a>
+        <a class="nav-link" href="#support"><span class="nav-icon">?</span>Support</a>
       </nav>
       <div class="sidebar-bottom">
         <div class="sidebar-note"><span class="live-dot"></span><span>Dein Gaming-Hub<br><strong>Alles im Blick.</strong></span></div>
@@ -170,6 +171,36 @@
         <div class="history-list" id="history-list" aria-live="polite"></div>
       </section>
 
+      <section class="support-center" id="support" aria-labelledby="support-title">
+        <div class="section-title-row">
+          <div><p class="eyebrow">WIR HELFEN DIR WEITER</p><h2 id="support-title">Gamer Place Support</h2></div>
+          <span class="section-meta">HILFE & KONTAKT</span>
+        </div>
+        <p class="support-intro">Hier findest du schnelle Antworten und kannst Probleme melden. In dieser Testversion werden Meldungen zunächst nur auf deinem Gerät gespeichert.</p>
+        <div class="support-grid">
+          <article class="support-card">
+            <span class="support-icon">⌕</span><h3>Häufige Fragen</h3>
+            <details><summary>Wo werden meine Daten gespeichert?</summary><p>Aktuell lokal im Browser auf diesem Gerät. Es gibt noch keine Anmeldung und keine Cloud-Synchronisierung.</p></details>
+            <details><summary>Kann ich meine Daten sichern?</summary><p>Ja. Nutze „Lokales Backup erstellen“, um Spiele, Profil, Chronik und lokale Meldungen als JSON-Datei zu exportieren.</p></details>
+            <details><summary>Werden Xbox-Erfolge automatisch synchronisiert?</summary><p>Nein. Erfolge werden in dieser Version manuell eingetragen. Eine offizielle Xbox-Anbindung ist noch nicht verfügbar.</p></details>
+            <details><summary>Was passiert, wenn ich Browserdaten lösche?</summary><p>Lokale App-Daten können dabei verloren gehen. Erstelle vorher ein Backup und bewahre es sicher auf.</p></details>
+          </article>
+          <article class="support-card">
+            <span class="support-icon">✉</span><h3>Problem melden</h3>
+            <p>Beschreibe den Fehler mit den Schritten, die dazu geführt haben. Du kannst zusätzlich einen Diagnosebericht exportieren.</p>
+            <button class="primary-button" type="button" id="support-open-feedback">Support-Anfrage erstellen ↗</button>
+            <button class="secondary-button" type="button" id="support-open-diagnostics">Diagnose öffnen</button>
+          </article>
+          <article class="support-card">
+            <span class="support-icon">▤</span><h3>Daten schützen</h3>
+            <p>Erstelle regelmäßig eine lokale Sicherung, bevor du Browserdaten löschst oder das Gerät wechselst.</p>
+            <button class="secondary-button" type="button" id="support-export-backup">Backup erstellen ↗</button>
+            <small>Hinweis: Das Backup enthält persönliche lokale App-Daten. Teile es nur, wenn du den Inhalt geprüft hast.</small>
+          </article>
+        </div>
+        <p class="support-status">Support-Status: lokale Testversion · Noch kein zentraler Support-Posteingang oder Ticket-System verbunden.</p>
+      </section>
+
       <section class="section-title-row lower-heading">
         <div><p class="eyebrow">DEINE ZENTRALE</p><h2>Alles an einem Ort.</h2></div>
         <span class="section-meta">DEIN HUB</span>
@@ -195,6 +226,7 @@
     <a href="#scanner"><span>⌗</span>Sync</a>
     <a href="#rewards"><span>✧</span>Rewards</a>
     <a href="#community"><span>◎</span>Community</a>
+    <a href="#support"><span>?</span>Support</a>
   </nav>
 
   <div class="modal-backdrop" id="profile-modal" hidden>
