@@ -2,12 +2,20 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.21.0
+## Aktueller Entwicklungsstand — v0.22.0
 
 - Smart Sync erhält eine lokale Batch-Aufnahme für Screenshots und Clips
 - Dateitypen, Dateigröße, Batch-Limit und doppelte Dateieinträge werden geprüft
 - Scan-Ergebnisse haben ausdrücklich einen Review-Zustand und werden nie automatisch bestätigt
 - Noch keine OCR-/Videoanalyse, Dateispeicherung oder Übernahme in die Gaming-History; diese Schritte benötigen die spätere Scan-Engine und Nutzerbestätigung
+
+## Version 0.22.0
+
+- Dashboard visuell verdichtet: atmosphärischere Hero-Fläche, stärkere Spielkarten, tiefere Kartenebenen und klarere Akzentdetails
+- Statistik- und Aktivitätskarten erhalten mehr visuelle Präsenz, ohne Demo-Werte zu erfinden
+- Mobile Navigation auf fünf klare Ziele reduziert: Home, Games, Sync, History und Setup
+- Mobile Abstände, Kartenhöhen und Touch-Flächen überarbeitet
+- Farbwelt bleibt Graphit/Anthrazit mit zurückhaltendem Khaki; keine Neon- oder Fremd-Illustrationen
 
 ## Version 0.19.0
 
