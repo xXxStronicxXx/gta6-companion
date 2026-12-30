@@ -137,7 +137,8 @@ export function initAuthUI() {
     const accountLine = document.querySelector("#auth-account-email");
     if (accountLine) accountLine.textContent = user?.email || "Nicht angemeldet";
     signOut.hidden = !user;
-    deleteAccount.hidden = !user;
+    // Account deletion stays unavailable until its server-side function is deployed and verified.
+    if (deleteAccount) deleteAccount.hidden = true;
   };
 
   (async () => {
