@@ -551,7 +551,7 @@ test("local cloud preview prepares stable IDs and returns rows without uploading
   assert.deepEqual(result.preview.coin_ledger, []);
 });
 
-test("local cloud preview refuses invalid account IDs and does not lose its stable mapping", () => {
+test("local cloud preview refuses invalid account IDs before creating stable mappings", () => {
   const values = installStorage();
   const result = prepareLocalCloudPreview({
     userId: "not-a-uuid",
@@ -559,6 +559,6 @@ test("local cloud preview refuses invalid account IDs and does not lose its stab
   }, globalThis.localStorage, () => "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee");
 
   assert.equal(result.valid, false);
-  assert.equal(values.has(CLOUD_GAME_ID_MAP_KEY), true);
+  assert.equal(values.has(CLOUD_GAME_ID_MAP_KEY), false);
   assert.match(result.errors.join(" "), /Benutzer-ID/);
 });
