@@ -26,6 +26,7 @@ export function awardRankXp(input, amount, key) {
   const state = createRankState(input);
   if (!Number.isSafeInteger(amount) || amount <= 0 || amount > 10000 || typeof key !== "string" || !key.trim() || key.length > 180) return { awarded: false, reason: "invalid", state };
   if (state.awardedKeys.includes(key)) return { awarded: false, reason: "duplicate", state };
+  if (!Number.isSafeInteger(state.xp + amount) || !Number.isSafeInteger(state.totalXp + amount)) return { awarded: false, reason: "limit", state };
   state.xp += amount; state.totalXp += amount; state.awardedKeys.push(key);
   if (state.awardedKeys.length > 2000) state.awardedKeys = state.awardedKeys.slice(-2000);
   return { awarded: true, amount, state, rank: getRankProgress(state) };

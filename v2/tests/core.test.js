@@ -562,3 +562,12 @@ test("local cloud preview refuses invalid account IDs before creating stable map
   assert.equal(values.has(CLOUD_GAME_ID_MAP_KEY), false);
   assert.match(result.errors.join(" "), /Benutzer-ID/);
 });
+
+
+test("rank XP awards refuse safe-integer overflow without changing state", () => {
+  const state = { xp: Number.MAX_SAFE_INTEGER - 5, totalXp: Number.MAX_SAFE_INTEGER - 5, prestige: 0, awardedKeys: [] };
+  const result = awardRankXp(state, 10, "overflow:event");
+  assert.equal(result.awarded, false);
+  assert.equal(result.reason, "limit");
+  assert.deepEqual(result.state, state);
+});
