@@ -499,3 +499,16 @@ html.user-reduced-motion *,html.user-reduced-motion *::before,html.user-reduced-
 .game-art-urban{background-image:linear-gradient(0deg,rgba(10,14,12,.95),rgba(10,14,12,.06) 80%),url("../assets/art-urban-ops.svg");background-size:cover;background-position:center}
 .game-art-racing{background-image:linear-gradient(0deg,rgba(10,14,12,.95),rgba(10,14,12,.05) 80%),url("../assets/art-racing.svg");background-size:cover;background-position:center}
 .game-art-fantasy{background-image:linear-gradient(0deg,rgba(10,14,12,.95),rgba(10,14,12,.06) 80%),url("../assets/art-fantasy.svg");background-size:cover;background-position:center}
+
+.sync-camera-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.sync-camera-button{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border:1px solid rgba(204,181,119,.55);border-radius:9px;background:linear-gradient(145deg,#383a2d,#20231d);color:#e8dfc7;font-weight:700;font-size:12px;cursor:pointer}
+.sync-camera-actions>span{color:var(--muted);font-size:10px}
+.sync-map-workbench{margin-top:20px;padding:14px;border:1px solid rgba(201,178,116,.32);border-radius:12px;background:linear-gradient(145deg,#1d211c,#121613)}
+.sync-map-heading{display:grid;gap:5px;margin-bottom:12px}.sync-map-heading strong{font-size:14px}.sync-map-heading small{color:var(--muted);font-size:10px}
+.sync-map-stage{position:relative;overflow:hidden;border-radius:9px;background:#090d0b;cursor:crosshair;touch-action:manipulation}
+.sync-map-stage img{display:block;width:100%;max-height:520px;object-fit:contain}
+.sync-map-pins{position:absolute;inset:0;pointer-events:none}
+.sync-map-marker{position:absolute;display:grid;place-items:center;width:25px;height:25px;transform:translate(-50%,-50%);border:2px solid #f1dfaa;border-radius:50%;background:#72623b;color:white;font-size:11px;font-weight:800;box-shadow:0 2px 10px #000b}
+.sync-map-pin-list{display:grid;gap:7px;margin-top:12px}
+.sync-map-pin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:7px;background:#111612}
+.sync-map-pin-row span{font-size:11px}.sync-map-pin-row button{border:0;background:transparent;color:#d4bd81;font-size:10px;cursor:pointer}
