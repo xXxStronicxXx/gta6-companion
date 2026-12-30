@@ -356,3 +356,13 @@ html.user-reduced-motion *,html.user-reduced-motion *::before,html.user-reduced-
 .sync-file-row small{flex:none;color:#85867d;font-size:8px;text-align:right}
 .sync-note{margin-top:12px;color:#85867d;font-size:8px}
 @media(max-width:600px){.smart-sync-center{padding:14px}.sync-file-row{align-items:flex-start;flex-direction:column;gap:5px}.sync-file-row small{text-align:left}}
+
+
+.sync-file-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
+.sync-file-row strong { min-width: 0; overflow-wrap: anywhere; }
+.sync-file-row small { grid-column: 1; }
+.sync-remove, .sync-clear { border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 10px; padding: 8px 12px; color: inherit; background: rgba(255,255,255,.04); cursor: pointer; }
+.sync-remove { grid-column: 2; grid-row: 1 / span 2; }
+.sync-clear { margin: 10px 0 4px; }
+.sync-remove:focus-visible, .sync-clear:focus-visible { outline: 2px solid var(--accent, #a5a17d); outline-offset: 3px; }
+@media (max-width: 520px) { .sync-file-row { grid-template-columns: minmax(0, 1fr); } .sync-file-row small, .sync-remove { grid-column: 1; grid-row: auto; } .sync-remove { justify-self: start; } }
