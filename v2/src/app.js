@@ -4,6 +4,7 @@ import { addGame, removeGameById, searchGames, updateGameById, addObjective, tog
 import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
+import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 
 const app = {
   version: "0.16.0",
@@ -617,7 +618,18 @@ function initGames() {
     renderHistory();
     showAppMessage("Spiel wurde deiner lokalen Bibliothek hinzugefügt.", "success");
   });
-  document.querySelector("#new-game-name").addEventListener("input", event => event.target.setCustomValidity(""));
+  document.querySelector("#new-game-name").addEventListener("input", event => {
+    event.target.setCustomValidity("");
+    const matches = searchCatalog(event.target.value, 8);
+    const datalist = document.querySelector("#game-catalog-options");
+    if (datalist) {
+      datalist.replaceChildren();
+      matches.forEach(game => { const option = document.createElement("option"); option.value = game.name; datalist.append(option); });
+    }
+    const exact = findCatalogGame(event.target.value);
+    const platform = document.querySelector("#new-game-platform");
+    if (exact && exact.platforms.includes(platform.value) === false) platform.value = exact.platforms[0];
+  });
 }
 
 function showAppMessage(message, type = "info") {
