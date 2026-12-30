@@ -381,3 +381,20 @@ test("Smart Sync assigns unique IDs after removing an item", () => {
   assert.equal(new Set(added.items.map(item => item.id)).size, 3);
   assert.deepEqual(added.items.map(item => item.id), ["scan-item-2", "scan-item-3", "scan-item-4"]);
 });
+
+import { validateAuthInput, getAuthErrorMessage } from "../src/core/auth.js";
+
+test("authentication input normalizes email and validates password confirmation", () => {
+  assert.deepEqual(validateAuthInput({ email: "  PLAYER@Example.com  ", password: "securepass", confirmPassword: "securepass" }), {
+    valid: true, email: "player@example.com"
+  });
+  assert.equal(validateAuthInput({ email: "not-an-email", password: "securepass" }).valid, false);
+  assert.equal(validateAuthInput({ email: "player@example.com", password: "short" }).valid, false);
+  assert.equal(validateAuthInput({ email: "player@example.com", password: "securepass", confirmPassword: "different" }).valid, false);
+});
+
+test("authentication errors are translated without exposing raw server details", () => {
+  assert.equal(getAuthErrorMessage({ code: "invalid_credentials" }), "E-Mail-Adresse oder Passwort ist nicht korrekt.");
+  assert.equal(getAuthErrorMessage({ code: "email_not_confirmed" }), "Bitte bestätige zuerst deine E-Mail-Adresse. Wir können dir die Bestätigung erneut senden.");
+  assert.equal(getAuthErrorMessage({ message: "internal database detail" }), "Die Anfrage konnte nicht abgeschlossen werden. Bitte versuche es später erneut.");
+});
