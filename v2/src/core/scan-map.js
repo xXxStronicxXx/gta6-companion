@@ -34,7 +34,10 @@ export function initScanMap(picker) {
 
   function renderPins() {
     const allPins = readPins();
-    const pins = Array.isArray(allPins[activeFingerprint]) ? allPins[activeFingerprint] : [];
+    const pins = Array.isArray(allPins[activeFingerprint]) ? allPins[activeFingerprint].filter(pin =>
+      pin && typeof pin === "object" && Number.isFinite(pin.x) && pin.x >= 0 && pin.x <= 1 &&
+      Number.isFinite(pin.y) && pin.y >= 0 && pin.y <= 1 && typeof pin.label === "string"
+    ).slice(0, 500) : [];
     markerLayer.replaceChildren();
     pinList.replaceChildren();
     pins.forEach((pin, index) => {
@@ -89,7 +92,11 @@ export function initScanMap(picker) {
     const label = window.prompt("Wie heißt dieser Fundort oder Sammelpunkt?", suggestedLabel);
     if (!label || !label.trim()) return;
     const allPins = readPins();
-    const pins = Array.isArray(allPins[activeFingerprint]) ? allPins[activeFingerprint] : [];
+    const pins = Array.isArray(allPins[activeFingerprint]) ? allPins[activeFingerprint].filter(pin =>
+      pin && typeof pin === "object" && Number.isFinite(pin.x) && pin.x >= 0 && pin.x <= 1 &&
+      Number.isFinite(pin.y) && pin.y >= 0 && pin.y <= 1 && typeof pin.label === "string"
+    ).slice(0, 500) : [];
+    if (pins.length >= 500) { window.alert("Für dieses Bild sind maximal 500 Karten-Pins möglich."); return; }
     const gameId = gameSelect?.value || "";
     const gameName = gameSelect?.selectedOptions?.[0]?.textContent || "";
     allPins[activeFingerprint] = [...pins, { x, y, label: label.trim().slice(0, 80), gameId, gameName: gameId ? gameName : "", createdAt: new Date().toISOString() }];
