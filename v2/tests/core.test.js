@@ -286,6 +286,29 @@ test("rank caps at level 70 and prestige resets current XP but preserves lifetim
   assert.equal(prestigeRank({ xp: 69000, prestige: 10 }).reason, "prestige-limit");
 });
 
+test("rank title changes at the intended ten-level bands", () => {
+  const cases = [
+    [1, "Rekrut"], [9, "Rekrut"], [10, "Veteran"], [19, "Veteran"],
+    [20, "Leutnant"], [29, "Leutnant"], [30, "Hauptmann"], [39, "Hauptmann"],
+    [40, "Major"], [49, "Major"], [50, "Oberst"], [59, "Oberst"],
+    [60, "Kommandant"], [70, "Kommandant"]
+  ];
+  for (const [level, title] of cases) {
+    assert.equal(getRankProgress({ xp: (level - 1) * 1000 }).title, title);
+  }
+});
+
+test("rank progression marks the final level and final prestige correctly", () => {
+  const finalLevel = getRankProgress({ xp: 69000, totalXp: 69000, prestige: 9 });
+  assert.equal(finalLevel.level, 70);
+  assert.equal(finalLevel.progress, 100);
+  assert.equal(finalLevel.canPrestige, true);
+  const finalPrestige = getRankProgress({ xp: 69000, totalXp: 690000, prestige: 10 });
+  assert.equal(finalPrestige.canPrestige, false);
+  assert.equal(finalPrestige.isPrestigeComplete, true);
+  assert.equal(prestigeRank(finalPrestige).reason, "prestige-limit");
+});
+
 import { GAME_CATALOG, searchCatalog, findCatalogGame } from "../src/core/catalog.js";
 
 test("game catalog searches known titles without changing the catalog", () => {
