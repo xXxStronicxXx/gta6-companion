@@ -83,6 +83,7 @@ export function initAuthUI() {
   const forgot = document.querySelector("#auth-forgot");
   const signOut = document.querySelector("#auth-sign-out");
   const resend = document.querySelector("#auth-resend-confirmation");
+  const deleteAccount = document.querySelector("#auth-delete-account");
   const modes = {
     login: { title: "Willkommen zurück.", intro: "Melde dich mit deinem Gamer-Place-Konto an.", button: "Anmelden", password: true, confirm: false },
     register: { title: "Konto erstellen.", intro: "Registriere dich mit deiner E-Mail-Adresse und einem sicheren Passwort.", button: "Konto erstellen", password: true, confirm: true },
@@ -136,6 +137,7 @@ export function initAuthUI() {
     const accountLine = document.querySelector("#auth-account-email");
     if (accountLine) accountLine.textContent = user?.email || "Nicht angemeldet";
     signOut.hidden = !user;
+    deleteAccount.hidden = !user;
   };
 
   (async () => {
@@ -205,6 +207,25 @@ export function initAuthUI() {
     const { error } = await client.auth.resend({ type: "signup", email: email.value.trim().toLowerCase(), options: { emailRedirectTo: redirectUrl() } });
     resend.disabled = false;
     showStatus(error ? getAuthErrorMessage(error) : "Wenn die Adresse noch bestätigt werden muss, wurde eine neue Bestätigungs-E-Mail versendet.", error ? "error" : "success");
+  });
+
+  deleteAccount.addEventListener("click", async () => {
+    if (!client) return;
+    const accepted = window.confirm("Möchtest du dein Gamer-Place-Konto wirklich dauerhaft löschen? Dieser Schritt kann nicht rückgängig gemacht werden.");
+    if (!accepted) return;
+    const phrase = window.prompt("Bitte gib DELETE ein, um die Kontolöschung zu bestätigen.");
+    if (phrase !== "DELETE") { showStatus("Kontolöschung abgebrochen.", "warning"); return; }
+    deleteAccount.disabled = true;
+    showStatus("Konto wird gelöscht …");
+    try {
+      const { error } = await client.functions.invoke("delete-account", { body: { confirmation: "DELETE_MY_ACCOUNT" } });
+      if (error) throw error;
+      await client.auth.signOut({ scope: "local" });
+      updateAccountUI(null);
+      showStatus("Das Konto wurde gelöscht. Lokale Daten auf diesem Gerät bleiben erhalten und müssen separat entfernt werden.", "success");
+    } catch (error) {
+      showStatus(getAuthErrorMessage(error), "error");
+    } finally { deleteAccount.disabled = false; }
   });
 
   signOut.addEventListener("click", async () => {
