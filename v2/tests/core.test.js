@@ -437,3 +437,25 @@ test("cloud mapping preview refuses missing user or stable game UUIDs", () => {
   assert.ok(result.errors.some(error => error.includes("stabile Cloud-UUID")));
   assert.equal("preview" in result, false);
 });
+
+
+test("cloud mapping preview omits a missing profile and rejects invalid game rows", () => {
+  const userId = "11111111-1111-4111-8111-111111111111";
+  const cloudGameId = "22222222-2222-4222-8222-222222222222";
+  const result = buildCloudSyncPreview({
+    userId, games: [{ id: "local-1", name: " ", platform: "xbox" }],
+    history: [], gameIdMap: { "local-1": cloudGameId }
+  });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.includes("gültigen Namen")));
+  assert.equal("preview" in result, false);
+});
+
+test("cloud mapping preview does not emit a profile row when no profile exists", () => {
+  const result = buildCloudSyncPreview({
+    userId: "11111111-1111-4111-8111-111111111111",
+    games: [], history: []
+  });
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.preview.player_profiles, []);
+});
