@@ -229,7 +229,9 @@
             <label class="secondary-button settings-restore-label" for="settings-import-backup">Backup wiederherstellen</label>
             <input id="settings-import-backup" type="file" accept="application/json,.json" hidden>
             <p class="settings-note">Beim Wiederherstellen werden die vorhandenen lokalen Gamer-Place-Daten ersetzt. Vorher wird automatisch ein Sicherheits-Backup heruntergeladen.</p>
-            <p class="settings-note">Wiederherstellung und Cloud-Synchronisierung sind noch nicht verfügbar.</p>
+            <p class="settings-note">Cloud-Vorschau: Bereitet deine lokalen Daten für einen späteren Abgleich vor. Es wird nichts hochgeladen.</p>
+            <button class="secondary-button" type="button" id="settings-cloud-preview">Lokale Cloud-Vorschau erstellen</button>
+            <div class="settings-status" id="cloud-preview-status" role="status" aria-live="polite">Noch keine Vorschau erstellt.</div>
           </article>
           <article class="settings-card">
             <span class="settings-icon">♧</span><h3>Benachrichtigungen</h3>
