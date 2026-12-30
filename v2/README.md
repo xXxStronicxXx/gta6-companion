@@ -2,7 +2,16 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.15.0
+## Aktueller Entwicklungsstand — v0.16.0
+
+- Lokales XP-Rangsystem mit 55 Levels und MW2-inspiriertem Prestige-Fortschritt
+- 25 XP für bestätigte Spielziele und 100 XP für manuell bestätigte Erfolge
+- XP-Vergabe wird über eindeutige Ereignisschlüssel gegen doppelte Belohnungen geschützt
+- Prestige kann ab Level 55 nach Bestätigung aktiviert werden; Level startet neu, Prestige und Gesamt-XP bleiben erhalten
+- Rangkarte und rechte XP-Leiste zeigen Level, Titel, aktuellen Fortschritt und Prestige
+- Rangsystem ist derzeit lokal und nicht serverseitig manipulationssicher; Online-Rewards werden erst mit sicherem Backend freigegeben
+
+## Profil v0.15.0
 
 - Spielerprofil erweitert: eigenes Profilbild (JPG/PNG/WebP bis 500 KB), sechs Avatar-Stile und vier abgestimmte Profilhintergründe
 - Profilbild und Hintergrund werden lokal gespeichert und in Profilvorschau, Kopfzeile und Spielerleiste angezeigt
