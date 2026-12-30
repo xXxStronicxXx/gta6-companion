@@ -67,6 +67,18 @@ export async function signOutAccount(client) {
   return client.auth.signOut({ scope: "local" });
 }
 
+let activeAuthClient = null;
+
+export async function getAuthenticatedUser() {
+  if (!activeAuthClient) return null;
+  try {
+    const { data, error } = await activeAuthClient.auth.getUser();
+    return error ? null : data?.user || null;
+  } catch {
+    return null;
+  }
+}
+
 export function initAuthUI() {
   const modal = document.querySelector("#auth-modal");
   const openButton = document.querySelector("#open-auth");
