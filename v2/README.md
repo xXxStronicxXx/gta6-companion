@@ -2,12 +2,20 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.18.0
+## Aktueller Entwicklungsstand — v0.19.0
 
 - Smart Sync erhält eine lokale Batch-Aufnahme für Screenshots und Clips
 - Dateitypen, Dateigröße, Batch-Limit und doppelte Dateieinträge werden geprüft
 - Scan-Ergebnisse haben ausdrücklich einen Review-Zustand und werden nie automatisch bestätigt
 - Noch keine OCR-/Videoanalyse, Dateispeicherung oder Übernahme in die Gaming-History; diese Schritte benötigen die spätere Scan-Engine und Nutzerbestätigung
+
+## Version 0.19.0
+
+- Smart Sync: einzelne vorgemerkte Dateien können gezielt aus dem Batch entfernt werden
+- Gesamter Batch kann mit einer Aktion geleert werden
+- Batch-Zähler und Dateiliste werden nach jeder Änderung neu aufgebaut
+- Automatisierte Tests für gezieltes Entfernen und vollständiges Leeren ergänzt
+- Die Dateien werden weiterhin nur als Metadaten vorgemerkt; keine OCR oder Uploads
 
 ## Version 0.17.0
 
