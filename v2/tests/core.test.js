@@ -18,12 +18,12 @@ function installStorage(initial = {}) {
 test("profile validation trims values and accepts valid limits", () => {
   const result = validateProfile({ name: "  Player One  ", bio: "  Hallo  " });
   assert.equal(result.valid, true);
-  assert.deepEqual(result.value, { name: "Player One", bio: "Hallo", avatarStyle: "initials" });
+  assert.deepEqual(result.value, { name: "Player One", bio: "Hallo", avatarStyle: "initials", avatarData: "", background: "graphite" });
 });
 
 test("profile validation accepts only supported avatar presets", () => {
   assert.equal(validateProfile({ name: "Player", avatarStyle: "crown" }).value.avatarStyle, "crown");
-  assert.equal(validateProfile({ name: "Player", avatarStyle: "custom-script" }).value.avatarStyle, "initials");
+  assert.equal(validateProfile({ name: "Player", avatarStyle: "custom-script" }).value.avatarStyle, "initials");\n  assert.equal(validateProfile({ name: "Player", background: "unknown" }).value.background, "graphite");\n  assert.equal(validateProfile({ name: "Player", avatarData: "javascript:alert(1)" }).valid, false);
 });
 
 test("profile validation rejects empty names and oversized bios", () => {
@@ -108,7 +108,7 @@ test("library updates a game while preserving its identity", () => {
 test("profile model creates a normalized profile with an explicit timestamp", () => {
   const result = buildProfile({ name: "  Player Two ", bio: "  Ready  " }, "2026-12-30T12:00:00.000Z");
   assert.equal(result.valid, true);
-  assert.deepEqual(result.value, { name: "Player Two", bio: "Ready", avatarStyle: "initials", updatedAt: "2026-12-30T12:00:00.000Z" });
+  assert.deepEqual(result.value, { name: "Player Two", bio: "Ready", avatarStyle: "initials", avatarData: "", background: "graphite", updatedAt: "2026-12-30T12:00:00.000Z" });
 });
 
 test("profile model rejects invalid data without producing a saved profile", () => {
@@ -122,7 +122,7 @@ test("profile model accepts maximum supported name and bio lengths", () => {
   assert.equal(result.valid, true);
   assert.equal(result.value.name.length, 40);
   assert.equal(result.value.bio.length, 300);
-  assert.equal(result.value.avatarStyle, "initials");
+  assert.equal(result.value.avatarStyle, "initials");\n  assert.equal(result.value.background, "graphite");
 });
 
 
