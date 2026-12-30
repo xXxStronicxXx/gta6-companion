@@ -82,6 +82,7 @@ export function initAuthUI() {
   const submit = document.querySelector("#auth-submit");
   const forgot = document.querySelector("#auth-forgot");
   const signOut = document.querySelector("#auth-sign-out");
+  const resend = document.querySelector("#auth-resend-confirmation");
   const modes = {
     login: { title: "Willkommen zurück.", intro: "Melde dich mit deinem Gamer-Place-Konto an.", button: "Anmelden", password: true, confirm: false },
     register: { title: "Konto erstellen.", intro: "Registriere dich mit deiner E-Mail-Adresse und einem sicheren Passwort.", button: "Konto erstellen", password: true, confirm: true },
@@ -113,6 +114,7 @@ export function initAuthUI() {
     document.querySelectorAll("[data-auth-mode]").forEach(button => button.classList.toggle("active", button.dataset.authMode === mode));
     email.closest(".auth-field").hidden = mode === "reset";
     form.reset();
+    resend.hidden = true;
     showStatus(configured ? "" : "Die Anmeldung ist vorbereitet, aber noch nicht mit einem Supabase-Projekt verbunden. Es werden keine echten Konten angelegt.");
   };
   const open = () => {
@@ -176,6 +178,7 @@ export function initAuthUI() {
       if (result.error) throw result.error;
       if (mode === "register") {
         showStatus("Fast geschafft! Bitte öffne die Bestätigungs-E-Mail und bestätige deine Adresse.", "success");
+        resend.hidden = false;
         form.reset();
       } else if (mode === "forgot") {
         showStatus("Wenn ein Konto zu dieser Adresse gehört, wurde ein Link zum Zurücksetzen versendet. Prüfe auch deinen Spam-Ordner.", "success");
@@ -193,6 +196,14 @@ export function initAuthUI() {
     } finally {
       submit.disabled = false;
     }
+  });
+
+  resend.addEventListener("click", async () => {
+    if (!client || !email.value.trim()) { showStatus("Gib zuerst deine E-Mail-Adresse ein.", "warning"); return; }
+    resend.disabled = true;
+    const { error } = await client.auth.resend({ type: "signup", email: email.value.trim().toLowerCase(), options: { emailRedirectTo: redirectUrl() } });
+    resend.disabled = false;
+    showStatus(error ? getAuthErrorMessage(error) : "Wenn die Adresse noch bestätigt werden muss, wurde eine neue Bestätigungs-E-Mail versendet.", error ? "error" : "success");
   });
 
   signOut.addEventListener("click", async () => {
