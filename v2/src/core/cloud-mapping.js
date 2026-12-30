@@ -33,7 +33,8 @@ export function buildCloudSyncPreview(input = {}) {
   const userId = String(input.userId || "");
   if (!UUID_RE.test(userId)) errors.push("Eine gültige angemeldete Benutzer-ID fehlt.");
 
-  const hasProfile = input.profile && typeof input.profile === "object" && !Array.isArray(input.profile);\n  const profile = cleanObject(input.profile);
+  const hasProfile = input.profile && typeof input.profile === "object" && !Array.isArray(input.profile);
+  const profile = cleanObject(input.profile);
   const games = Array.isArray(input.games) ? input.games : [];
   const history = Array.isArray(input.history) ? input.history : [];
   const rank = cleanObject(input.rank);
@@ -51,7 +52,13 @@ export function buildCloudSyncPreview(input = {}) {
       errors.push(`Für das lokale Spiel „${String(game?.name || "Unbenannt")}“ fehlt eine stabile Cloud-UUID.`);
       continue;
     }
-    const gameName = String(game?.name || "").trim();\n    const platform = String(game?.platform || "").trim();\n    if (!gameName || gameName.length > 120 || !platform || platform.length > 40) {\n      errors.push(`Das Spiel „${gameName || "Unbenannt"}“ hat keinen gültigen Namen oder keine gültige Plattform.`);\n      continue;\n    }\n    if (seenGameIds.has(cloudId)) {
+    const gameName = String(game?.name || "").trim();
+    const platform = String(game?.platform || "").trim();
+    if (!gameName || gameName.length > 120 || !platform || platform.length > 40) {
+      errors.push(`Das Spiel „${gameName || "Unbenannt"}“ hat keinen gültigen Namen oder keine gültige Plattform.`);
+      continue;
+    }
+    if (seenGameIds.has(cloudId)) {
       errors.push(`Die Cloud-UUID für „${String(game?.name || localId)}“ ist doppelt vergeben.`);
       continue;
     }
@@ -61,8 +68,8 @@ export function buildCloudSyncPreview(input = {}) {
     mappedGames.push({
       id: cloudId,
       user_id: userId,
-      game_name: String(game.name || "").trim(),
-      platform: String(game.platform || "").trim(),
+      game_name: gameName,
+      platform,
       game_data: gameData,
       ...(safeDate(game.addedAt) ? { created_at: safeDate(game.addedAt) } : {}),
       ...(safeDate(game.updatedAt) ? { updated_at: safeDate(game.updatedAt) } : {})
