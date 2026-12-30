@@ -2,7 +2,10 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.30.0
+## Aktueller Entwicklungsstand — v0.31.0
+
+- Aktuelles Rangabzeichen und Rangtitel werden auch in der großen Rangübersicht, im Profilchip und in der rechten Spielerleiste live angezeigt.
+- Prestige-Schaltfläche zeigt die konkrete nächste Prestige-Stufe.
 
 - Rangsystem auf den klassischen MW2-Rahmen umgestellt: Level 1–70 und 10 Prestige-Stufen.
 - Neue Rangübersicht zeigt alle 70 Level und die zehn Prestige-Stufen. Prestige setzt das Level zurück; Gesamt-XP bleiben erhalten.
