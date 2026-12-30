@@ -434,10 +434,16 @@ function renderDashboardPreview() {
 
 function renderGames(query = document.querySelector("#library-search")?.value || "") {
   const allGames = readGames();
-  const games = searchGames(allGames, query);
+  const platformFilter = document.querySelector("#library-platform-filter")?.value || "";
+  const statusFilter = document.querySelector("#library-status-filter")?.value || "";
+  const games = searchGames(allGames, query).filter(game =>
+    (!platformFilter || game.platform === platformFilter) &&
+    (!statusFilter || (game.progress || "Nicht begonnen") === statusFilter)
+  );
   const list = document.querySelector("#library-list");
-  document.querySelector("#game-count").textContent = `${allGames.length} ${allGames.length === 1 ? "SPIEL" : "SPIELE"}`;
-  document.querySelector(".overview-card:nth-child(2) .metric").textContent = String(allGames.length);
+  document.querySelector("#game-count").textContent = games.length === allGames.length
+    ? allGames.length + (allGames.length === 1 ? " SPIEL" : " SPIELE")
+    : games.length + " von " + allGames.length + " SPIELEN";
   const railTotal = document.querySelector("#rail-game-total");
   if (railTotal) railTotal.textContent = String(allGames.length);
   renderDashboardPreview();
@@ -650,6 +656,8 @@ function initGameHub() {
 function initGames() {
   renderGames();
   document.querySelector("#library-search").addEventListener("input", event => renderGames(event.target.value));
+  document.querySelector("#library-platform-filter").addEventListener("change", () => renderGames());
+  document.querySelector("#library-status-filter").addEventListener("change", () => renderGames());
   document.querySelector("#add-game-form").addEventListener("submit", event => {
     event.preventDefault();
     const nameInput = document.querySelector("#new-game-name");
