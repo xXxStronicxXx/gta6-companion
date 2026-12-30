@@ -2,7 +2,7 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.20.0
+## Aktueller Entwicklungsstand — v0.21.0
 
 - Smart Sync erhält eine lokale Batch-Aufnahme für Screenshots und Clips
 - Dateitypen, Dateigröße, Batch-Limit und doppelte Dateieinträge werden geprüft
@@ -24,6 +24,11 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 - Wiederherstellung validiert Dateityp, Größe, Status und Metadaten; ungültige Einträge werden verworfen
 - Smart-Sync-Metadaten sind Bestandteil des lokalen JSON-Backups und werden beim Wiederherstellen wieder in die Importliste geladen
 - Batch-Metadaten bleiben lokal und werden nicht zwischen Geräten synchronisiert
+
+## Version 0.21.0
+
+- Smart Sync erzeugt auch nach dem Entfernen einzelner Einträge weiterhin eindeutige Element-IDs
+- Regressionstest deckt das Entfernen und anschließende Hinzufügen in einem Batch ab
 
 ## Version 0.17.0
 
