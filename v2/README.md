@@ -2,17 +2,22 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.26.0
+## Aktueller Entwicklungsstand — v0.27.0
 
-- Smart Sync erhält eine lokale Batch-Aufnahme für Screenshots und Clips
-- Dateitypen, Dateigröße, Batch-Limit und doppelte Dateieinträge werden geprüft
-- Scan-Ergebnisse haben ausdrücklich einen Review-Zustand und werden nie automatisch bestätigt
-- Noch keine OCR-/Videoanalyse, Dateispeicherung oder Übernahme in die Gaming-History; diese Schritte benötigen die spätere Scan-Engine und Nutzerbestätigung
+- Smart Sync nimmt Screenshots und Clips lokal als Batch auf und erkennt lesbaren Text auf Kartenbildern mit OCR.
+- Erkannte Beschriftungen müssen manuell geprüft werden. Eine geprüfte Beschriftung kann als Vorschlag für den nächsten Karten-Pin dienen.
+- Pins werden nur an der vom Nutzer angetippten Position gespeichert; OCR bestätigt keine Symbole, Sammelobjekte oder Spielfortschritte.
+- Kein Upload, keine Xbox-Live-Verbindung und keine automatische Fortschrittsübernahme.
+
+## Version 0.27.0
+
+- OCR-Beschriftungen können nach eigener Prüfung in das Pin-Namensfeld übernommen werden; beim Antippen der Kartenstelle wird der Text als editierbarer Vorschlag angezeigt.
+- Nach erfolgreichem Speichern wird das Vorschlagsfeld geleert. Pins bleiben lokal und manuell gesetzt.
 
 ## Version 0.26.0
 
 - Smart Sync kann den Text eines importierten Karten-Screenshots optional im Browser mit Tesseract.js 7 (Apache-2.0) auf Englisch und Deutsch auslesen.
-- OCR startet nur nach aktivem Klick; beim ersten Start werden Engine und englische Sprachdaten von jsDelivr geladen.
+- OCR startet nur nach aktivem Klick; beim ersten Start werden Engine und Sprachdaten für Englisch und Deutsch von jsDelivr geladen.
 - Die erkannte Beschriftung wird nur angezeigt und muss manuell geprüft werden. Keine automatische Fundort- oder Fortschrittsbestätigung.
 - Sichtbarer Bereich „Bildquellen & Rechte“ und Rechte-/Attributionsrichtlinie für Game-Artworks ergänzt.
 - IGDB-Partnerschaft ist noch nicht beantragt; Publisher-Rechte bleiben separat zu prüfen.
