@@ -516,7 +516,10 @@ html.user-reduced-motion *,html.user-reduced-motion *::before,html.user-reduced-
 .sync-ocr-tools{display:grid;gap:8px;margin-top:12px}
 .sync-ocr-tools button{justify-self:start;padding:10px 14px;border:1px solid rgba(204,181,119,.5);border-radius:8px;background:#34372b;color:#eee3c5;font-weight:700;font-size:11px}
 .sync-ocr-tools button:disabled{opacity:.55}
-.sync-ocr-tools span{color:var(--muted);font-size:10px}
+.sync-ocr-tools span,.sync-ocr-tools small{color:var(--muted);font-size:10px;line-height:1.55}
+.sync-ocr-tools label{margin-top:5px;color:#d9d4c6;font-size:10px;font-weight:700}
+.sync-ocr-tools input{width:100%;min-width:0;padding:11px 12px;border:1px solid #444638;border-radius:8px;background:#111612;color:#eee9d9;font:inherit;font-size:12px}
+.sync-ocr-tools input:focus-visible{outline:2px solid #b8ad7d;outline-offset:2px}
 .sync-ocr-tools pre{max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:8px;background:#0d110e;color:#d9d4c6;font-size:11px}
 .media-credits-panel{margin:24px 0;padding:18px;border:1px solid rgba(201,178,116,.24);border-radius:12px;background:linear-gradient(145deg,#1d211c,#121613)}
 .media-credits-panel h2{margin:5px 0 10px;font-size:19px}
