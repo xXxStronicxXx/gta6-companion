@@ -703,7 +703,7 @@ function showAppMessage(message, type = "info") {
 }
 
 function exportLocalBackup() {
-  const keys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch", "gamer-place-cloud-game-id-map", "gamer-place-scan-map-pins"];
+  const keys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch", "gamer-place-cloud-game-id-map", "gamer-place-scan-map-pins", "gamer-place-rank-state"];
   const data = {};
   keys.forEach(key => {
     const raw = readText(key, null);
@@ -732,7 +732,7 @@ function exportLocalBackup() {
   showAppMessage("Lokales Backup erstellt. Bewahre die JSON-Datei sicher auf.", "success");
 }
 
-const backupKeys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch", "gamer-place-cloud-game-id-map", "gamer-place-scan-map-pins"];
+const backupKeys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch", "gamer-place-cloud-game-id-map", "gamer-place-scan-map-pins", "gamer-place-rank-state"];
 
 function validateBackup(backup) {
   if (!backup || typeof backup !== "object" || backup.product !== "Gamer Place" || backup.backupVersion !== 1 || !backup.data || typeof backup.data !== "object" || Array.isArray(backup.data)) {
@@ -741,6 +741,18 @@ function validateBackup(backup) {
   const data = backup.data;
   if (data["gamer-place-demo-games"] !== undefined && (!Array.isArray(data["gamer-place-demo-games"]) || data["gamer-place-demo-games"].some(game => !game || typeof game !== "object" || typeof game.id !== "string" || typeof game.name !== "string" || typeof game.platform !== "string"))) return { valid: false, message: "Die Spieleliste im Backup ist beschädigt." };
   if (data["gamer-place-demo-profile"] !== undefined && data["gamer-place-demo-profile"] !== null && (!data["gamer-place-demo-profile"] || typeof data["gamer-place-demo-profile"] !== "object" || typeof data["gamer-place-demo-profile"].name !== "string")) return { valid: false, message: "Das Profil im Backup ist ungültig." };
+  if (data["gamer-place-rank-state"] !== undefined) {
+    const rank = data["gamer-place-rank-state"];
+    if (!rank || typeof rank !== "object" || Array.isArray(rank) ||
+      !Number.isSafeInteger(rank.xp) || rank.xp < 0 ||
+      !Number.isSafeInteger(rank.totalXp) || rank.totalXp < rank.xp ||
+      !Number.isSafeInteger(rank.prestige) || rank.prestige < 0 || rank.prestige > 10 ||
+      (rank.awardedKeys !== undefined && (!Array.isArray(rank.awardedKeys) ||
+        rank.awardedKeys.length > 2000 ||
+        rank.awardedKeys.some(key => typeof key !== "string" || key.length > 180)))) {
+      return { valid: false, message: "Der Rang- und XP-Stand im Backup ist ungültig." };
+    }
+  }
   if (data["gamer-place-scan-map-pins"] !== undefined) {
     const pinGroups = data["gamer-place-scan-map-pins"];
     if (!pinGroups || typeof pinGroups !== "object" || Array.isArray(pinGroups) || Object.entries(pinGroups).some(([fingerprint, pins]) =>
