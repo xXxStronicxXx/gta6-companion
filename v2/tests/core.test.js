@@ -465,16 +465,18 @@ import { buildStableGameIdMap } from "../src/core/cloud-game-ids.js";
 
 test("cloud game ID mapping preserves existing UUIDs and adds stable IDs for new games", () => {
   const games = [{ id: "local-1" }, { id: "local-2" }];
-  const first = buildStableGameIdMap(games, {}, () => "11111111-1111-4111-8111-111111111111");
+  const ids = ["11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"];
+  const first = buildStableGameIdMap(games, {}, () => ids.shift());
   assert.equal(first.valid, true);
   assert.equal(first.added, 2);
   assert.equal(first.map["local-1"], "11111111-1111-4111-8111-111111111111");
-  const second = buildStableGameIdMap([...games, { id: "local-3" }], first.map, () => "22222222-2222-4222-8222-222222222222");
+  assert.equal(first.map["local-2"], "22222222-2222-4222-8222-222222222222");
+  const second = buildStableGameIdMap([...games, { id: "local-3" }], first.map, () => "33333333-3333-4333-8333-333333333333");
   assert.equal(second.valid, true);
   assert.equal(second.added, 1);
   assert.equal(second.map["local-1"], first.map["local-1"]);
   assert.equal(second.map["local-2"], first.map["local-2"]);
-  assert.equal(second.map["local-3"], "22222222-2222-4222-8222-222222222222");
+  assert.equal(second.map["local-3"], "33333333-3333-4333-8333-333333333333");
 });
 
 test("cloud game ID mapping rejects invalid or duplicate stored UUIDs", () => {
