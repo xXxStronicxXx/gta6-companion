@@ -11,6 +11,7 @@ Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Re
 
 ## Version 0.23.0
 
+- Originale Gamer-Place-Weltgrafik als SVG-Asset in Hero-Bereich und Spielkarten integriert
 - Rangabzeichen und XP-Leisten erhalten eine eigenständige, militärisch inspirierte MW2-Anmutung
 - Bei einem tatsächlichen Levelaufstieg wird optional ein eigens synthetisierter kurzer Rangaufstiegs-Sound abgespielt
 - Der Rangaufstiegston lässt sich über die vorhandene Sound-Einstellung abschalten; keine fremden Spiel-Audioassets
