@@ -597,3 +597,5 @@ html.user-reduced-motion *,html.user-reduced-motion *::before,html.user-reduced-
 
 .auth-delete-account{display:block;width:100%;margin-top:12px;padding:10px;border:1px solid #704b42;border-radius:8px;background:#281d1b;color:#e3bdb1;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
 .auth-delete-account:disabled{opacity:.55;cursor:wait}
+
+.dashboard-game-progress{margin-top:5px;color:#c5c0aa;font-size:9px;line-height:1.45;letter-spacing:.02em}

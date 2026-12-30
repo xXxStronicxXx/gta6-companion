@@ -395,7 +395,13 @@ function renderDashboardPreview() {
         const title = document.createElement("h3");
         title.textContent = game.name;
         const copy = document.createElement("p");
-        copy.textContent = "Dein persönlicher Game Hub";
+        const objectiveProgress = getObjectiveProgress(Array.isArray(game.objectives) ? game.objectives : []);
+        const achievementProgress = getAchievementProgress(Array.isArray(game.achievements) ? game.achievements : []);
+        const progressParts = [];
+        if (objectiveProgress.total) progressParts.push(`Ziele ${objectiveProgress.completed}/${objectiveProgress.total}`);
+        if (achievementProgress.total) progressParts.push(`Erfolge ${achievementProgress.unlocked}/${achievementProgress.total}`);
+        copy.textContent = progressParts.length ? progressParts.join(" · ") : "Dein persönlicher Game Hub";
+        copy.className = "dashboard-game-progress";
         body.append(status, title, copy);
         tile.append(label, body);
         tile.addEventListener("click", () => openGameHub(game.id));
