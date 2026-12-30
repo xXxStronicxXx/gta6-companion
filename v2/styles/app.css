@@ -252,3 +252,11 @@ body{background:#111210;color:var(--text)}
 @media(max-width:1100px){.main-content{margin-left:205px;margin-right:0;padding:0 22px}.right-rail{display:none}}
 @media(max-width:760px){.main-content{margin:0;padding:0 15px 84px}.topbar-search{margin:0 7px;max-width:none}.welcome-row{margin:22px 0 14px}.hero-panel{min-height:215px;padding:22px 18px}.hero-content{max-width:76%}.hero-emblem{right:3%;opacity:.25}.overview-grid{grid-template-columns:1fr 1fr}.rank-card{grid-column:1/-1}.recent-games{grid-template-columns:1fr 1fr}.activity-tile{grid-column:1/-1}.feature-grid{grid-template-columns:1fr 1fr}.right-rail{display:none}}
 @media(max-width:420px){.topbar-search{max-width:145px}.welcome-row h1{font-size:23px}.hero-content{max-width:85%}.hero-content h2{font-size:29px}.hero-emblem{display:none}.overview-grid{grid-template-columns:1fr 1fr}.recent-games{grid-template-columns:1fr}.game-tile{min-height:125px}}
+
+/* Recent games become live, locally driven dashboard tiles */
+.recent-game-list{display:contents}
+.recent-game-list .game-tile{cursor:pointer;transition:filter .18s,transform .18s}
+.recent-game-list .game-tile:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.recent-game-list .game-tile:focus-visible{outline:2px solid #a69a62;outline-offset:3px}
+.rail-activity-list{display:grid;gap:7px}
+@media(max-width:760px){.recent-game-list{display:contents}}
