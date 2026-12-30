@@ -300,7 +300,7 @@ test("game catalog lookup is case-insensitive and returns supported platform met
   assert.equal(findCatalogGame("unknown game"), null);
 });
 
-import { createScanBatch, addScanFiles, setScanDetection, getScanBatchSummary, removeScanItem, clearScanBatch } from "../src/core/smart-sync.js";
+import { createScanBatch, addScanFiles, setScanDetection, getScanBatchSummary, removeScanItem, clearScanBatch, normalizeScanBatch } from "../src/core/smart-sync.js";
 
 test("Smart Sync batch intake validates files and rejects duplicates", () => {
   const file = (name, type, size, lastModified = 1) => ({ name, type, size, lastModified });
@@ -332,4 +332,15 @@ test("Smart Sync removes one queued item and clears a batch", () => {
   assert.equal(added.batch.items.length, 2);
   assert.equal(clearScanBatch(remaining).items.length, 0);
   assert.equal(clearScanBatch(null).items.length, 0);
+});
+
+
+test("Smart Sync restores only safe metadata and drops invalid entries", () => {
+  const restored = normalizeScanBatch({ id: "restore-1", createdAt: "2026-12-30T00:00:00Z", items: [
+    { id: "ok", name: "screen.png", fingerprint: "screen.png:100:image/png:1", type: "image/png", size: 100, status: "pending" },
+    { id: "bad", name: "evil.exe", fingerprint: "bad", type: "application/octet-stream", size: 100, status: "pending" }
+  ] });
+  assert.equal(restored.items.length, 1);
+  assert.equal(restored.items[0].name, "screen.png");
+  assert.equal(normalizeScanBatch({}).items.length, 0);
 });
