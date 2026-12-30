@@ -89,7 +89,7 @@ export function initScanMap(picker) {
     const label = window.prompt("Wie heißt dieser Fundort oder Sammelpunkt?", suggestedLabel);
     if (!label || !label.trim()) return;
     const allPins = readPins();
-    const pins = allPins[activeFingerprint] || [];
+    const pins = Array.isArray(allPins[activeFingerprint]) ? allPins[activeFingerprint] : [];
     const gameId = gameSelect?.value || "";
     const gameName = gameSelect?.selectedOptions?.[0]?.textContent || "";
     allPins[activeFingerprint] = [...pins, { x, y, label: label.trim().slice(0, 80), gameId, gameName: gameId ? gameName : "", createdAt: new Date().toISOString() }];
