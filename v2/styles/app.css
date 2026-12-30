@@ -115,6 +115,13 @@
 .library-game .game-platform{color:var(--gold2);font-size:7px;letter-spacing:.14em;font-weight:800}
 .library-game h3{margin:10px 0 5px;overflow-wrap:anywhere;font-size:13px}
 .library-game p{margin:0;color:var(--muted);font-size:9px}
+.library-game .game-card-status{margin-top:5px}
+.game-card-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.game-card-stats:empty{display:none}
+.game-card-stats span{padding:4px 6px;border:1px solid #3b4651;border-radius:5px;background:#171e26;color:#c5cbd1;font-size:8px;letter-spacing:.02em}
+.game-card-progress{height:4px;margin-top:8px;overflow:hidden;border-radius:8px;background:#11171e}
+.game-card-progress span{display:block;height:100%;border-radius:8px;background:var(--gold);transition:width .2s ease}
+
 .library-game button{margin-top:13px;padding:5px 0;border:0;background:none;color:#aab4bf;font:inherit;font-size:8px;cursor:pointer}
 .library-game button:hover{color:#f0a0a0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

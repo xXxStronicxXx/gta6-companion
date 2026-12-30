@@ -465,7 +465,37 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
     const title = document.createElement("h3");
     title.textContent = game.name;
     const status = document.createElement("p");
+    status.className = "game-card-status";
     status.textContent = game.progress || "Nicht begonnen";
+    const objectives = getObjectiveProgress(Array.isArray(game.objectives) ? game.objectives : []);
+    const achievements = getAchievementProgress(Array.isArray(game.achievements) ? game.achievements : []);
+    const stats = document.createElement("div");
+    stats.className = "game-card-stats";
+    if (objectives.total) {
+      const objectiveStat = document.createElement("span");
+      objectiveStat.textContent = `Ziele ${objectives.completed}/${objectives.total}`;
+      stats.append(objectiveStat);
+    }
+    if (achievements.total) {
+      const achievementStat = document.createElement("span");
+      achievementStat.textContent = `Erfolge ${achievements.unlocked}/${achievements.total}`;
+      stats.append(achievementStat);
+    }
+    if (objectives.total) {
+      const track = document.createElement("div");
+      track.className = "game-card-progress";
+      track.setAttribute("role", "progressbar");
+      track.setAttribute("aria-label", `Spielziele für ${game.name}`);
+      track.setAttribute("aria-valuemin", "0");
+      track.setAttribute("aria-valuemax", "100");
+      track.setAttribute("aria-valuenow", String(objectives.percent));
+      const fill = document.createElement("span");
+      fill.style.width = `${objectives.percent}%`;
+      track.append(fill);
+      card.append(platform, title, status, stats, track);
+    } else {
+      card.append(platform, title, status, stats);
+    }
     const open = document.createElement("button");
     open.type = "button";
     open.className = "game-hub-button";
@@ -483,7 +513,7 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
       }
       renderGames();
     });
-    card.append(platform, title, status, open, remove);
+    card.append(open, remove);
     list.append(card);
   });
 }
