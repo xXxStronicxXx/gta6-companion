@@ -44,6 +44,15 @@ export function searchGames(games, query = "") {
 }
 
 /** Add a user-defined objective to a game without mutating existing data. */
+function uniqueEntryId(items, prefix, requestedId) {
+  const used = new Set(items.map(item => item?.id).filter(value => typeof value === "string"));
+  const base = typeof requestedId === "string" && requestedId ? requestedId : `${prefix}-${Date.now()}`;
+  if (!used.has(base)) return base;
+  let suffix = 2;
+  while (used.has(`${base}-${suffix}`)) suffix += 1;
+  return `${base}-${suffix}`;
+}
+
 export function addObjective(objectives, text, id = `objective-${Date.now()}`) {
   const current = Array.isArray(objectives) ? objectives : [];
   const title = String(text || "").trim();
@@ -51,7 +60,7 @@ export function addObjective(objectives, text, id = `objective-${Date.now()}`) {
   if (current.some(item => String(item?.text || "").toLocaleLowerCase() === title.toLocaleLowerCase())) {
     return { added: false, objectives: current, reason: "duplicate" };
   }
-  return { added: true, objectives: [...current, { id, text: title, done: false, createdAt: new Date().toISOString() }], reason: null };
+  return { added: true, objectives: [...current, { id: uniqueEntryId(current, "objective", id), text: title, done: false, createdAt: new Date().toISOString() }], reason: null };
 }
 
 export function toggleObjective(objectives, id, done) {
@@ -76,7 +85,7 @@ export function addAchievement(achievements, name, gamerscore = 0, id = `achieve
   if (current.some(item => String(item?.name || "").toLocaleLowerCase() === title.toLocaleLowerCase())) {
     return { added: false, achievements: current, reason: "duplicate" };
   }
-  return { added: true, achievements: [...current, { id, name: title, gamerscore: score, unlocked: false, createdAt: new Date().toISOString() }], reason: null };
+  return { added: true, achievements: [...current, { id: uniqueEntryId(current, "achievement", id), name: title, gamerscore: score, unlocked: false, createdAt: new Date().toISOString() }], reason: null };
 }
 
 export function toggleAchievement(achievements, id, unlocked) {

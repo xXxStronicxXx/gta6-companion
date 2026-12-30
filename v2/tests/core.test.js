@@ -571,3 +571,13 @@ test("rank XP awards refuse safe-integer overflow without changing state", () =>
   assert.equal(result.reason, "limit");
   assert.deepEqual(result.state, state);
 });
+
+
+test("objectives and achievements receive unique IDs when timestamps collide", () => {
+  const objectiveFirst = addObjective([], "First", "same-id");
+  const objectiveSecond = addObjective(objectiveFirst.objectives, "Second", "same-id");
+  assert.deepEqual(objectiveSecond.objectives.map(item => item.id), ["same-id", "same-id-2"]);
+  const achievementFirst = addAchievement([], "First", 10, "same-id");
+  const achievementSecond = addAchievement(achievementFirst.achievements, "Second", 20, "same-id");
+  assert.deepEqual(achievementSecond.achievements.map(item => item.id), ["same-id", "same-id-2"]);
+});
