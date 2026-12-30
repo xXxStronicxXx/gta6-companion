@@ -11,7 +11,8 @@ const app = {
   profileKey: "gamer-place-demo-profile",
   tutorialStep: 0,
   messageTimer: null,
-  runtimeErrors: [],\n  profileAvatarData: ""
+  runtimeErrors: [],
+  profileAvatarData: ""
 };
 
 const tutorialSteps = [
@@ -88,7 +89,9 @@ function openProfile() {
   const profile = readProfile();
   document.querySelector("#player-name").value = profile?.name || "";
   document.querySelector("#player-bio").value = profile?.bio || "";
-  document.querySelector("#player-avatar-style").value = profile?.avatarStyle || "initials";\n  document.querySelector("#player-background").value = profile?.background || "graphite";\n  app.profileAvatarData = profile?.avatarData || "";
+  document.querySelector("#player-avatar-style").value = profile?.avatarStyle || "initials";
+  document.querySelector("#player-background").value = profile?.background || "graphite";
+  app.profileAvatarData = profile?.avatarData || "";
   renderProfile(profile);
   document.querySelector("#profile-modal").hidden = false;
   document.querySelector("#player-name").focus();
@@ -105,7 +108,18 @@ function initProfile() {
   document.querySelector("#rail-open-profile")?.addEventListener("click", openProfile);
   document.querySelector("#close-profile").addEventListener("click", closeProfile);
   document.querySelector("#cancel-profile").addEventListener("click", closeProfile);
-  document.querySelector("#player-background").addEventListener("change", event => { document.querySelector(".profile-preview").dataset.profileBackground = event.target.value; });\n  document.querySelector("#player-avatar-upload").addEventListener("change", event => {\n    const file = event.target.files?.[0];\n    if (!file) return;\n    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 500 * 1024) { event.target.value = ""; showAppMessage("Bitte ein JPG-, PNG- oder WebP-Bild bis 500 KB wählen.", "error"); return; }\n    const reader = new FileReader();\n    reader.onload = () => { app.profileAvatarData = String(reader.result || ""); const previewAvatar = document.querySelector("#profile-preview-avatar"); previewAvatar.style.backgroundImage = app.profileAvatarData ? `url("${app.profileAvatarData}")` : ""; previewAvatar.classList.toggle("has-custom-image", Boolean(app.profileAvatarData)); };\n    reader.onerror = () => showAppMessage("Das Bild konnte nicht gelesen werden.", "error");\n    reader.readAsDataURL(file);\n  });\n  document.querySelector("#remove-profile-image").addEventListener("click", () => { app.profileAvatarData = ""; const avatar = document.querySelector("#profile-preview-avatar"); avatar.style.backgroundImage = ""; avatar.classList.remove("has-custom-image"); document.querySelector("#player-avatar-upload").value = ""; });\n  document.querySelector("#player-avatar-style").addEventListener("change", () => {
+  document.querySelector("#player-background").addEventListener("change", event => { document.querySelector(".profile-preview").dataset.profileBackground = event.target.value; });
+  document.querySelector("#player-avatar-upload").addEventListener("change", event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 500 * 1024) { event.target.value = ""; showAppMessage("Bitte ein JPG-, PNG- oder WebP-Bild bis 500 KB wählen.", "error"); return; }
+    const reader = new FileReader();
+    reader.onload = () => { app.profileAvatarData = String(reader.result || ""); const previewAvatar = document.querySelector("#profile-preview-avatar"); previewAvatar.style.backgroundImage = app.profileAvatarData ? `url("${app.profileAvatarData}")` : ""; previewAvatar.classList.toggle("has-custom-image", Boolean(app.profileAvatarData)); };
+    reader.onerror = () => showAppMessage("Das Bild konnte nicht gelesen werden.", "error");
+    reader.readAsDataURL(file);
+  });
+  document.querySelector("#remove-profile-image").addEventListener("click", () => { app.profileAvatarData = ""; const avatar = document.querySelector("#profile-preview-avatar"); avatar.style.backgroundImage = ""; avatar.classList.remove("has-custom-image"); document.querySelector("#player-avatar-upload").value = ""; });
+  document.querySelector("#player-avatar-style").addEventListener("change", () => {
     const current = readProfile() || {};
     renderProfile({ ...current, name: document.querySelector("#player-name").value.trim() || "Dein Profil", avatarStyle: document.querySelector("#player-avatar-style").value, avatarData: app.profileAvatarData, background: document.querySelector("#player-background").value });
   });
