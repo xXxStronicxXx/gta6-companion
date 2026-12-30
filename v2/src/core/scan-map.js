@@ -13,6 +13,7 @@ export function initScanMap(picker) {
   const image = document.querySelector("#sync-map-image");
   const markerLayer = document.querySelector("#sync-map-pins");
   const pinList = document.querySelector("#sync-map-pin-list");
+  const ocrLabel = document.querySelector("#sync-ocr-pin-label");
   if (!picker || !workbench || !stage || !image || !markerLayer || !pinList) return;
   let activeFingerprint = "";
   let objectUrl = "";
@@ -64,12 +65,13 @@ export function initScanMap(picker) {
     if (!bounds.width || !bounds.height) return;
     const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
     const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
-    const label = window.prompt("Wie heißt dieser Fundort oder Sammelpunkt?");
+    const suggestedLabel = ocrLabel?.value.trim() || "";
+    const label = window.prompt("Wie heißt dieser Fundort oder Sammelpunkt?", suggestedLabel);
     if (!label || !label.trim()) return;
     const allPins = readPins();
     const pins = allPins[activeFingerprint] || [];
     allPins[activeFingerprint] = [...pins, { x, y, label: label.trim().slice(0, 80), createdAt: new Date().toISOString() }];
-    try { localStorage.setItem(PINS_KEY, JSON.stringify(allPins)); renderPins(); }
+    try { localStorage.setItem(PINS_KEY, JSON.stringify(allPins)); if (ocrLabel) ocrLabel.value = ""; renderPins(); }
     catch { window.alert("Der Karten-Pin konnte nicht gespeichert werden. Der Gerätespeicher ist möglicherweise voll."); }
   });
 }
