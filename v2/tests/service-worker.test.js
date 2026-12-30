@@ -42,3 +42,11 @@ test("app version, service-worker cache and visible build label stay aligned", a
   assert.equal(cacheVersion, appVersion, "service-worker cache version must match app version");
   assert.equal(visibleVersion, appVersion, "visible build label must match app version");
 });
+
+test("local backup exports and restores rank progress with validation", async () => {
+  const appSource = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
+  const key = '"gamer-place-rank-state"';
+  const occurrences = appSource.split(key).length - 1;
+  assert.ok(occurrences >= 3, "rank state must be included in export, restore and validation");
+  assert.match(appSource, /Der Rang- und XP-Stand im Backup ist ungültig/);
+});
