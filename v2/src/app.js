@@ -5,7 +5,7 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 
 const app = {
-  version: "0.6.2",
+  version: "0.7.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -69,7 +69,9 @@ function renderProfile(profile) {
   const name = profile?.name || "Dein Profil";
   const mark = profile?.name ? initials(profile.name) : "GP";
   document.querySelectorAll(".profile-chip strong").forEach(node => node.textContent = name);
-  document.querySelectorAll(".profile-chip .avatar").forEach(node => node.textContent = mark);
+  document.querySelectorAll(".profile-chip .avatar, #rail-avatar").forEach(node => node.textContent = mark);
+  const railName = document.querySelector("#rail-player-name");
+  if (railName) railName.textContent = name;
   document.querySelector("#profile-preview-name").textContent = name;
   document.querySelector("#profile-preview-avatar").textContent = mark;
 }
@@ -91,6 +93,7 @@ function initProfile() {
   const profile = readProfile();
   renderProfile(profile);
   document.querySelector("#open-profile").addEventListener("click", openProfile);
+  document.querySelector("#rail-open-profile")?.addEventListener("click", openProfile);
   document.querySelector("#close-profile").addEventListener("click", closeProfile);
   document.querySelector("#cancel-profile").addEventListener("click", closeProfile);
   document.querySelector("#player-name").addEventListener("input", event => {
@@ -189,6 +192,8 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
   const list = document.querySelector("#library-list");
   document.querySelector("#game-count").textContent = `${allGames.length} ${allGames.length === 1 ? "SPIEL" : "SPIELE"}`;
   document.querySelector(".overview-card:nth-child(2) .metric").textContent = String(allGames.length);
+  const railTotal = document.querySelector("#rail-game-total");
+  if (railTotal) railTotal.textContent = String(allGames.length);
   if (!allGames.length) {
     list.innerHTML = '<div class="library-empty"><span>▣</span><strong>Deine Bibliothek wartet auf dich.</strong><p>Füge dein erstes Spiel hinzu. Deine Einträge bleiben in dieser Demo lokal auf diesem Gerät.</p></div>';
     return;
