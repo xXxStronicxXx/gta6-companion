@@ -2,7 +2,13 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.16.0
+## Aktueller Entwicklungsstand — v0.17.0
+
+- Integrierter lokaler Spielkatalog mit Suche nach bekannten Titeln und passenden Plattformvorschlägen
+- Eigene Spiele können weiterhin frei eingetragen werden; der Katalog ist eine Hilfe und keine Einschränkung
+- Katalogsuche und exakte Titelauflösung sind als separates Kernmodul getestet
+
+## Version 0.16.0
 
 - Lokales XP-Rangsystem mit 55 Levels und MW2-inspiriertem Prestige-Fortschritt
 - 25 XP für bestätigte Spielziele und 100 XP für manuell bestätigte Erfolge
