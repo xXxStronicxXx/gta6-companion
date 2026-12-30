@@ -23,7 +23,9 @@ test("profile validation trims values and accepts valid limits", () => {
 
 test("profile validation accepts only supported avatar presets", () => {
   assert.equal(validateProfile({ name: "Player", avatarStyle: "crown" }).value.avatarStyle, "crown");
-  assert.equal(validateProfile({ name: "Player", avatarStyle: "custom-script" }).value.avatarStyle, "initials");\n  assert.equal(validateProfile({ name: "Player", background: "unknown" }).value.background, "graphite");\n  assert.equal(validateProfile({ name: "Player", avatarData: "javascript:alert(1)" }).valid, false);
+  assert.equal(validateProfile({ name: "Player", avatarStyle: "custom-script" }).value.avatarStyle, "initials");
+  assert.equal(validateProfile({ name: "Player", background: "unknown" }).value.background, "graphite");
+  assert.equal(validateProfile({ name: "Player", avatarData: "javascript:alert(1)" }).valid, false);
 });
 
 test("profile validation rejects empty names and oversized bios", () => {
@@ -122,7 +124,8 @@ test("profile model accepts maximum supported name and bio lengths", () => {
   assert.equal(result.valid, true);
   assert.equal(result.value.name.length, 40);
   assert.equal(result.value.bio.length, 300);
-  assert.equal(result.value.avatarStyle, "initials");\n  assert.equal(result.value.background, "graphite");
+  assert.equal(result.value.avatarStyle, "initials");
+  assert.equal(result.value.background, "graphite");
 });
 
 
