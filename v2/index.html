@@ -203,6 +203,9 @@
             <span class="settings-icon">▤</span><h3>Daten & Sicherung</h3>
             <p>Deine Spieldaten und Einstellungen liegen derzeit lokal in diesem Browser.</p>
             <button class="primary-button" type="button" id="settings-export-backup">Lokales Backup erstellen ↗</button>
+            <label class="secondary-button settings-restore-label" for="settings-import-backup">Backup wiederherstellen</label>
+            <input id="settings-import-backup" type="file" accept="application/json,.json" hidden>
+            <p class="settings-note">Beim Wiederherstellen werden die vorhandenen lokalen Gamer-Place-Daten ersetzt. Vorher wird automatisch ein Sicherheits-Backup heruntergeladen.</p>
             <p class="settings-note">Wiederherstellung und Cloud-Synchronisierung sind noch nicht verfügbar.</p>
           </article>
           <article class="settings-card">
