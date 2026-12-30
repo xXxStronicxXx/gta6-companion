@@ -287,8 +287,14 @@
       <form id="profile-form" class="profile-form">
         <label for="player-name">Spielername</label>
         <input id="player-name" name="playerName" maxlength="40" autocomplete="nickname" placeholder="Dein Spielername" required>
-        <label for="player-avatar-style">Profil-Avatar</label>
+        <label for="player-avatar-style">Avatar-Stil</label>
         <select id="player-avatar-style" name="avatarStyle"><option value="initials">Initialen</option><option value="pilot">✦ Operator</option><option value="ghost">◈ Phantom</option><option value="crown">♛ Elite</option><option value="bolt">ϟ Velocity</option><option value="orbit">◎ Orbit</option></select>
+        <label for="player-avatar-upload">Eigenes Profilbild</label>
+        <input id="player-avatar-upload" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="profile-image-note">
+        <small id="profile-image-note" class="profile-help">JPG, PNG oder WebP · maximal 500 KB. Das Bild bleibt lokal auf diesem Gerät.</small>
+        <button class="secondary-button profile-remove-image" id="remove-profile-image" type="button">Eigenes Bild entfernen</button>
+        <label for="player-background">Profilhintergrund</label>
+        <select id="player-background"><option value="graphite">Graphit</option><option value="arena">Arena</option><option value="forest">Wald</option><option value="sunset">Dämmerung</option></select>
         <label for="player-bio">Kurzbeschreibung <span>optional</span></label>
         <textarea id="player-bio" name="playerBio" maxlength="300" rows="3" placeholder="Was spielst du am liebsten?"></textarea>
         <div class="profile-preview"><span class="avatar" id="profile-preview-avatar">GP</span><span><strong id="profile-preview-name">Dein Profil</strong><small>Level 1 · Neuling</small></span></div>
