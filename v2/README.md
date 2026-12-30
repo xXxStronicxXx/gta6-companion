@@ -2,8 +2,11 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.12.0
+## Aktueller Entwicklungsstand — v0.13.0
 
+- Einstellungsbereich mit drei lokal gespeicherten Farbschemata, reduzierter Bewegung und optionalen Oberflächen-Tönen
+- Profilbearbeitung und lokale Backup-Erstellung direkt aus den Einstellungen
+- Privatsphäre-Voreinstellung für das künftige Community-Profil; derzeit ohne öffentliche Profile
 - Support-Bereich zeigt die letzten fünf lokal gespeicherten Meldungen mit Typ, Zeitpunkt, lokaler ID und Status
 - Meldungen erhalten eine eindeutige lokale Kennung; Übersicht aktualisiert sich direkt nach dem Speichern
 - Integrierter Support-Bereich mit FAQ zu lokaler Speicherung, Backups, Xbox-Synchronisierung und Browserdaten
