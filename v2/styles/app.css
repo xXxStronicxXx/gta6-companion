@@ -339,3 +339,20 @@ html.user-reduced-motion *,html.user-reduced-motion *::before,html.user-reduced-
 .rank-badge{display:grid;place-items:center;min-width:42px;height:42px;padding:0 6px;border:1px solid #8a805b;border-radius:8px;background:linear-gradient(145deg,#35362c,#1b1c18);color:#d4c89a;font-size:15px;font-weight:850;letter-spacing:-.04em}
 #rank-progress-bar,#rail-xp-bar{transition:width .25s ease}
 #rank-prestige-emblem{color:#b8ad7d;font-size:8px;letter-spacing:.08em}
+
+
+/* v0.18.0 — Smart Sync local batch intake */
+.smart-sync-center{margin-top:30px;padding:18px;border:1px solid #30312b;border-radius:14px;background:#191a17}
+.smart-sync-center .section-title-row{margin:0 0 8px}
+.sync-intro,.sync-note{max-width:780px;color:var(--muted);font-size:10px;line-height:1.7}
+.sync-upload{display:grid;gap:8px;margin-top:14px;padding:16px;border:1px dashed #55513c;border-radius:10px;background:#1e1f1b}
+.sync-upload label{color:#e1e0d5;font-size:11px;font-weight:700}
+.sync-upload input{max-width:100%;color:#c8c8bc;font:inherit;font-size:10px}
+.sync-upload small{color:#85867d;font-size:8px}
+.sync-summary{margin-top:14px;color:#c5bb91;font-size:10px;font-weight:700}
+.sync-file-list{display:grid;gap:7px;margin-top:9px}
+.sync-file-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #30312b;border-radius:8px;background:#1e1f1b}
+.sync-file-row strong{min-width:0;color:#e3e3d9;font-size:9px;overflow-wrap:anywhere}
+.sync-file-row small{flex:none;color:#85867d;font-size:8px;text-align:right}
+.sync-note{margin-top:12px;color:#85867d;font-size:8px}
+@media(max-width:600px){.smart-sync-center{padding:14px}.sync-file-row{align-items:flex-start;flex-direction:column;gap:5px}.sync-file-row small{text-align:left}}
