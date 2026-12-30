@@ -7,7 +7,8 @@ import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
-import { initAuthUI } from "./core/auth.js";
+import { initAuthUI, getAuthenticatedUser } from "./core/auth.js";
+import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 
 const app = {
   version: "0.35.0",
@@ -1078,6 +1079,47 @@ function applySettings(settings) {
   if (privacy) privacy.checked = settings.privateProfile !== false;
 }
 
+async function createLocalCloudPreview() {
+  const button = document.querySelector("#settings-cloud-preview");
+  const status = document.querySelector("#cloud-preview-status");
+  if (!button || !status) return;
+  button.disabled = true;
+  status.textContent = "Anmeldung wird geprüft …";
+  try {
+    const user = await getAuthenticatedUser();
+    if (!user?.id) {
+      status.textContent = "Bitte melde dich zuerst über „Anmelden“ an. Es wurden keine Cloud-IDs angelegt.";
+      return;
+    }
+    const result = prepareLocalCloudPreview({
+      userId: user.id,
+      profile: readProfile(),
+      games: readGames(),
+      history: readHistory(),
+      rank: readRankState()
+    }, globalThis.localStorage);
+    if (!result.valid) {
+      status.textContent = "Vorschau nicht möglich: " + result.errors.join(" ");
+      return;
+    }
+    const preview = result.preview;
+    const counts = [
+      `Profil: ${preview.player_profiles.length}`,
+      `Games: ${preview.user_games.length}`,
+      `Fortschritte: ${preview.game_progress.length}`,
+      `Chronik: ${preview.game_history.length}`
+    ];
+    const warnings = result.warnings.length ? " Hinweise: " + result.warnings.join(" ") : "";
+    status.textContent = "Lokale Vorschau erstellt · " + counts.join(" · ") +
+      `. Neue Spielzuordnungen: ${result.mapping.added}.` +
+      " Nichts wurde hochgeladen oder in Supabase geändert." + warnings;
+  } catch {
+    status.textContent = "Die lokale Vorschau konnte nicht erstellt werden. Deine Spieldaten wurden nicht hochgeladen.";
+  } finally {
+    button.disabled = false;
+  }
+}
+
 function initSettings() {
   const settings = readSettings();
   applySettings(settings);
@@ -1098,6 +1140,7 @@ function initSettings() {
   document.querySelector("#setting-private-profile").addEventListener("change", event => save({ privateProfile: event.target.checked }));
   document.querySelector("#settings-open-profile").addEventListener("click", openProfile);
   document.querySelector("#settings-export-backup").addEventListener("click", exportLocalBackup);
+  document.querySelector("#settings-cloud-preview")?.addEventListener("click", createLocalCloudPreview);
   document.querySelector("#settings-import-backup").addEventListener("change", async event => {
     const file = event.target.files?.[0];
     event.target.value = "";
