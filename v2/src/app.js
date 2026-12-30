@@ -53,15 +53,26 @@ function renderTutorialStep() {
 
 function initNavigation() {
   const links = [...document.querySelectorAll(".nav-link, .mobile-nav a")];
-  links.forEach(link => link.addEventListener("click", () => {
-    links.forEach(item => {
-      item.classList.toggle("active", item.getAttribute("href") === link.getAttribute("href"));
-      if (item.classList.contains("nav-link")) {
-        if (item.classList.contains("active")) item.setAttribute("aria-current", "page");
-        else item.removeAttribute("aria-current");
+
+  function syncActiveNavigation() {
+    const currentHash = window.location.hash || "#overview";
+    links.forEach(link => {
+      const active = link.getAttribute("href") === currentHash;
+      link.classList.toggle("active", active);
+      if (link.classList.contains("nav-link")) {
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
       }
     });
+  }
+
+  links.forEach(link => link.addEventListener("click", () => {
+    // The browser updates the hash after this handler; keep the active state in sync.
+    window.requestAnimationFrame(syncActiveNavigation);
   }));
+  window.addEventListener("hashchange", syncActiveNavigation);
+  window.addEventListener("popstate", syncActiveNavigation);
+  syncActiveNavigation();
 }
 
 function readProfile() {
