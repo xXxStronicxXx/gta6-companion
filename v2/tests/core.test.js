@@ -299,3 +299,24 @@ test("game catalog lookup is case-insensitive and returns supported platform met
   assert.deepEqual(game.platforms, ["xbox", "playstation", "pc", "nintendo"]);
   assert.equal(findCatalogGame("unknown game"), null);
 });
+
+import { createScanBatch, addScanFiles, setScanDetection, getScanBatchSummary } from "../src/core/smart-sync.js";
+
+test("Smart Sync batch intake validates files and rejects duplicates", () => {
+  const file = (name, type, size, lastModified = 1) => ({ name, type, size, lastModified });
+  const first = file("progress.png", "image/png", 1200);
+  const result = addScanFiles(createScanBatch("batch-1"), [first, first, file("bad.exe", "application/octet-stream", 20), file("huge.mp4", "video/mp4", 30 * 1024 * 1024)]);
+  assert.equal(result.added, 1);
+  assert.deepEqual(result.rejected.map(item => item.reason), ["duplicate", "type", "size"]);
+  assert.deepEqual(getScanBatchSummary(result.batch), { total: 1, pending: 1, review: 0, confirmed: 0 });
+});
+
+test("Smart Sync stores detections for review but never auto-confirms them", () => {
+  const result = addScanFiles(createScanBatch("batch-2"), [{ name: "clip.mp4", type: "video/mp4", size: 900, lastModified: 2 }]);
+  const itemId = result.batch.items[0].id;
+  const reviewed = setScanDetection(result.batch, itemId, { gameName: "Example", summary: "Possible progress", confidence: 1.4 });
+  assert.equal(reviewed.items[0].status, "review");
+  assert.equal(reviewed.items[0].detected.confidence, 1);
+  assert.equal(getScanBatchSummary(reviewed).confirmed, 0);
+  assert.equal(setScanDetection(reviewed, "missing", {}).items[0].status, "review");
+});
