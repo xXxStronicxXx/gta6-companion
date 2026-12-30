@@ -171,6 +171,49 @@
         <div class="history-list" id="history-list" aria-live="polite"></div>
       </section>
 
+      <section class="settings-center" id="settings" aria-labelledby="settings-title">
+        <div class="section-title-row">
+          <div><p class="eyebrow">DEIN GAMER PLACE</p><h2 id="settings-title">Einstellungen</h2></div>
+          <span class="section-meta">PERSÖNLICH</span>
+        </div>
+        <p class="settings-intro">Passe die lokale App-Darstellung und Bedienung an. Deine Auswahl wird in diesem Browser gespeichert.</p>
+        <div class="settings-grid">
+          <article class="settings-card">
+            <span class="settings-icon">◐</span><h3>Darstellung</h3>
+            <label for="setting-theme">Farbschema</label>
+            <select id="setting-theme">
+              <option value="graphite">Graphit · Standard</option>
+              <option value="moss">Moos · Dunkelgrün</option>
+              <option value="earth">Erde · Warmes Taupe</option>
+            </select>
+            <label class="settings-toggle"><span><strong>Bewegungen reduzieren</strong><small>Weniger Animationen und Übergänge.</small></span><input id="setting-reduced-motion" type="checkbox"></label>
+          </article>
+          <article class="settings-card">
+            <span class="settings-icon">♫</span><h3>Sound</h3>
+            <label class="settings-toggle"><span><strong>Oberflächen-Töne</strong><small>Dezente Töne bei Bedienaktionen.</small></span><input id="setting-sounds" type="checkbox"></label>
+            <p class="settings-note">Hintergrundmusik ist für eine spätere Version vorgesehen und aktuell nicht eingebunden.</p>
+          </article>
+          <article class="settings-card">
+            <span class="settings-icon">♙</span><h3>Profil & Privatsphäre</h3>
+            <p>Profilangaben bearbeiten und die gewünschte Sichtbarkeit vormerken.</p>
+            <button class="secondary-button" type="button" id="settings-open-profile">Spielerprofil bearbeiten ↗</button>
+            <label class="settings-toggle"><span><strong>Profil später privat halten</strong><small>Voreinstellung für das künftige Community-Profil. Noch ohne öffentliche Profile.</small></span><input id="setting-private-profile" type="checkbox"></label>
+          </article>
+          <article class="settings-card">
+            <span class="settings-icon">▤</span><h3>Daten & Sicherung</h3>
+            <p>Deine Spieldaten und Einstellungen liegen derzeit lokal in diesem Browser.</p>
+            <button class="primary-button" type="button" id="settings-export-backup">Lokales Backup erstellen ↗</button>
+            <p class="settings-note">Wiederherstellung und Cloud-Synchronisierung sind noch nicht verfügbar.</p>
+          </article>
+          <article class="settings-card">
+            <span class="settings-icon">♧</span><h3>Benachrichtigungen</h3>
+            <p>Push-Mitteilungen und Erinnerungen sind in dieser lokalen Testversion noch nicht verbunden.</p>
+            <span class="settings-coming-soon">Für eine spätere Version vorgesehen</span>
+          </article>
+        </div>
+        <p class="settings-status" id="settings-status" role="status">Einstellungen werden nur auf diesem Gerät gespeichert.</p>
+      </section>
+
       <section class="support-center" id="support" aria-labelledby="support-title">
         <div class="section-title-row">
           <div><p class="eyebrow">WIR HELFEN DIR WEITER</p><h2 id="support-title">Gamer Place Support</h2></div>
@@ -228,6 +271,7 @@
     <a href="#rewards"><span>✧</span>Rewards</a>
     <a href="#community"><span>◎</span>Community</a>
     <a href="#support"><span>?</span>Support</a>
+    <a href="#settings"><span>⚙</span>Setup</a>
   </nav>
 
   <div class="modal-backdrop" id="profile-modal" hidden>
