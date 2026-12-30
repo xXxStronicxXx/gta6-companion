@@ -8,7 +8,7 @@ import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
 
 const app = {
-  version: "0.30.0",
+  version: "0.31.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -186,6 +186,11 @@ function renderRank() {
   const prestige = document.querySelector("#rank-prestige");
   if (prestige) prestige.hidden = !rank.canPrestige;
   setText("#rank-screen-level", `LEVEL ${rank.level} / 70`);
+  setText("#rank-screen-emblem", insignia);
+  setText("#rank-screen-title-name", rank.title.toUpperCase());
+  setText("#rail-player-rank", `LEVEL ${rank.level} · ${rank.title}`);
+  document.querySelectorAll(".profile-chip small").forEach(node => { node.textContent = `Level ${rank.level} · ${rank.title}`; });
+  if (prestige) prestige.textContent = `PRESTIGE ${rank.prestige + 1} AKTIVIEREN`;
   setText("#rank-screen-prestige", `PRESTIGE ${rank.prestige} / 10`);
   setText("#rank-screen-total-xp", `${rank.totalXp.toLocaleString("de-DE")} XP GESAMT`);
   const screenBar = document.querySelector("#rank-screen-progress");
