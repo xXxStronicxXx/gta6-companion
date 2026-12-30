@@ -7,7 +7,7 @@ import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
-import { initAuthUI, getAuthenticatedUser } from "./core/auth.js";
+import { initAuthUI, getAuthenticatedUser, askGamingAssistant } from "./core/auth.js";
 import { prepareLocalCloudPreview } from "./core/cloud-preview.js";
 
 const app = {
@@ -1241,17 +1241,47 @@ function initAssistant() {
     messages.append(item);
     messages.scrollTop = messages.scrollHeight;
   };
-  const send = value => {
+  let sending = false;
+  const send = async value => {
     const message = String(value || "").trim();
-    if (!message) return;
+    if (!message || sending) return;
     appendMessage(message, "user");
+    input.value = "";
+    const user = await getAuthenticatedUser();
+    if (!user) {
+      appendMessage("Bitte melde dich zuerst mit deinem Gamer-Place-Konto an. Die echte KI ist nur für angemeldete Nutzer verfügbar.", "bot");
+      return;
+    }
     const rank = getRankProgress(readRankState());
     const context = buildAssistantContext({ profile: readProfile(), games: readGames(), rank, history: readHistory() });
-    appendMessage(getLocalAssistantReply(message, context), "bot");
-    input.value = "";
+    sending = true;
+    const submit = form.querySelector('button[type="submit"]');
+    if (submit) submit.disabled = true;
+    appendMessage("Ich denke nach …", "bot");
+    const pending = messages.lastElementChild;
+    try {
+      const result = await askGamingAssistant({ message, context });
+      if (pending?.isConnected) pending.remove();
+      if (result.error) {
+        const messagesByError = {
+          ai_not_configured: "Die KI-Verbindung ist noch nicht aktiviert. Der geschützte Server muss zuerst eingerichtet werden.",
+          ai_rate_limited: "Die KI ist gerade ausgelastet. Bitte versuche es gleich noch einmal.",
+          ai_unavailable: "Die KI ist gerade nicht erreichbar. Bitte versuche es später erneut.",
+          unauthorized: "Deine Anmeldung ist abgelaufen. Bitte melde dich erneut an."
+        };
+        appendMessage(messagesByError[result.error] || "Die Anfrage konnte nicht beantwortet werden. Bitte prüfe die Serververbindung.", "bot");
+      } else appendMessage(result.answer, "bot");
+    } catch {
+      if (pending?.isConnected) pending.remove();
+      appendMessage("Die KI-Verbindung konnte nicht hergestellt werden. Bitte prüfe deine Internetverbindung und melde dich erneut an.", "bot");
+    } finally {
+      sending = false;
+      if (submit) submit.disabled = false;
+      input.focus();
+    }
   };
-  form.addEventListener("submit", event => { event.preventDefault(); send(input.value); });
-  document.querySelectorAll("[data-assistant-prompt]").forEach(button => button.addEventListener("click", () => send(button.dataset.assistantPrompt)));
+  form.addEventListener("submit", event => { event.preventDefault(); void send(input.value); });
+  document.querySelectorAll("[data-assistant-prompt]").forEach(button => button.addEventListener("click", () => { void send(button.dataset.assistantPrompt); }));
 }
 
 function init() {
