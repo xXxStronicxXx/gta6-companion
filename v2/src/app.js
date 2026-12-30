@@ -5,10 +5,11 @@ import { buildProfile } from "./core/profile.js";
 import { addHistoryEvent, filterHistoryEvents } from "./core/history.js";
 import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
+import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
 
 const app = {
-  version: "0.32.0",
+  version: "0.33.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -1165,6 +1166,43 @@ function initSmartSync() {
   });
   renderSyncBatch();
 }
+
+function initAssistant() {
+  const panel = document.querySelector("#assistant-panel");
+  const launcher = document.querySelector("#assistant-launcher");
+  const close = document.querySelector("#assistant-close");
+  const form = document.querySelector("#assistant-form");
+  const input = document.querySelector("#assistant-input");
+  const messages = document.querySelector("#assistant-messages");
+  if (!panel || !launcher || !form || !input || !messages) return;
+  const setOpen = open => {
+    panel.hidden = !open;
+    launcher.setAttribute("aria-expanded", String(open));
+    if (open) input.focus();
+    else launcher.focus();
+  };
+  launcher.addEventListener("click", () => setOpen(panel.hidden));
+  close?.addEventListener("click", () => setOpen(false));
+  const appendMessage = (content, role) => {
+    const item = document.createElement("article");
+    item.className = `assistant-message ${role === "user" ? "assistant-message-user" : "assistant-message-bot"}`;
+    item.textContent = content;
+    messages.append(item);
+    messages.scrollTop = messages.scrollHeight;
+  };
+  const send = value => {
+    const message = String(value || "").trim();
+    if (!message) return;
+    appendMessage(message, "user");
+    const rank = getRankProgress(readRankState());
+    const context = buildAssistantContext({ profile: readProfile(), games: readGames(), rank, history: readHistory() });
+    appendMessage(getLocalAssistantReply(message, context), "bot");
+    input.value = "";
+  };
+  form.addEventListener("submit", event => { event.preventDefault(); send(input.value); });
+  document.querySelectorAll("[data-assistant-prompt]").forEach(button => button.addEventListener("click", () => send(button.dataset.assistantPrompt)));
+}
+
 function init() {
   finishStartupScreen();
   captureRuntimeDiagnostics();
@@ -1174,6 +1212,7 @@ function init() {
   initSettings();
   initProfile();
   initRank();
+  initAssistant();
   initGames();
   initGameHub();
   initHistory();
