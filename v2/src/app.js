@@ -7,6 +7,7 @@ import { getRankProgress, awardRankXp, prestigeRank } from "./core/ranks.js";
 import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { buildAssistantContext, getLocalAssistantReply } from "./core/assistant.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
+import { initAuthUI } from "./core/auth.js";
 
 const app = {
   version: "0.33.0",
@@ -1209,6 +1210,7 @@ function init() {
   document.documentElement.dataset.appVersion = app.version;
   document.querySelector("#app-version").textContent = `v${app.version}`;
   initNavigation();
+  initAuthUI();
   initSettings();
   initProfile();
   initRank();
