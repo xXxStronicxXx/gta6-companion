@@ -250,3 +250,37 @@ test("gaming history filters by type, game, source and text", () => {
   assert.deepEqual(filterHistoryEvents(events, { query: "north" }).map(e => e.id), ["2"]);
   assert.equal(filterHistoryEvents(events, { gameId: "missing" }).length, 0);
 });
+
+
+import { createRankState, getRankProgress, awardRankXp, prestigeRank } from "../src/core/ranks.js";
+
+test("rank progression starts at level one and calculates XP to next level", () => {
+  assert.deepEqual(getRankProgress({}), { xp: 0, totalXp: 0, prestige: 0, awardedKeys: [], level: 1, currentLevelXp: 0, xpToNextLevel: 1000, progress: 0, canPrestige: false, title: "Neuling" });
+  const progress = getRankProgress({ xp: 2450, totalXp: 2450 });
+  assert.equal(progress.level, 3);
+  assert.equal(progress.currentLevelXp, 450);
+  assert.equal(progress.xpToNextLevel, 550);
+  assert.equal(progress.progress, 45);
+});
+
+test("rank XP awards are validated and deduplicated by event key", () => {
+  const first = awardRankXp(createRankState(), 100, "achievement:g1:a1");
+  assert.equal(first.awarded, true);
+  assert.equal(first.state.xp, 100);
+  const duplicate = awardRankXp(first.state, 100, "achievement:g1:a1");
+  assert.equal(duplicate.awarded, false);
+  assert.equal(duplicate.reason, "duplicate");
+  assert.equal(awardRankXp(first.state, -10, "bad").awarded, false);
+});
+
+test("rank caps at level 55 and prestige resets current XP but preserves lifetime XP", () => {
+  const atMax = getRankProgress({ xp: 54000, totalXp: 54000 });
+  assert.equal(atMax.level, 55);
+  assert.equal(atMax.canPrestige, true);
+  const result = prestigeRank(atMax);
+  assert.equal(result.changed, true);
+  assert.equal(result.state.prestige, 1);
+  assert.equal(result.state.xp, 0);
+  assert.equal(result.state.totalXp, 54000);
+  assert.equal(prestigeRank({ xp: 1000 }).changed, false);
+});
