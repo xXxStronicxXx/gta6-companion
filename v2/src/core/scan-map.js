@@ -14,9 +14,20 @@ export function initScanMap(picker) {
   const markerLayer = document.querySelector("#sync-map-pins");
   const pinList = document.querySelector("#sync-map-pin-list");
   const ocrLabel = document.querySelector("#sync-ocr-pin-label");
+  const gameSelect = document.querySelector("#sync-map-game");
   if (!picker || !workbench || !stage || !image || !markerLayer || !pinList) return;
   let activeFingerprint = "";
   let objectUrl = "";
+
+  function refreshGameOptions() {
+    if (!gameSelect) return;
+    const selected = gameSelect.value;
+    let games = [];
+    try { const saved = JSON.parse(localStorage.getItem("gamer-place-demo-games") || "[]"); games = Array.isArray(saved) ? saved : []; } catch { games = []; }
+    gameSelect.replaceChildren(new Option("Kein Spiel zugeordnet", ""));
+    games.forEach(game => { if (game && typeof game.id === "string" && typeof game.name === "string") gameSelect.add(new Option(game.name, game.id)); });
+    if (games.some(game => game?.id === selected)) gameSelect.value = selected;
+  }
 
   function renderPins() {
     const allPins = readPins();
@@ -33,7 +44,7 @@ export function initScanMap(picker) {
       const row = document.createElement("div");
       row.className = "sync-map-pin-row";
       const label = document.createElement("span");
-      label.textContent = (index + 1) + ". " + pin.label;
+      label.textContent = (index + 1) + ". " + pin.label + (pin.gameName ? " · " + pin.gameName : "");
       const remove = document.createElement("button");
       remove.type = "button";
       remove.textContent = "Entfernen";
@@ -56,6 +67,7 @@ export function initScanMap(picker) {
     activeFingerprint = [file.name, file.size, file.type, file.lastModified || 0].join(":").toLowerCase();
     image.src = objectUrl;
     workbench.hidden = false;
+    refreshGameOptions();
     renderPins();
   });
 
@@ -70,7 +82,9 @@ export function initScanMap(picker) {
     if (!label || !label.trim()) return;
     const allPins = readPins();
     const pins = allPins[activeFingerprint] || [];
-    allPins[activeFingerprint] = [...pins, { x, y, label: label.trim().slice(0, 80), createdAt: new Date().toISOString() }];
+    const gameId = gameSelect?.value || "";
+    const gameName = gameSelect?.selectedOptions?.[0]?.textContent || "";
+    allPins[activeFingerprint] = [...pins, { x, y, label: label.trim().slice(0, 80), gameId, gameName: gameId ? gameName : "", createdAt: new Date().toISOString() }];
     try { localStorage.setItem(PINS_KEY, JSON.stringify(allPins)); if (ocrLabel) ocrLabel.value = ""; renderPins(); }
     catch { window.alert("Der Karten-Pin konnte nicht gespeichert werden. Der Gerätespeicher ist möglicherweise voll."); }
   });
