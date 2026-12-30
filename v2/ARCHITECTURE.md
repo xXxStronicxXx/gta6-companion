@@ -1,8 +1,8 @@
 # Gamer Place — Technical Architecture
 
-Status: Architecture proposal / implementation blueprint  
+Status: Architecture and implementation record (living document)  
 Working branch: `v2-rebuild`  
-Current scope: planning and isolated frontend foundation only. No hosted database changes.
+Current scope: local frontend foundation, Supabase Auth wiring, six core tables with ownership-based RLS, and a local-only cloud preview. No live gameplay-data sync is enabled. The six-table schema and indexes have been applied to the approved Supabase project.
 
 ## 1. Product principles
 
@@ -26,7 +26,7 @@ Current scope: planning and isolated frontend foundation only. No hosted databas
 - Server-side functions handle privileged actions, scan processing, XP/coin awards, moderation, and AI tool execution.
 - The browser must never contain a service-role or secret key.
 - Row Level Security (RLS) is required for every exposed user-data table. Policies must enforce ownership and visibility, not merely require an authenticated session.
-- Do not connect or modify any existing hosted Supabase project until a separate plan is presented and the user explicitly approves it.
+- Hosted Supabase changes beyond the already approved core tables, indexes and RLS require a separate plan and the user's explicit approval.
 
 ### External providers
 - Xbox: optional integration adapter; enable only if a supported and permitted API path is available.
@@ -165,3 +165,14 @@ All assistant-driven changes are logged with the action, source, timestamp, and 
 ## 10. First implementation milestone
 
 Build a polished Gamer Place application shell and design system first. Keep the existing repository root and old app unchanged. Do not connect a hosted database, request Microsoft credentials, or claim live Xbox sync until the integration path has been verified and separately approved.
+
+
+## 11. Current verified implementation boundary
+
+- Supabase Auth client wiring is present, including registration, password login, confirmation resend, password reset and local sign-out. The real GitHub Pages email/redirect flow still requires a user-driven end-to-end test.
+- The six core personal-data tables and ownership RLS are deployed. No local gameplay data has been uploaded.
+- A local-only cloud preview and stable local-game-ID mapping exist. The preview does not call Supabase or write cloud rows.
+- A conflict policy is documented in `SYNC_POLICY.md`. A live diff/merge engine and uploader are not implemented.
+- XP and coin ledgers are read-only to browser clients. Trusted server-side reward issuance is not implemented.
+- Account deletion Edge Function remains an undeployed draft. Its CORS now fails closed unless an exact `APP_ORIGIN` secret is configured. Deployment and deletion testing are still blocked pending review.
+- The privacy notice remains a pre-release draft and must be completed against actual deployment settings and applicable legal requirements.
