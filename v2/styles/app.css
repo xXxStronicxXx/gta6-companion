@@ -327,3 +327,8 @@ html[data-theme="moss"]{--bg:#101511;--panel:#191f1a;--panel2:#202920;--panel3:#
 html[data-theme="earth"]{--bg:#151310;--panel:#211e19;--panel2:#2a261f;--panel3:#332e25;--line:#40392d;--gold:#b39b78;--gold2:#d1b995}
 html.user-reduced-motion *,html.user-reduced-motion *::before,html.user-reduced-motion *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 @media(max-width:700px){.settings-center{padding:14px}.settings-grid{grid-template-columns:1fr}}
+
+
+/* v0.14.0 — accessible local backup restore control */
+.settings-restore-label{display:flex;align-items:center;justify-content:center;width:100%;margin-top:9px;cursor:pointer;text-align:center}
+.settings-restore-label:hover{border-color:#827955;color:#d0c59a}
