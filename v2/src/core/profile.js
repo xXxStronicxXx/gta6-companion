@@ -12,7 +12,9 @@ export function buildProfile(input = {}, updatedAt = new Date().toISOString()) {
     value: {
       name: validation.value.name,
       bio: validation.value.bio,
-      avatarStyle: validation.value.avatarStyle,\n      avatarData: validation.value.avatarData,\n      background: validation.value.background,
+      avatarStyle: validation.value.avatarStyle,
+      avatarData: validation.value.avatarData,
+      background: validation.value.background,
       updatedAt
     }
   };
