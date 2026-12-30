@@ -1,0 +1,1095 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090d16"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="KYREN361"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><title>KYREN361 – GTA VI Companion</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#101216;--p:#20242b;--muted:#aeb3bd;--gold:#d5a34d;--line:#414650}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:720px;margin:auto;padding:20px 15px 50px}.tag{display:inline-block;background:#153b2a;color:#50d28a;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:700}h1{font-size:29px;margin:14px 0 3px}h2{font-size:21px;margin:20px 0 10px}.muted{color:var(--muted);font-size:13px}.hero,.card{background:var(--p);padding:16px;border-radius:15px;margin:12px 0}.hero{background:linear-gradient(130deg,#5b2852,#bf684e 55%,#263d55)}nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:9px 0;z-index:3;overflow:auto}button{border:0;border-radius:10px;padding:11px 13px;background:#343944;color:white;font:inherit}nav button{flex:1;white-space:nowrap;font-size:13px}.active,.gold{background:var(--gold);color:#171717;font-weight:700}.hidden{display:none}.bar{height:9px;background:#343944;border-radius:9px;overflow:hidden;margin:10px 0}.fill{height:100%;background:var(--gold);width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.req{padding:12px 0;border-bottom:1px solid var(--line)}.req:last-child{border:0}.req input[type=number]{width:88px;margin:0;text-align:center}.req input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}input,textarea,select{background:#15181e;color:white;border:1px solid #4a505b;border-radius:10px;padding:11px;font:inherit;width:100%;margin:5px 0 12px}label{font-size:13px;color:var(--muted)}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.btnrow button{flex:1}.pill{font-size:11px;color:#e5c27e}.mission{padding:12px 0;border-bottom:1px solid var(--line)}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:22px}
+ #achSearch{margin:8px 0 12px}#reveal{margin-top:5px}
+
+
+/* Leonida 3D styles – scoped to the map so the existing Companion layout stays unchanged */
+#map #viewport{height:62vh;min-height:360px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 50% 35%,#087e91,#123c42 58%,#071722 100%);touch-action:none}
+#map #viewport canvas{display:block;width:100%;height:100%}
+#map #loading{position:absolute;z-index:2;inset:auto 12px 12px;background:#15191fe8;border:1px solid #505762;border-radius:12px;padding:12px;pointer-events:none}
+#map #loading b,#map #loading small{display:block}
+#map #loading.map-loading b:before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;border:2px solid #5b7780;border-top-color:#a6fff4;border-radius:50%;vertical-align:-1px;animation:mapspin .8s linear infinite}
+#map #loading.map-error{border-color:#d66b65;background:#28191bed}#map #loading.map-error b{color:#ffaaa3}
+@keyframes mapspin{to{transform:rotate(360deg)}}
+#map #loading small{color:var(--muted);font-size:12px;margin-top:5px}
+#map #info{font-size:12px;color:var(--muted);line-height:1.5}
+#map #pins{display:grid;gap:6px}
+#map .pin{padding:9px 11px;background:var(--p);border-radius:9px;font-size:13px}
+#map button:disabled{opacity:.45}
+@media(max-width:520px){#map #viewport{height:58vh;min-height:330px;border-radius:12px}#map .btnrow button{font-size:13px;padding:10px 8px}}
+
+/* Vice City / Leonida visual refresh – original fan UI, no Rockstar artwork */
+:root{color-scheme:dark;--bg:#090d14;--p:#121b27;--muted:#a9bac8;--gold:#ffb84d;--line:#294253;--pink:#ff5e9c;--cyan:#49d9d0;--blue:#17384b}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 85% -8%,rgba(255,83,151,.15),transparent 34%),radial-gradient(ellipse at 5% 0%,rgba(46,211,211,.12),transparent 30%),linear-gradient(180deg,#0b111a 0%,#080c12 100%);color:#f5f7fa;letter-spacing:.01em}
+main{max-width:780px;padding:calc(18px + env(safe-area-inset-top)) 15px calc(42px + env(safe-area-inset-bottom))}
+.tag{background:linear-gradient(100deg,#123f50,#562a4b);color:#a6fff4;border:1px solid #34717c;text-transform:uppercase;letter-spacing:.14em;padding:8px 12px;box-shadow:0 0 22px #27c8c322}
+h1{font-size:clamp(28px,7vw,39px);font-weight:900;letter-spacing:.055em;line-height:1.04;text-shadow:0 3px 0 #111,0 0 24px #ff5e9c38;margin:16px 0 6px}
+main>h1:after{content:"";display:block;width:94px;height:3px;margin-top:10px;background:linear-gradient(90deg,var(--cyan),var(--pink));border-radius:4px}
+h2{font-size:20px;letter-spacing:.025em;font-weight:800;color:#f7f8fb}
+.muted{color:var(--muted);line-height:1.5}
+.hero{position:relative;overflow:hidden;isolation:isolate;border:1px solid #7d4567;background:linear-gradient(115deg,#102f40 0%,#3a2445 48%,#773d50 100%);box-shadow:0 12px 35px #0007,inset 0 1px #ffffff18;border-radius:17px;padding:20px;margin:17px 0}
+.hero:before{content:"LEONIDA  /  VICE CITY";display:block;color:#9cf4e8;font-size:10px;font-weight:900;letter-spacing:.22em;margin-bottom:12px}
+.hero:after{content:"VI";position:absolute;z-index:-1;right:9px;bottom:-37px;font-size:150px;line-height:1;font-weight:1000;font-style:italic;color:#ffffff0b;letter-spacing:-.12em}
+.card{background:linear-gradient(145deg,rgba(23,35,49,.97),rgba(14,22,32,.98));border:1px solid #2a4354;border-radius:15px;box-shadow:0 8px 24px #0003,inset 0 1px #ffffff08;padding:16px}
+nav{top:0;padding:9px 0 11px;background:linear-gradient(180deg,#090d14f5,#090d14e8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #284151;scrollbar-width:thin}
+nav button{flex:0 0 auto;background:#142331;border:1px solid #294656;color:#c5d7e2;border-radius:9px;padding:10px 13px;font-weight:700;letter-spacing:.01em}
+nav button.active{background:linear-gradient(110deg,#ffb84d,#ff6d91);border-color:#ffb84d;color:#15121a;box-shadow:0 0 18px #ff8a7433}
+button{background:#1b3040;border:1px solid #36566a;color:#edf6fb;border-radius:10px;font-weight:700;transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;min-height:42px}
+button:active{transform:scale(.98);filter:brightness(1.15)}
+button.gold,.gold{background:linear-gradient(110deg,#ffbf55,#ff7c91);border:0;color:#17131a;font-weight:900;box-shadow:0 5px 16px #ff8a7430}
+input,textarea,select{background:#0b141e;border:1px solid #345064;color:#f3f8fb;border-radius:10px;accent-color:var(--cyan)}
+input:focus,textarea:focus,select:focus{outline:2px solid #49d9d077;border-color:var(--cyan)}
+label{color:#b6c8d4}
+.bar{background:#25394a;border:1px solid #345064;border-radius:99px;height:10px}.fill{background:linear-gradient(90deg,var(--cyan),#ffb84d,var(--pink));border-radius:99px;box-shadow:0 0 12px #49d9d044}
+.pill{color:#ffcb83;font-weight:800;letter-spacing:.035em}
+.req,.mission{border-color:#263e50}
+#map #viewport{height:64vh;min-height:390px;border:1px solid #397080;border-radius:16px;background:radial-gradient(ellipse at 50% 35%,#254b57,#0a121b 75%);box-shadow:0 12px 35px #0008,inset 0 0 45px #45d6cb12}
+#map #loading{background:#0c1722ed;border:1px solid #43818b;box-shadow:0 5px 22px #0008}
+#map #loading b{color:#a6fff4;letter-spacing:.02em}
+#map .pin{background:#142433;border:1px solid #345366;border-radius:10px}
+#map .pin button{min-height:34px;padding:6px 10px}
+#map .card{border-color:#2d5262}
+#map input[type=checkbox]{accent-color:var(--pink)}
+.notice{border-top:1px solid #294253;padding-top:16px}
+@media(max-width:520px){main{padding-left:12px;padding-right:12px}nav{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}nav button{font-size:12px;padding:9px 11px}h2{font-size:19px}.hero{padding:18px}#map #viewport{height:57vh;min-height:340px}.btnrow button{min-width:calc(50% - 5px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* KYREN361 dashboard refresh: cinematic Leonida sunset + premium dark app shell */
+:root{color-scheme:dark;--bg:#090d16;--p:#121a28;--muted:#aab8ca;--gold:#ffb45c;--line:#29384b;--pink:#ff5da8;--cyan:#62d8df;--violet:#8e72ff}
+html{background:var(--bg);scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -12%,#563a5b 0,transparent 36%),linear-gradient(180deg,#111827 0%,#090d16 52%,#080b12 100%);color:#f5f7fb;letter-spacing:.01em}
+main{max-width:820px;padding:calc(18px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom))}
+main>.tag{background:#101b2cdd;border:1px solid #6c6d9a;color:#c9d7ff;letter-spacing:.16em;box-shadow:0 5px 24px #0005}
+main>h1{font-size:clamp(34px,9vw,48px);font-weight:950;letter-spacing:.07em;margin:15px 0 3px;text-shadow:0 3px 0 #111827,0 0 26px #ff5da855}
+main>h1:after{content:"";display:block;width:105px;height:4px;margin-top:10px;border-radius:5px;background:linear-gradient(90deg,var(--cyan),var(--pink),#a78bfa)}
+main>.muted{letter-spacing:.11em;font-size:11px;font-weight:750;color:#c1cada}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:174px;padding:22px 20px;margin:17px 0 16px;border:1px solid #8a688d;border-radius:20px;background:radial-gradient(ellipse at 72% 5%,#ffb16d88 0,transparent 35%),linear-gradient(180deg,#8b5874 0%,#473c61 42%,#17283b 76%,#101927 100%);box-shadow:0 16px 38px #0008,inset 0 1px #ffffff25}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 260'%3E%3Cpath fill='%230d1725' d='M0 260V160h42v-42h26v42h22V94h42v66h20v-30h25v30h28V72h46v88h22v-54h34v54h24V125h25v35h28V85h50v75h25v-43h29v43h25V60h50v100h26v-31h30v31h28V105h42v55h22V78h38v82h28v-47h30v47h24v-92h48v92h20v-38h35v38h25v-65h44v65h23v100z'/%3E%3Cpath fill='%231a2737' d='M0 210h900v50H0z'/%3E%3C/svg%3E");background-position:center bottom;background-size:100% 78%;background-repeat:no-repeat;opacity:.92}
+.hero:after{content:"VI";position:absolute;z-index:-1;right:13px;bottom:-38px;font-size:190px;line-height:1;font-weight:1000;font-style:italic;letter-spacing:-.13em;color:#ffffff0b}
+.hero b{font-size:clamp(23px,6vw,29px)!important;text-shadow:0 2px 12px #1119}
+.hero>div{max-width:78%;line-height:1.55;text-shadow:0 2px 10px #101522}
+.card{background:linear-gradient(145deg,#192638ed,#101927f5);border:1px solid #34465d;border-radius:17px;padding:17px;box-shadow:0 9px 26px #0004,inset 0 1px #ffffff0a;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+h2{font-size:20px;letter-spacing:.015em;font-weight:850;color:#f5f7fb}
+.muted{color:var(--muted);line-height:1.55}
+nav{display:flex;gap:7px;position:sticky;top:0;z-index:5;margin:0 -16px 15px;padding:10px 16px 12px;background:#090e18eF;border-top:1px solid #26354a;border-bottom:1px solid #35445a;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;min-height:39px;padding:9px 13px;border:1px solid #34475d;border-radius:12px;background:#172438;color:#cbd6e5;font-size:12px;font-weight:750}
+nav button.active{background:linear-gradient(110deg,#ffbd68,#ff6d9d);border-color:#ffb45c;color:#17131c;box-shadow:0 4px 18px #ff6d9d35}
+button{min-height:42px;border:1px solid #3c526b;border-radius:12px;background:linear-gradient(135deg,#20364b,#172538);color:#f3f7fc;font-weight:750;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:active{transform:scale(.975);filter:brightness(1.13)}
+button.gold,.gold{border:0;background:linear-gradient(110deg,#ffc36d,#ff719c);color:#17131b;font-weight:900;box-shadow:0 5px 18px #ff8a8033}
+input,textarea,select{background:#0b1421;border:1px solid #3b5068;border-radius:12px;color:#f4f7fb;padding:12px}
+input:focus,textarea:focus,select:focus{outline:2px solid #62d8df66;border-color:var(--cyan)}
+label{color:#bdcada}
+.bar{height:11px;background:#26364b;border:1px solid #3a4b60;border-radius:99px}
+.fill{border-radius:99px;background:linear-gradient(90deg,var(--cyan),#8d83ff,var(--pink));box-shadow:0 0 13px #8e72ff55}
+.pill{color:#ffc57c;font-weight:800}
+.req,.mission{border-color:#2b4057}
+#home>.card{position:relative}
+#home>.card:first-of-type{border-color:#4b5274;background:linear-gradient(130deg,#1d3043,#20233c 58%,#38243d)}
+#map #viewport{border:1px solid #4b6579;border-radius:18px;box-shadow:0 14px 34px #0008}
+.notice{border-top:1px solid #2a3d54;padding-top:16px}
+@media(min-width:650px){main{padding-left:22px;padding-right:22px}.hero{min-height:190px;padding:26px}.card{padding:19px}}
+@media(max-width:520px){main{padding-left:12px;padding-right:12px}nav{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}.hero{min-height:160px;padding:18px}.hero>div{max-width:86%}h2{font-size:19px}.card{padding:15px}#map #viewport{border-radius:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* KYREN361 · Apple-inspired visual system v6 */
+:root{
+ color-scheme:dark;
+ --bg:#080a0d;--p:#171a1f;--muted:#a6abb3;--gold:#e5b875;
+ --line:#30343b;--pink:#e88a9d;--cyan:#91b8bd;--violet:#8e929e;
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+ background:linear-gradient(180deg,#111419 0%,#090b0e 58%,#080a0d 100%);
+ color:#f5f5f7;letter-spacing:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+ -webkit-font-smoothing:antialiased;
+}
+main{max-width:760px;padding:calc(20px + env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom))}
+main>.tag{
+ background:#202329;border:1px solid #363a42;color:#c5c8ce;
+ letter-spacing:.09em;font-size:10px;box-shadow:none;border-radius:999px;
+}
+main>h1{font-size:clamp(32px,8vw,42px);font-weight:750;letter-spacing:-.045em;text-shadow:none;margin:17px 0 5px}
+main>h1:after{display:none}
+main>.muted{font-size:11px;letter-spacing:.07em;color:#9298a1;font-weight:600}
+.hero{
+ min-height:150px;padding:22px;margin:18px 0 16px;
+ border:1px solid #3b3d42;border-radius:22px;
+ background:linear-gradient(120deg,rgba(49,43,43,.96),rgba(30,31,35,.97) 58%,rgba(48,39,39,.96));
+ box-shadow:0 12px 30px #0005,inset 0 1px #ffffff0b;
+}
+.hero:before{content:"LEONIDA  ·  VICE CITY";color:#d8b7a4;font-size:10px;letter-spacing:.16em;margin-bottom:12px}
+.hero:after{content:none}
+.hero b{font-size:24px!important;font-weight:720;letter-spacing:-.025em;text-shadow:none}
+.hero>div{max-width:90%;color:#e0e0e3!important;text-shadow:none;line-height:1.5}
+.card{
+ background:linear-gradient(145deg,rgba(29,32,37,.97),rgba(20,22,26,.98));
+ border:1px solid #34383f;border-radius:19px;padding:17px;
+ box-shadow:0 7px 22px #0003,inset 0 1px #ffffff08;
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+h2{font-size:20px;letter-spacing:-.025em;font-weight:700;color:#f5f5f7}
+.muted{color:var(--muted);line-height:1.55}
+nav{
+ margin:0 -18px 16px;padding:10px 18px 12px;gap:7px;
+ background:#101216eF;border-top:1px solid #292d33;border-bottom:1px solid #292d33;
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+ scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+nav button{
+ min-height:38px;padding:9px 13px;border:1px solid transparent;border-radius:999px;
+ background:#202329;color:#c8cbd0;font-size:12px;font-weight:650;
+}
+nav button.active{
+ background:#eeeef0;border-color:#eeeef0;color:#17181b;box-shadow:none;
+}
+button{
+ min-height:43px;border:1px solid #41454d;border-radius:13px;
+ background:linear-gradient(180deg,#30343b,#24282e);color:#f5f5f7;
+ font-weight:650;box-shadow:none;transition:filter .15s ease,transform .15s ease;
+}
+button:active{transform:scale(.985);filter:brightness(1.12)}
+button.gold,.gold{
+ background:linear-gradient(110deg,#e9b879,#d98c87);
+ border:0;color:#1c1716;font-weight:720;box-shadow:0 4px 14px #d98c8730;
+}
+input,textarea,select{
+ background:#111419;border:1px solid #3a3e45;border-radius:13px;
+ color:#f5f5f7;padding:12px;
+}
+input:focus,textarea:focus,select:focus{outline:2px solid #a7b7bd66;border-color:#a7b7bd}
+label{color:#b8bdc4}
+.bar{height:9px;background:#30343b;border:0;border-radius:99px}
+.fill{border-radius:99px;background:linear-gradient(90deg,#d9b17e,#e58d91);box-shadow:none}
+.pill{color:#e5bd87;font-weight:700}
+.req,.mission{border-color:#30343b}
+#home>.card:first-of-type{background:linear-gradient(135deg,#25282d,#1a1d22);border-color:#3a3e45}
+#map #viewport{border:1px solid #3b4248;border-radius:18px;box-shadow:0 10px 28px #0005}
+#map #loading{background:#171a1fed;border:1px solid #454a51;box-shadow:0 5px 18px #0007}
+#map #loading b{color:#e4c09a}
+#map .pin{background:#22262c;border:1px solid #42474f;border-radius:12px}
+.notice{border-top:1px solid #30343b;padding-top:16px}
+@media(min-width:650px){main{padding-left:24px;padding-right:24px}.hero{min-height:170px;padding:26px}.card{padding:19px}}
+@media(max-width:520px){
+ main{padding-left:14px;padding-right:14px}
+ nav{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+ .hero{min-height:140px;padding:18px}.hero>div{max-width:94%}
+ .card{padding:15px}h2{font-size:19px}
+ #map #viewport{border-radius:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+\n/* Map readability: stronger road hierarchy and compact legend */\n#map #viewport{height:68vh;min-height:420px;background:#17232b}\n#map .ky-map-legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 12px;margin:9px 0 12px;border:1px solid #34383f;border-radius:13px;background:#15191f;color:#c5c9d0;font-size:11px}\n#map .ky-map-legend span{display:inline-flex;align-items:center;gap:6px}\n#map .ky-map-legend i{display:inline-block;width:18px;height:4px;border-radius:5px}\n#map .ky-legend-road{background:#f2b65d}\n#map .ky-legend-minor{background:#89979a}\n#map .ky-legend-rail{background:#d1d7df;border-top:1px dashed #d1d7df}\n#map .ky-legend-water{background:#4d9bb5}\n#map .ky-legend-poi{width:7px!important;height:7px!important;border-radius:50%!important;background:#f0bd62}\n@media(max-width:520px){#map #viewport{height:64vh;min-height:370px}}\n</style>
+<style>
+#kySoundPanel{position:relative;margin:0 0 14px;padding:13px 15px;border:1px solid #393d45;border-radius:16px;background:#171a20}
+#kySoundPanel label{display:block;margin:7px 0 4px}
+#kySoundPanel input[type=range]{margin:4px 0 0;padding:0;accent-color:#e5b875}
+#kySoundButton{white-space:nowrap}
+</style>
+<style>
+body.ky-booting>main{visibility:hidden}
+#kyStartup{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#344b69,#171c32 42%,#080b13 82%);transition:opacity .8s,transform .8s}
+#kyStartup:before{content:"";position:absolute;width:min(75vw,560px);aspect-ratio:1;border:1px solid #9bb9e344;border-radius:50%;box-shadow:0 0 90px #6a75b522,inset 0 0 90px #6a75b511;animation:kyOrbit 22s linear infinite}
+#kyStartup.ky-exit{opacity:0;transform:scale(1.04);pointer-events:none}
+.ky-start-inner{position:relative;text-align:center;width:min(100%,400px)}
+.ky-mark{font-size:clamp(38px,11vw,62px);font-weight:950;letter-spacing:.13em;text-shadow:0 0 34px #90b8ff88;animation:kyReveal 1.4s both}
+.ky-app-name{margin:12px 0 22px;font-size:12px;letter-spacing:.3em;color:#b9c9e6}
+.ky-sub{font-size:11px;letter-spacing:.2em;color:#91a1bb;margin-bottom:24px}
+.ky-options{display:grid;gap:9px;margin:0 auto 16px;max-width:320px}
+#kyStartup button{width:100%;min-height:44px;border:1px solid #52647e;border-radius:13px;background:#182338;color:#eaf1ff;font-weight:700}
+#kyStartup #kyStartupGo{min-height:52px;background:linear-gradient(110deg,#ffc36d,#ff719c);border:0;color:#17131b;font-size:15px;letter-spacing:.08em}
+.ky-rule{height:2px;width:145px;margin:0 auto 22px;background:linear-gradient(90deg,#61dce0,#ffb66c,#ff6d9d)}
+.ky-foot{margin-top:17px;font-size:10px;letter-spacing:.12em;color:#8290a8}
+#kySoundPanel .ky-music-row{border-top:1px solid #343d4a;margin-top:12px;padding-top:12px}
+#kySoundPanel input[type=range]{accent-color:#e5b875}
+@keyframes kyReveal{from{opacity:0;transform:translateY(17px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes kyOrbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#kyStartup:before,.ky-mark{animation:none}}
+
+/* KYREN361 unified Vice City app redesign · 2026 */
+:root{--bg:#090b10;--p:#171a20;--muted:#a9adb7;--line:#30343c;--gold:#e8b779;--pink:#ec829d;--cyan:#83c8cb}
+body{background:radial-gradient(ellipse at 50% -10%,#594052 0,transparent 36%),linear-gradient(180deg,#10131b,#090b10 54%);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+main{max-width:760px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.ky-app-header{display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px}
+.ky-brand{display:flex;align-items:center;gap:11px}.ky-brand-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#ff9b86,#d85a9a);font-size:23px;box-shadow:0 5px 18px #e56e8b35}
+.ky-brand strong{display:block;font-size:19px;letter-spacing:-.04em}.ky-brand small{display:block;margin-top:2px;color:#aeb3bd;font-size:9px;letter-spacing:.18em}
+#kyHeaderAccount{width:42px;height:42px;border-radius:50%;font-size:19px}
+.ky-welcome{padding:5px 2px 2px}.ky-eyebrow,.ky-hero-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;color:#e6ad9e}
+.ky-welcome h1{font-size:clamp(31px,8vw,43px);line-height:1.04;letter-spacing:-.055em;font-weight:760;margin:10px 0}
+.ky-welcome h1:after{display:none}.ky-welcome p{margin:0;color:#aeb4c0;font-size:14px;line-height:1.5}
+.hero{min-height:145px;margin:20px 0 17px;padding:19px;border-radius:21px;border:1px solid #73566b;background:radial-gradient(ellipse at 80% 5%,#f2a07888,transparent 37%),linear-gradient(145deg,#4c344b,#342d42 52%,#172b3b);box-shadow:0 13px 30px #0005}
+.hero:before{content:none}.hero:after{content:"VI";font-size:155px;right:13px;bottom:-38px;color:#fff0}.hero b{display:block;margin-top:10px;font-size:23px!important}.hero>div:last-child{max-width:85%;font-size:13px}
+nav{top:0;margin:0 -14px 16px;padding:10px 14px 12px;background:#0d1016ed;border-color:#292d35}
+nav button{min-height:38px;border-radius:999px;background:#20242b;border-color:#30343c;padding:9px 13px;font-size:12px}
+nav button.active{background:#eeeef0;color:#17181b;border-color:#eeeef0}
+#home>h2:first-child{margin-top:8px;font-size:21px}
+#home>.card{margin-top:13px}
+.card{border-radius:18px;background:linear-gradient(145deg,#1d2027,#14171c);border-color:#343941;box-shadow:0 8px 24px #0003}
+.bar{height:9px;background:#30343b}.fill{background:linear-gradient(90deg,#e7b77d,#e9859b)}
+#kyStartup{overflow:hidden;background:linear-gradient(180deg,#29213a 0%,#8d526d 28%,#ee967d 48%,#293c4b 78%,#090c12 100%)}
+#kyStartup:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#080b16aa 0%,transparent 42%,#080b12aa 100%);z-index:0}
+.ky-start-scene{position:absolute;inset:0;overflow:hidden}
+.ky-sun{position:absolute;left:50%;top:23%;transform:translateX(-50%);width:min(58vw,280px);aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#ffd29b,#f17d91);box-shadow:0 0 90px #ff9a9a88}
+.ky-skyline{position:absolute;left:0;right:0;bottom:0;height:35%;opacity:.8;background:linear-gradient(180deg,transparent 0 15%,#182333 15%);clip-path:polygon(0 42%,5% 42%,5% 18%,10% 18%,10% 48%,15% 48%,15% 0,20% 0,20% 48%,26% 48%,26% 27%,31% 27%,31% 48%,37% 48%,37% 10%,42% 10%,42% 48%,49% 48%,49% 25%,55% 25%,55% 48%,62% 48%,62% 5%,68% 5%,68% 48%,75% 48%,75% 21%,81% 21%,81% 48%,88% 48%,88% 13%,94% 13%,94% 48%,100% 48%,100% 100%,0 100%)}
+.ky-palm{position:absolute;left:-4%;top:6%;font-size:clamp(110px,34vw,230px);color:#171827aa;transform:rotate(-18deg)}
+.ky-start-inner{z-index:1;width:min(100%,410px);padding:25px 22px;text-align:center}
+.ky-start-logo{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 18px}
+.ky-start-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:17px;background:linear-gradient(145deg,#ffad85,#d85b9b);font-size:30px;box-shadow:0 8px 26px #0b0c1a55}
+.ky-mark{font-size:clamp(35px,10vw,51px);font-weight:900;letter-spacing:-.055em;text-shadow:0 3px 20px #1118;animation:none}
+.ky-app-name{margin:2px 0 0;font-size:10px;letter-spacing:.24em;color:#f1dce4}
+.ky-sub{font-size:10px;letter-spacing:.16em;color:#fff;margin:0 0 12px}
+.ky-start-copy{color:#f4e8eb;font-size:13px;line-height:1.55;margin:0 0 24px}
+.ky-rule{width:110px;margin:0 auto 20px;background:linear-gradient(90deg,#f6bd85,#f17b9c)}
+.ky-options{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+#kyStartup .ky-options button{font-size:11px;min-height:42px;background:#171b28b8;border-color:#ffffff30;backdrop-filter:blur(12px)}
+#kyStartup #kyStartupGo{display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;background:linear-gradient(110deg,#f5bd7c,#e7809b);color:#21171c;letter-spacing:.04em}
+.ky-foot{color:#eee0e5}
+@media(max-width:520px){main{padding-left:14px;padding-right:14px}.ky-welcome h1{font-size:36px}.hero{min-height:138px}.ky-start-inner{padding:20px 18px}}
+
+
+/* KYREN361 complete app-wide visual system */
+:root{--bg:#090b12;--surface:#141923;--surface2:#1a202b;--stroke:#303846;--ink:#f4f5f8;--sub:#aab2c0;--peach:#ffb77d;--rose:#ec819e;--aqua:#83d2d0}
+html{background:var(--bg);color-scheme:dark}
+body{min-height:100vh;background:radial-gradient(ellipse at 85% -5%,#5a3448 0,transparent 30%),radial-gradient(ellipse at 5% 22%,#173344 0,transparent 28%),#090b12;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;letter-spacing:0}
+main{width:100%;max-width:760px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom))}
+.ky-app-header{position:relative;margin:0 -16px 20px;padding:7px 16px 13px;border-bottom:1px solid #ffffff12}
+.ky-brand strong{font-size:18px;letter-spacing:-.04em}.ky-brand small{font-size:9px;letter-spacing:.16em;color:#9da8b7}
+.ky-brand-icon{width:40px;height:40px;border-radius:13px}
+#kyHeaderAccount{width:42px;height:42px;border-radius:50%;background:#1b222d;border:1px solid #394251;color:#f5f6f8}
+.ky-welcome{padding:0 2px 3px}.ky-eyebrow{font-size:9px;letter-spacing:.2em;color:#f0a98e}
+.ky-welcome h1{font-size:clamp(31px,8vw,42px);line-height:1.04;letter-spacing:-.055em;font-weight:780;margin:9px 0}
+.ky-welcome p{font-size:13px;line-height:1.55;color:#aeb6c3;max-width:440px}
+.hero{min-height:140px;padding:19px 18px;margin:17px 0 17px;border-radius:21px;border:1px solid #8a5a70;background:radial-gradient(ellipse at 82% 0,#e9a07970,transparent 38%),linear-gradient(135deg,#493349,#342e43 53%,#182c3a);box-shadow:0 14px 32px #0005}
+.hero:before{content:"KYREN361  /  LEONIDA";font-size:9px;letter-spacing:.2em;color:#f7c5ad;margin-bottom:12px}
+.hero:after{font-size:130px;right:13px;bottom:-28px;color:#ffffff0b}
+.hero b{display:block;font-size:22px!important;margin:0 0 5px;text-shadow:none}
+.hero>div{max-width:83%;font-size:12px;line-height:1.5;color:#e8e4eb;text-shadow:none}
+nav{position:sticky;top:0;z-index:20;margin:0 -16px 18px;padding:10px 16px;background:#0b0e16ed;border-top:1px solid #ffffff0b;border-bottom:1px solid #303541;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);gap:7px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;min-height:37px;padding:8px 13px;border-radius:999px;background:#1a2029;border:1px solid #303744;color:#c3cad4;font-size:11px;font-weight:700;letter-spacing:0}
+nav button.active{background:#f0eff0;border-color:#f0eff0;color:#17191e;box-shadow:none}
+h1,h2,h3{letter-spacing:-.025em}h2{font-size:20px;font-weight:760;margin:20px 0 10px;color:#f5f6f8}
+h3{font-size:16px;font-weight:720}
+.tag{background:#19232e;border:1px solid #384451;color:#d4dce4;box-shadow:none;font-size:9px;letter-spacing:.14em}
+.muted{color:var(--sub);font-size:13px;line-height:1.55}
+.card{margin:11px 0;padding:16px;border:1px solid var(--stroke);border-radius:18px;background:linear-gradient(145deg,#1a202a,#131821);box-shadow:0 7px 22px #0003}
+.card h2:first-child,.card h3:first-child{margin-top:0}
+button{min-height:42px;padding:10px 14px;border:1px solid #3b4350;border-radius:13px;background:linear-gradient(145deg,#242b36,#1a2029);color:#f3f4f6;font-size:13px;font-weight:680;box-shadow:none}
+button.gold,.gold{background:linear-gradient(110deg,var(--peach),var(--rose));border:0;color:#21191d;font-weight:800;box-shadow:0 5px 16px #e9879230}
+button:active{transform:scale(.98)}
+.btnrow{gap:8px}.btnrow button{min-width:0}
+input,textarea,select{width:100%;min-height:43px;padding:11px 12px;margin:6px 0 13px;border:1px solid #394352;border-radius:12px;background:#0d121a;color:#f3f5f8;font:inherit;font-size:14px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #83d2d055;border-color:var(--aqua)}
+label{display:block;margin:7px 0 2px;color:#b8c0cc;font-size:12px;font-weight:600}
+.bar{height:9px;border:0;border-radius:99px;background:#303744}.fill{border-radius:99px;background:linear-gradient(90deg,#e9b77d,#eb819e)}
+.req,.mission{padding:12px 0;border-color:#2b323e}
+.req input[type=checkbox]{width:19px;height:19px;accent-color:var(--rose)}
+.pill{color:#f2b58e;font-size:11px;font-weight:750}
+.notice{border-top:1px solid #2c333e;color:#929baa}
+#map #viewport{border-radius:18px;border:1px solid #42606a;box-shadow:0 8px 24px #0004}
+#map .pin{border-radius:12px;background:#1a2430;border-color:#354554}
+#kyAuthCard{border-radius:22px;background:#151d29;border-color:#3a4656;box-shadow:0 25px 80px #000b}
+#kyAuthCard input{min-height:48px}
+#kyAuthButton{background:#202631;border:1px solid #3b4655;color:#f4f5f8}
+section[id]:not(#kyStartup):not(#kySoundPanel){scroll-margin-top:70px}
+@media(max-width:520px){main{padding-left:14px;padding-right:14px}.ky-app-header{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.hero{min-height:132px;padding:17px}.card{padding:14px;border-radius:16px}nav{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}nav button{font-size:11px;padding:8px 12px}.btnrow button{flex:1 1 calc(50% - 5px)}}
+
+
+/* Screenshot-led KYREN361 mobile app layout */
+body{background:#090a0d;color:#f6f6f7}
+main{max-width:520px;padding:calc(8px + env(safe-area-inset-top)) 12px calc(105px + env(safe-area-inset-bottom))}
+.ky-app-header{margin:0 -12px 0;padding:10px 16px 13px;background:#0b0c10}
+.ky-brand{gap:9px}.ky-brand-icon{width:37px;height:37px;border-radius:12px}
+.ky-welcome{position:relative;overflow:hidden;margin:0 -12px;padding:20px 17px 18px;min-height:145px;background:linear-gradient(180deg,#302137 0%,#a65c72 45%,#e58b79 70%,#1a2631 100%)}
+.ky-welcome:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090a0d20,#090a0d88),radial-gradient(ellipse at 80% 75%,#f8b18b88,transparent 35%)}
+.ky-welcome:after{content:"";position:absolute;left:-20px;top:-35px;width:170px;height:190px;background:linear-gradient(115deg,transparent 30%,#10151d 31% 34%,transparent 35%),linear-gradient(70deg,transparent 44%,#10151d 45% 48%,transparent 49%);opacity:.6}
+.ky-welcome>*{position:relative;z-index:1}.ky-welcome .ky-eyebrow{color:#fff;font-size:10px}.ky-welcome h1{font-size:29px;line-height:1.08;letter-spacing:-.04em;margin:28px 0 0;text-shadow:0 2px 8px #0007}.ky-welcome p{display:none}
+.hero.ky-home-banner{display:none}
+.ky-progress-card{display:flex;align-items:center;gap:13px;margin:14px 0;padding:14px;border:1px solid #343943;border-radius:17px;background:#1a1d23}
+.ky-progress-card .ky-ring{width:72px;height:72px;flex:0 0 72px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f06f9a 0deg,#ffb37c 220deg,#303641 220deg);position:relative}
+.ky-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#1a1d23}.ky-ring span{position:relative;font-size:18px;font-weight:800}
+.ky-progress-card b{font-size:14px}.ky-progress-card p{font-size:10px;margin:4px 0}.ky-progress-card #counts{font-size:10px;color:#9da6b2}.ky-chevron{margin-left:auto;font-size:27px;color:#cbd0d7}
+.ky-quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 20px}
+.ky-quick-grid button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:94px;padding:12px 5px;background:#1a1d23;border:1px solid #343943;border-radius:15px}
+.ky-quick-grid button span{font-size:25px;color:#80dce0}.ky-quick-grid button:nth-child(2) span{color:#f17ca5}.ky-quick-grid button:nth-child(3) span{color:#f5c46e}
+.ky-quick-grid b{font-size:12px}.ky-quick-grid small{font-size:10px;color:#aab1bc}
+.ky-section-heading{display:flex;justify-content:space-between;align-items:center}.ky-section-heading h2{margin:8px 0 6px;font-size:16px}.ky-section-heading button{border:0;background:none;color:#f18ba8;font-size:11px;min-height:30px}
+#home>h2:first-child{display:none}#home>.row{display:none}#home>#overallbar{display:none}#home>p.muted:first-of-type{display:none}
+#home>.card{background:#1a1d23;border:1px solid #343943;border-radius:15px;padding:13px}
+#home .card h2{font-size:14px}
+.ky-bottom-nav{position:fixed;z-index:50;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(490px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:7px 8px 6px;border:1px solid #353942;border-radius:20px;background:#17191feF;box-shadow:0 10px 35px #0009;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.ky-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px;border:0;background:transparent;color:#aeb5bf;border-radius:12px}
+.ky-bottom-nav button span{font-size:20px;line-height:1}.ky-bottom-nav button small{font-size:9px;font-weight:600}.ky-bottom-nav button.active{background:transparent;color:#f17d9f;box-shadow:none}
+.ky-bottom-nav button.active span{color:#f17d9f}
+#profile{padding:10px 0 25px}.ky-profile-hero{text-align:center;padding:22px 10px 18px;background:linear-gradient(180deg,#282037,#11141b);border:1px solid #303846;border-radius:20px}
+.ky-avatar{width:88px;height:88px;margin:0 auto 10px;display:grid;place-items:center;border:4px solid #e77fa1;border-radius:50%;background:linear-gradient(145deg,#ee9a83,#633d68);font-size:38px;font-weight:900}
+.ky-profile-hero h2{margin:5px 0;font-size:20px}.ky-profile-hero p{margin:4px;color:#aeb6c1;font-size:12px}.ky-premium{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:99px;background:#43352a;color:#f5c47c;font-size:10px}
+.ky-profile-menu{padding:5px 13px}.ky-profile-menu button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 2px;border:0;border-bottom:1px solid #303641;border-radius:0;background:transparent;text-align:left}
+.ky-profile-menu button:last-child{border-bottom:0}.ky-profile-menu button>span{width:25px;font-size:19px;color:#cbd2dc}.ky-profile-menu button div{flex:1}.ky-profile-menu b,.ky-profile-menu small{display:block}.ky-profile-menu b{font-size:12px}.ky-profile-menu small{margin-top:3px;color:#929ba8;font-size:10px}.ky-profile-menu i{font-style:normal;font-size:22px;color:#b9c0ca}
+.ky-logout{width:100%;margin:12px 0;background:#1c1e24;color:#f17b98;border-color:#343943}
+.ky-profile-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.ky-profile-tools button{font-size:10px;min-height:34px;padding:7px 10px}
+#map h2{font-size:19px}#map #viewport{height:58vh;min-height:340px}
+#story h2{font-size:19px}
+@media(min-width:700px){main{max-width:520px}.ky-bottom-nav{bottom:15px}}
+
+
+/* Exact reference-inspired four-screen KYREN361 experience */
+:root{--ky-bg:#090a0e;--ky-card:#1c1f25;--ky-border:#343840;--ky-muted:#aab0ba;--ky-pink:#ed729b;--ky-peach:#ffb27b;--ky-aqua:#78dadd}
+body{background:#090a0e;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
+main{width:100%;max-width:480px;padding:0 12px calc(105px + env(safe-area-inset-bottom));margin:0 auto}
+.ky-app-header{height:56px;margin:0 -12px;padding:8px 16px;background:#0d0e13;border-bottom:1px solid #252831}
+.ky-brand-icon{width:37px;height:37px;border-radius:12px}.ky-brand strong{font-style:italic;font-size:17px}.ky-brand small{font-size:8px}
+.ky-welcome{display:none}.hero{display:none}
+.ky-screen-hero{height:175px;margin:0 -12px;position:relative;overflow:hidden;background:linear-gradient(180deg,#302137 0%,#8d4e68 35%,#f28a7d 68%,#18313c 100%)}
+.ky-screen-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090b10a8,transparent 58%),linear-gradient(0deg,#10151dcc,transparent 70%)}
+.ky-screen-hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 70%,#ffc39a77,transparent 40%)}
+.ky-welcome-copy{position:absolute;z-index:2;left:17px;bottom:18px}.ky-welcome-copy span{font-size:12px}.ky-welcome-copy h1{font-size:27px;margin:2px 0;letter-spacing:-.04em}
+.ky-progress-card{display:flex;align-items:center;gap:12px;margin:12px 0;padding:13px;border-radius:16px;background:#1c1f25;border:1px solid #343840}
+.ky-ring{width:70px;height:70px;flex:0 0 70px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#ee729d 0deg,#ffb37c 220deg,#363b44 220deg)}
+.ky-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#1c1f25}.ky-ring span{position:relative;font-size:17px;font-weight:800}
+.ky-progress-copy{flex:1;min-width:0}.ky-progress-copy b{font-size:13px}.ky-progress-copy small,.ky-progress-copy #counts{display:block;color:#aab0ba;font-size:10px;line-height:1.45;margin-top:3px}
+.ky-arrow{border:0;background:transparent;font-size:25px;padding:4px;color:#e5e8ed;min-width:26px}
+.ky-quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 17px}
+.ky-quick-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:91px;border-radius:14px;background:#1c1f25;border:1px solid #343840;padding:8px 4px}
+.ky-quick-grid .qicon{font-size:25px;line-height:1.1}.qicon.aqua{color:#70dce0}.qicon.pink{color:#f077a0}.qicon.gold{color:#f6c76c}
+.ky-quick-grid b{font-size:11px}.ky-quick-grid small{font-size:9px;color:#aab0ba}
+.ky-panel-heading{display:flex;align-items:center;justify-content:space-between;margin:12px 2px 7px}.ky-panel-heading h2{font-size:15px;margin:0}.ky-panel-heading button{border:0;background:transparent;color:#e985a5;font-size:10px;min-height:26px}
+.ky-mission-progress,.ky-achievement-preview{margin:0 0 12px;padding:12px 13px;border-radius:14px;background:#1c1f25;border:1px solid #343840}
+.ky-line-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px}.ky-small-row{margin-top:9px;color:#9da5b0;font-size:10px}
+.bar{height:7px;border-radius:99px;background:#363b44;margin-top:7px}.fill{border-radius:99px;background:linear-gradient(90deg,#ed719b,#ffb37b)}
+.ky-achievement-preview{display:flex;align-items:center;gap:10px}.ky-ach-icon{font-size:23px}.ky-achievement-preview div:nth-child(2){flex:1}.ky-achievement-preview small{display:block;color:#aab0ba;font-size:10px;margin-top:3px}
+.ky-thumb-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0 16px}.ky-thumb-row div{height:55px;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:10px;background:linear-gradient(145deg,#58364d,#1b2634);font-size:19px}.ky-thumb-row small{font-size:8px;color:#eee;margin-top:2px}
+.ky-system-card{border-radius:14px;background:#171a20;border:1px solid #303640;padding:12px}.ky-system-card p{font-size:10px}
+.ky-bottom-nav{position:fixed;z-index:60;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(456px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:7px 8px 6px;border:1px solid #353943;border-radius:18px;background:#17191ff2;box-shadow:0 10px 32px #000b;backdrop-filter:blur(20px)}
+.ky-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:45px;padding:3px;border:0;background:transparent;color:#aeb5bf;border-radius:10px}.ky-bottom-nav button span{font-size:19px}.ky-bottom-nav button small{font-size:9px}.ky-bottom-nav button.active{color:#f17d9f;background:transparent}
+.ky-story-tabs,.ky-map-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0 13px}.ky-story-tabs button,.ky-map-tabs button{min-height:31px;padding:5px;border-radius:99px;background:#262a31;border:1px solid #343943;font-size:9px;color:#c5cad1}.ky-story-tabs button.active,.ky-map-tabs button.active{background:linear-gradient(100deg,#ef779e,#ffb47c);color:#17171b;border:0}
+.ky-story-summary{padding:13px;border-radius:14px;background:#1c1f25;border:1px solid #343840}.ky-story-summary small{display:block;margin-top:7px;color:#aab0ba;font-size:10px}
+#story>h2{font-size:16px;margin:17px 2px 8px}
+.ky-live-pill{font-size:9px;color:#f0a3b6;letter-spacing:.12em}
+.ky-map-heading{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 0}.ky-map-heading span{font-size:9px;letter-spacing:.15em;color:#eaa0ad}.ky-map-heading h2{font-size:22px;margin:3px 0}.ky-map-heading button{border-radius:50%;width:36px;height:36px}
+#map>p.ky-map-description{font-size:10px;margin:0 2px 8px}
+#viewport{height:calc(100svh - 260px)!important;min-height:390px!important;border-radius:15px!important;border:1px solid #36444c!important;background:#12313c!important}
+.ky-map-float{display:flex;justify-content:flex-end;gap:7px;margin-top:8px}.ky-map-float button{min-width:36px;min-height:36px;padding:5px;border-radius:11px}.ky-map-float #load{padding:5px 13px}
+.ky-map-controls{display:none!important}
+#map>.card{padding:12px;border-radius:14px}
+.ky-profile-cover{margin:8px 0 14px;padding:26px 12px 18px;text-align:center;border-radius:19px;background:linear-gradient(180deg,#31243a,#1a1e2a 68%,#11151b);border:1px solid #363943}
+.ky-profile-avatar{width:82px;height:82px;margin:0 auto 10px;display:grid;place-items:center;border:3px solid #ed7da3;border-radius:50%;background:linear-gradient(140deg,#ed9a83,#67415f);font-size:36px;font-weight:800}
+.ky-profile-cover h2{font-size:19px;margin:5px 0}.ky-profile-cover p{font-size:10px;color:#aeb4c0;margin:3px}.ky-premium{display:inline-block;margin-top:9px;padding:5px 12px;border-radius:20px;background:#493a2b;color:#f5c57b;font-size:9px}
+.ky-profile-menu{padding:4px 13px;border-radius:15px;background:#1c1f25;border:1px solid #343840}
+.ky-profile-menu button{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:8px 2px;border:0;border-bottom:1px solid #303640;border-radius:0;background:transparent;text-align:left}.ky-profile-menu button:last-child{border-bottom:0}
+.ky-profile-menu button>span{width:23px;font-size:17px;color:#d0d5de}.ky-profile-menu button div{flex:1}.ky-profile-menu b,.ky-profile-menu small{display:block}.ky-profile-menu b{font-size:11px}.ky-profile-menu small{margin-top:3px;color:#939ca8;font-size:9px}.ky-profile-menu i{font-style:normal;font-size:20px;color:#bbc1ca}
+.ky-logout{width:100%;margin:12px 0;border-radius:13px;background:#1c1f25;color:#ed7897;border-color:#343840}
+.ky-profile-tools{display:flex;flex-wrap:wrap;gap:6px}.ky-profile-tools button{font-size:9px;min-height:31px;padding:6px 9px}
+.card{background:#1c1f25;border:1px solid #343840;border-radius:14px;box-shadow:none}
+button{border-radius:11px}
+input,select,textarea{background:#11151b;border-color:#343b46;border-radius:11px;color:#f4f5f7}
+#kyStartup{background:linear-gradient(180deg,#292139 0%,#9a526e 35%,#f08b7d 60%,#0a1119 100%)}
+#kyStartup .ky-start-inner{max-width:380px}
+@media(min-width:700px){main{max-width:480px}.ky-bottom-nav{bottom:12px}}
+
+
+/* Critical mobile layout correction: bottom navigation must stay fixed and compact */
+nav.ky-bottom-nav{position:fixed!important;top:auto!important;bottom:calc(6px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(456px,calc(100% - 24px))!important;max-width:456px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;flex-direction:initial!important;flex-wrap:nowrap!important;overflow:visible!important;margin:0!important;padding:7px 8px 6px!important;gap:0!important}
+nav.ky-bottom-nav>button{display:flex!important;flex:initial!important;min-width:0!important;width:100%!important;min-height:45px!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;white-space:normal!important;padding:3px!important;border:0!important;background:transparent!important;font-size:inherit!important}
+nav.ky-bottom-nav>button small{display:block!important}
+#kyAuthButton{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;width:auto!important;margin:0 0 0 8px!important;padding:8px 13px!important;border-radius:999px!important;white-space:nowrap!important;font-size:12px!important}
+.ky-app-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+.ky-header-actions{display:flex;align-items:center;gap:7px}
+@media(max-width:520px){main{padding-top:calc(8px + env(safe-area-inset-top))!important}nav.ky-bottom-nav{bottom:calc(6px + env(safe-area-inset-bottom))!important}}
+
+
+/* Compact fixed mobile navigation */
+body nav.ky-bottom-nav{position:fixed!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center!important;justify-content:stretch!important;gap:0!important;height:66px!important;min-height:66px!important;max-height:66px!important;top:auto!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:calc(100% - 24px)!important;max-width:456px!important;margin:0!important;padding:5px 8px!important;overflow:hidden!important;box-sizing:border-box!important;flex-wrap:nowrap!important}
+body nav.ky-bottom-nav>button{position:static!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;height:54px!important;min-height:54px!important;max-height:54px!important;margin:0!important;padding:2px!important;transform:none!important}
+body nav.ky-bottom-nav>button span,body nav.ky-bottom-nav>button small{display:block!important;line-height:1.2!important}
+#kyAuthButton,#kySoundButton{position:static!important;display:inline-flex!important;width:auto!important;height:38px!important;min-height:38px!important;max-height:38px!important;align-items:center!important;justify-content:center!important;margin:0 0 0 6px!important;padding:7px 11px!important;white-space:nowrap!important;flex:none!important}
+
+/* Startauswahl und Gastmodus – deutsche, klare Einstiegsebene */
+.ky-start-actions{display:grid;gap:9px;max-width:330px;margin:12px auto 0}
+#kyStartup .ky-start-actions button{width:100%;min-height:49px;border-radius:14px;font-size:13px;letter-spacing:0}
+#kyStartup #kyStartupLogin{background:#171b28cc;border:1px solid #ffffff50;color:#fff}
+#kyStartup #kyStartupGo{background:linear-gradient(110deg,#f5bd7c,#e7809b);color:#21171c}
+.ky-guest-note{max-width:330px;margin:11px auto 0;color:#f0e2e8;font-size:10px;line-height:1.45}
+.ky-guest-only-note{display:none}
+body.ky-guest [data-tab="custom"],body.ky-guest [data-tab="backup"]{opacity:.55}
+body.ky-guest .ky-profile-menu [data-tab="custom"],body.ky-guest .ky-profile-menu [data-tab="backup"]{position:relative}
+body.ky-guest .ky-profile-menu [data-tab="custom"]:after,body.ky-guest .ky-profile-menu [data-tab="backup"]:after{content:"🔒 Konto erforderlich";font-size:9px;color:#e8b779;margin-left:auto}
+
+/* Final layout cleanup: one dashboard source, reference-led mobile hierarchy */
+body{background:#090a0e!important;color:#f5f5f7!important}
+main{width:100%!important;max-width:480px!important;margin:0 auto!important;padding:0 12px calc(112px + env(safe-area-inset-bottom))!important}
+.ky-app-header{height:58px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 -12px 0!important;padding:8px 15px!important;background:#0d0e13!important;border-bottom:1px solid #252831!important}
+.ky-brand{display:flex!important;align-items:center!important;gap:9px!important}
+.ky-brand-icon{width:38px!important;height:38px!important;border-radius:12px!important}
+.ky-brand strong{font-size:18px!important;font-style:italic!important;letter-spacing:-.04em!important}
+.ky-brand small{font-size:8px!important;letter-spacing:.16em!important}
+#kyHeaderAccount{width:40px!important;height:40px!important;min-height:40px!important;border-radius:50%!important}
+#kySoundButton{min-height:38px!important;height:38px!important;padding:6px 11px!important;font-size:11px!important}
+#home{padding:0 0 22px!important}
+#home .ky-screen-hero{height:178px!important;margin:0 -12px 14px!important;border-radius:0 0 18px 18px!important}
+#home .ky-progress-card{display:flex!important;align-items:center!important;gap:13px!important;margin:12px 0!important;padding:14px!important;border-radius:16px!important;background:#1a1d23!important;border:1px solid #343943!important}
+#home .ky-quick-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:12px 0!important}
+#home .ky-quick-grid>button{min-width:0!important;min-height:92px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:9px 5px!important;background:#1a1d23!important;border:1px solid #343943!important;border-radius:14px!important}
+#home .ky-quick-grid>button b{font-size:12px!important}
+#home .ky-quick-grid>button small{font-size:9px!important;color:#aab0ba!important}
+#home .ky-panel-heading,#home .ky-section-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:17px 2px 8px!important}
+#home .ky-panel-heading h2,#home .ky-section-heading h2{font-size:15px!important;margin:0!important}
+#home .ky-panel-heading button,#home .ky-section-heading button{min-height:30px!important;padding:5px 8px!important;font-size:10px!important}
+#home>.card{margin:9px 0!important}
+.ky-bottom-nav{position:fixed!important;z-index:100!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(456px,calc(100% - 24px))!important;height:64px!important;min-height:64px!important;max-height:64px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;padding:5px 8px!important;overflow:hidden!important;background:#17191ff2!important;border:1px solid #353943!important;border-radius:18px!important;box-shadow:0 10px 32px #000b!important;backdrop-filter:blur(20px)!important}
+.ky-bottom-nav>button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;height:52px!important;min-height:52px!important;max-height:52px!important;padding:3px!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#aeb5bf!important}
+.ky-bottom-nav>button span{font-size:19px!important;line-height:1!important}
+.ky-bottom-nav>button small{font-size:9px!important;line-height:1.2!important}
+.ky-bottom-nav>button.active{color:#f17d9f!important;background:transparent!important}
+#kySoundPanel{position:fixed!important;z-index:90!important;right:12px!important;top:68px!important;width:min(330px,calc(100% - 24px))!important;margin:0!important;box-shadow:0 16px 40px #000b!important}
+#map #viewport{height:58vh!important;min-height:330px!important;max-height:620px!important}
+@media(min-width:700px){main{max-width:480px!important}.ky-bottom-nav{bottom:12px!important}}
+@media(max-width:520px){main{padding-left:12px!important;padding-right:12px!important}.ky-bottom-nav{width:calc(100% - 24px)!important}}
+
+/* Reference composition v6: premium GTA companion, four clear app areas */
+:root{--ky-bg:#0b0c11;--ky-card:#1b1e25;--ky-stroke:#343943;--ky-pink:#ed7d9f;--ky-aqua:#83d9dc;--ky-gold:#f1bd7b}
+html,body{background:#090a0f!important;color:#f5f5f7!important}
+main{max-width:480px!important;width:100%!important;padding:0 14px calc(104px + env(safe-area-inset-bottom))!important}
+.ky-app-header{position:sticky!important;top:0!important;z-index:50!important;height:62px!important;margin:0 -14px 0!important;padding:8px 16px!important;background:#0c0d12ed!important;border-bottom:1px solid #252832!important;backdrop-filter:blur(18px)!important}
+.ky-brand-icon{width:39px!important;height:39px!important;border-radius:12px!important;background:linear-gradient(145deg,#f7b67e,#e96c9b)!important;display:grid!important;place-items:center!important}
+.ky-brand strong{font-size:20px!important;font-weight:900!important;font-style:italic!important;letter-spacing:-.045em!important}
+.ky-brand small{font-size:8px!important;letter-spacing:.18em!important;color:#b8bbc4!important}
+#kyHeaderAccount{width:40px!important;height:40px!important;border-radius:50%!important;background:#20232b!important;border:1px solid #414650!important}
+#kySoundButton{height:36px!important;min-height:36px!important;padding:5px 10px!important;font-size:10px!important;background:#20232b!important;border:1px solid #414650!important}
+.ky-bottom-nav{position:fixed!important;z-index:200!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(456px,calc(100% - 24px))!important;height:68px!important;min-height:68px!important;max-height:68px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center!important;gap:0!important;padding:5px 7px!important;background:#17191ff2!important;border:1px solid #3a3e48!important;border-radius:20px!important;box-shadow:0 12px 35px #000b!important;backdrop-filter:blur(22px)!important}
+.ky-bottom-nav>button{width:100%!important;height:56px!important;min-height:56px!important;max-height:56px!important;margin:0!important;padding:3px 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;border:0!important;border-radius:13px!important;background:transparent!important;color:#aeb3be!important}
+.ky-bottom-nav>button span{font-size:20px!important;line-height:1!important}
+.ky-bottom-nav>button small{font-size:10px!important;line-height:1.15!important}
+.ky-bottom-nav>button.active{color:#f18bab!important;background:#ed7d9f12!important}
+#home{padding-top:0!important}
+.ky-screen-hero{height:190px!important;margin:0 -14px 14px!important;border-radius:0 0 20px 20px!important;background:linear-gradient(180deg,#302039 0%,#8d526e 35%,#f28a7d 69%,#173440 100%)!important}
+.ky-screen-hero:before{background:linear-gradient(90deg,#090b10a8,transparent 70%),linear-gradient(0deg,#10151dcc,transparent 75%)!important}
+.ky-welcome-copy{left:18px!important;bottom:17px!important}
+.ky-welcome-copy span{font-size:11px!important;letter-spacing:.13em!important;color:#f6dce5!important}
+.ky-welcome-copy h1{font-size:28px!important;margin:3px 0!important}
+.ky-progress-card{min-height:108px!important;padding:14px!important;gap:13px!important;border-radius:17px!important;background:linear-gradient(145deg,#20232b,#17191f)!important;border:1px solid #363b45!important}
+.ky-ring{width:72px!important;height:72px!important;flex-basis:72px!important}
+.ky-progress-copy b{font-size:13px!important}.ky-progress-copy small,.ky-progress-copy #counts{font-size:10px!important}
+.ky-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:12px 0 16px!important}
+.ky-quick-grid button{min-height:94px!important;padding:10px 5px!important;border-radius:15px!important;background:linear-gradient(145deg,#20232b,#17191f)!important;border:1px solid #343943!important}
+.ky-quick-grid .qicon{font-size:24px!important}
+.ky-quick-grid button b{font-size:11px!important}.ky-quick-grid button small{font-size:9px!important}
+.ky-panel-heading{margin:17px 2px 8px!important}.ky-panel-heading h2{font-size:15px!important;margin:0!important}
+.ky-mission-progress,.ky-achievement-preview,.ky-system-card{border-radius:16px!important;background:#1a1d23!important;border:1px solid #343943!important}
+.ky-thumb-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+.ky-thumb-row>div{min-height:65px!important;border-radius:12px!important;background:#20232b!important;border:1px solid #343943!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;font-size:20px!important}
+.ky-thumb-row small{font-size:9px!important;color:#c5c8cf!important}
+#story .ky-panel-heading h2,#story>h2,#profile h2{font-size:18px!important}
+.ky-story-tabs button,.ky-map-tabs button{font-size:9px!important;min-height:34px!important}
+.ky-story-summary{border-radius:16px!important}
+.ky-profile-cover{margin:10px 0 14px!important;padding:27px 14px 19px!important;border-radius:20px!important;background:linear-gradient(180deg,#34243d,#1b1d27 70%,#15171d)!important}
+.ky-profile-avatar{width:84px!important;height:84px!important}
+.ky-profile-menu{border-radius:16px!important;padding:5px 14px!important}
+.ky-profile-menu button{min-height:59px!important}
+.ky-profile-menu b{font-size:12px!important}.ky-profile-menu small{font-size:10px!important}
+#map .ky-map-heading{padding-top:12px!important}
+#map .ky-map-heading h2{font-size:22px!important}
+#viewport{height:58svh!important;min-height:340px!important;max-height:620px!important;border-radius:18px!important}
+.ky-map-float{position:sticky!important;bottom:86px!important;z-index:10!important;justify-content:flex-end!important}
+#kySoundPanel{position:fixed!important;z-index:300!important;top:70px!important;right:12px!important;width:min(330px,calc(100% - 24px))!important}
+@media(min-width:700px){main{max-width:480px!important}.ky-bottom-nav{bottom:12px!important}}
+
+/* Safe-area and compact mobile header/navigation; keep content clear of browser chrome */
+html{min-height:100%;background:#090a0f}body{min-height:100svh;padding-top:env(safe-area-inset-top)}main{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}.ky-app-header{padding-top:calc(8px + env(safe-area-inset-top))!important;height:calc(62px + env(safe-area-inset-top))!important}.ky-bottom-nav{bottom:calc(12px + env(safe-area-inset-bottom))!important}.ky-screen-hero{background-image:linear-gradient(180deg,#1b1b2b55,#17192399),url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85')!important;background-size:cover!important;background-position:center 55%!important}.ky-screen-hero:before{background:linear-gradient(90deg,#090b10bb,transparent 90%),linear-gradient(0deg,#10151ddd,transparent 80%)!important}#kyStartup{padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))!important}
+</style>
+<style id="ky-map-legend-fix">
+#map .ky-map-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;margin:9px 0 12px;border:1px solid #34383f;border-radius:13px;background:#15191f;color:#c5c9d0;font-size:11px;line-height:1.5}
+#map .ky-map-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#map .ky-map-legend i{display:inline-block;flex:0 0 18px;width:18px;height:4px;border-radius:5px}
+#map .ky-map-legend .ky-legend-road{background:#f2b65d}
+#map .ky-map-legend .ky-legend-minor{background:#89979a}
+#map .ky-map-legend .ky-legend-rail{background:#d1d7df;border-top:1px dashed #d1d7df}
+#map .ky-map-legend .ky-legend-water{background:#4d9bb5}
+#map .ky-map-legend .ky-legend-poi{flex-basis:7px;width:7px;height:7px;border-radius:50%;background:#f0bd62}
+</style>
+<style id="ky-map-polish-v62">
+#map .ky-map-legend{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:9px 16px!important;padding:12px 14px!important;margin:10px 0 14px!important;border:1px solid #3b5964!important;border-radius:14px!important;background:linear-gradient(135deg,#171d24,#10171d)!important;color:#d0d7dc!important;font-size:12px!important;line-height:1.45!important}
+#map .ky-map-legend span{display:inline-flex!important;align-items:center!important;gap:7px!important;white-space:nowrap!important}
+#map .ky-map-legend i{display:inline-block!important;flex:0 0 19px!important;width:19px!important;height:4px!important;border-radius:5px!important}
+#map .ky-map-legend .ky-legend-road{background:#f2b65d!important}
+#map .ky-map-legend .ky-legend-minor{background:#89979a!important}
+#map .ky-map-legend .ky-legend-rail{height:3px!important;background:repeating-linear-gradient(90deg,#d1d7df 0 5px,transparent 5px 8px)!important}
+#map .ky-map-legend .ky-legend-water{height:5px!important;background:#4d9bb5!important}
+#map .ky-map-legend .ky-legend-poi{flex:0 0 8px!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#f0bd62!important}
+#map .ky-map-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#map .ky-map-tabs button{flex:1 1 auto;min-height:38px;padding:8px 12px;border:1px solid #34434c;border-radius:12px;background:#171d24;color:#cbd2d8;font-size:12px}
+#map .ky-map-tabs button.active{border-color:#e879a8;background:#33212c;color:#ffd2e2}
+#map #viewport{box-shadow:0 14px 36px #0005}
+@media(max-width:520px){#map .ky-map-legend{gap:8px 12px!important;font-size:11px!important}#map .ky-map-tabs button{flex:1 1 calc(50% - 8px)}}
+</style></head><body class="ky-booting"><section id="kyStartup" aria-label="KYREN361 Startbildschirm">
+ <div class="ky-start-scene" aria-hidden="true"><span class="ky-palm">♣</span><span class="ky-sun"></span><span class="ky-skyline"></span></div>
+ <div class="ky-start-inner"><div class="ky-start-logo"><span class="ky-start-icon">🌴</span><div><div class="ky-mark">KYREN361</div><div class="ky-app-name">GTA VI COMPANION</div></div></div><div class="ky-rule"></div><div class="ky-sub">DEIN ABENTEUER IN LEONIDA</div><p class="ky-start-copy">Erkunde Leonida. Verfolge deinen Fortschritt.<br>Dein persönlicher Begleiter für GTA VI.</p><div class="ky-options"><button type="button" id="kyStartupSound">♪ Soundeffekte: AN</button><button type="button" id="kyStartupMusic">♫ Hintergrundmusik: AN</button></div><div class="ky-start-actions"><button type="button" id="kyStartupLogin">Anmelden / Konto erstellen</button><button type="button" id="kyStartupGo">Als Gast fortfahren <span>→</span></button></div><p class="ky-guest-note">Als Gast kannst du die öffentlichen Funktionen nutzen. Persönliche Bereiche benötigen ein Konto.</p><div class="ky-foot">DEIN PERSÖNLICHER BEGLEITER · KYREN361</div></div>
+</section><main>
+<header class="ky-app-header"><div class="ky-brand"><span class="ky-brand-icon">🌴</span><div><strong>KYREN361</strong><small>GTA VI COMPANION</small></div></div><button type="button" id="kyHeaderAccount" aria-label="Profil">♙</button></header>
+<nav class="ky-bottom-nav" aria-label="Hauptnavigation"><button class="active" data-tab="home"><span>⌂</span><small>Start</small></button><button data-tab="map"><span>⌖</span><small>Karte</small></button><button data-tab="story"><span>☑</span><small>Missionen</small></button><button data-tab="profile"><span>♙</span><small>Profil</small></button></nav>
+<section id="kySoundPanel" class="hidden" aria-label="Soundeinstellungen">
+ <div class="row"><b>Soundeffekte</b><button type="button" id="kySoundToggle" aria-pressed="true">Sound an</button></div>
+ <label for="kySoundVolume">Soundeffekte</label><input id="kySoundVolume" type="range" min="0" max="100" value="35"><div class="ky-music-row"><div class="row"><b>Hintergrundmusik</b><button type="button" id="kyMusicToggle">Musik an</button></div><label for="kyMusicVolume">Musiklautstärke</label><input id="kyMusicVolume" type="range" min="0" max="100" value="18"></div>
+ <div class="muted">Acht dezente Effekte · Änderungen werden auf diesem Gerät gespeichert.</div>
+</section>
+<section id="home" class="ky-screen">
+<div class="ky-screen-hero"><div class="ky-welcome-copy"><span>WILLKOMMEN ZURÜCK</span><h1>Player</h1></div></div>
+<div class="ky-progress-card card"><div class="ky-ring"><span id="kyRingValue">0%</span></div><div class="ky-progress-copy"><b>Gesamtfortschritt</b><small>Geschichte, Missionen, Sammlerstücke<br>und Aktivitäten</small><span id="counts">0 / 35 Anforderungen erledigt</span></div><button class="ky-arrow" data-tab="hundred" aria-label="Fortschritt ansehen">›</button></div>
+<div class="ky-quick-grid"><button data-tab="map"><span class="qicon aqua">⌖</span><b>Karte</b><small>Leonida</small></button><button data-tab="story"><span class="qicon pink">◎</span><b>Missionen</b><small>Weiter</small></button><button data-tab="ach"><span class="qicon gold">☆</span><b>Erfolge</b><small id="homeAchCount">0 / 55</small></button></div>
+<div class="ky-panel-heading"><h2>Erfasste Missionen</h2><button data-tab="story">Alle anzeigen ›</button></div>
+<div class="card ky-mission-progress"><div class="ky-line-row"><span>◉　Abgeschlossene Einträge</span><b id="homeAchPct">0 / 0</b></div><div class="bar"><div class="fill" id="homeAchBar"></div></div><div class="ky-line-row ky-small-row"><span>Geschichte und 100-%-Checkliste</span><b id="overall">0 %</b></div><div class="bar"><div class="fill" id="overallbar"></div></div></div>
+<div class="ky-panel-heading"><h2>Erfolge</h2><button data-tab="ach">›</button></div>
+<div class="card ky-achievement-preview"><div class="ky-ach-icon">🏆</div><div><b>Xbox Erfolge</b><small id="homeG">0 / 1.000 G</small></div><button class="ky-arrow" data-tab="ach">›</button></div>
+<div class="ky-thumb-row"><div>🌴<small>Leonida</small></div><div>🚘<small>Fahrzeuge</small></div><div>🌆<small>Vice City</small></div><div>🏝️<small>Erkunden</small></div></div>
+<div class="card ky-system-card"><div class="ky-line-row"><b>Automatik-Status</b><span class="pill" id="autoSaveState">Autospeicherung aktiv</span></div><p class="muted">Dein Fortschritt wird automatisch auf diesem Gerät gespeichert. Xbox-Daten werden nicht automatisch ausgelesen.</p><div class="ky-line-row"><span>Aktueller Checkpoint</span><b id="current">Spielbeginn</b></div><span class="muted" id="charlabel">Jason · Startphase</span></div>
+<div id="categorySummary" class="hidden"></div>
+</section>
+<section id="profile" class="hidden ky-screen">
+<div class="ky-profile-cover"><div class="ky-profile-avatar">P</div><h2>Player361</h2><p>KYREN361 GTA VI Companion</p><span class="ky-premium">✦ SPIELERPROFIL</span></div>
+<div class="card ky-profile-menu">
+<button data-tab="hundred"><span>▥</span><div><b>Mein Fortschritt</b><small>Gesamtfortschritt und Statistiken</small></div><i>›</i></button>
+<button data-tab="custom"><span>♙</span><div><b>Privater Bereich</b><small>Persönliche Inhalte und Werkzeuge</small></div><i>›</i></button>
+<button data-tab="backup"><span>⚙</span><div><b>Einstellungen & Sicherung</b><small>App-Daten und gespeicherter Fortschritt</small></div><i>›</i></button>
+<button id="kyProfileAccount"><span>♧</span><div><b>Konto & Sicherheit</b><small>Anmeldung und Kontoeinstellungen</small></div><i>›</i></button>
+<button data-tab="ach"><span>☆</span><div><b>Erfolge</b><small>Xbox-Fortschritt</small></div><i>›</i></button>
+<button data-tab="places"><span>⌖</span><div><b>Meine Fundorte</b><small>Gespeicherte Entdeckungen in Leonida</small></div><i>›</i></button>
+<button data-tab="database"><span>▤</span><div><b>Leonida-Datenbank</b><small>Fahrzeuge, Orte und Sammlerstücke</small></div><i>›</i></button>
+<button data-tab="community"><span>♧</span><div><b>Gemeinschaft</b><small>Ideen und Rückmeldungen</small></div><i>›</i></button>
+</div><button id="kyProfileLogout" class="ky-logout" hidden>Abmelden</button>
+<div class="ky-profile-tools"><button data-tab="diary">Geschichte-Tagebuch</button><button data-tab="missable">Hinweise</button><button data-tab="scanner">Screenshot-Scanner</button><button data-tab="backup">Backup</button></div>
+</section>
+<section id="diary" class="hidden"><h2>Geschichte-Tagebuch</h2><p class="muted">Dein Tagebuch entsteht automatisch aus den Missionen, die du im Geschichte-Protokoll einmal markierst. Keine doppelte Pflege.</p>
+<div class="card"><div class="muted">WO GEHT ES WEITER?</div><h2 id="diaryContinue" style="margin:7px 0">Noch keine aktuelle Mission markiert</h2><p class="muted" id="diaryContinueMeta">Markiere im Bereich „Geschichte“ deine aktuelle Mission.</p></div>
+<div class="card"><div class="row"><b>Dein Geschichte-Fortschritt</b><b id="diaryProgress">0 abgeschlossen</b></div><div class="bar"><div class="fill" id="diaryProgressBar"></div></div><p class="muted" id="diaryProgressMeta"></p></div>
+
+<div class="card"><b>Die bisherige Geschichte</b><p id="diaryGeschichteSummary" style="white-space:pre-wrap;margin-bottom:0">Sobald du Missionen abschließt, wächst hier automatisch deine Zusammenfassung.</p></div>
+<div class="card"><div class="row"><b>100-%-Assistent</b><span class="pill" id="diary100Pct">0 %</span></div><div class="bar"><div class="fill" id="diary100Bar"></div></div><p class="muted" id="diary100Meta"></p><div id="diary100Next"></div></div>
+<h2>Dein Verlauf</h2><label>Charakter-Verlauf</label><select id="diaryCharacter"><option value="all">Jason & Lucia · Alle</option><option value="Jason">Nur Jason</option><option value="Lucia">Nur Lucia</option><option value="Beide">Gemeinsame Missionen</option></select>
+<label>Spoiler-Schutz</label><label style="display:flex;align-items:center;gap:8px"><input id="diarySpoiler" type="checkbox" checked style="width:20px;margin:0"> Details zu nicht abgeschlossenen Missionen verbergen</label>
+<input id="diarySearch" placeholder="Geschichte-Verlauf durchsuchen …"><select id="diaryFilter"><option value="all">Alle Missionen</option><option value="done">Abgeschlossen</option><option value="current">Aktuelle Mission</option><option value="watch">Vorher prüfen</option></select><div class="row"><b id="diaryCount">0 Missionen</b><span class="muted">Automatisch aus Geschichte-Protokoll</span></div><div id="diaryEntries"></div>
+<h2>Chronologischer Zeitstrahl</h2><p class="muted">Missionen in zeitlicher Reihenfolge.</p><div id="diaryTimeline"></div>
+<p class="muted">Hinweis: Die Companion-App liest keine Xbox-Daten aus. Du markierst eine Mission einmal im Geschichte-Bereich. Die Zusammenfassung verwendet nur deine erfassten Missionsnamen und Notizen – sie erfindet keine Handlung und zeigt keine zukünftigen Missionen an.</p></section>
+<section id="story" class="hidden"><div class="ky-panel-heading"><h2>Missionen</h2><span class="ky-live-pill">STORY-ÜBERSICHT</span></div><div class="ky-story-tabs"><button class="active" data-tab="story">Geschichte</button><button data-tab="missable">Nebenmissionen</button><button data-tab="diary">Aktivitäten</button><button data-tab="hundred">Sammlerstücke</button></div><div class="card ky-story-summary"><div class="ky-line-row"><b>Erfasste Missionen · abgeschlossen</b><b id="storyProgressPercent">0 / 0</b></div><div class="bar"><div class="fill" id="storyProgressBar"></div></div><small id="storyProgressCount">Missionen werden aus deinem Protokoll berechnet.</small></div><h2>Missionenübersicht</h2><p class="muted">Wir übernehmen Missionsnamen exakt aus deinem Spielstand. Einträge lassen sich nachträglich bearbeiten.</p><div class="card"><label>Missionsname</label><input id="missionName" placeholder="Exakter Name aus dem Spiel"><label>Charakter</label><select id="missionCharacter"><option>Beide</option><option>Jason</option><option>Lucia</option></select><label>Status</label><select id="missionStatus"><option value="current">Aktuelle Mission</option><option value="done">Abgeschlossen</option><option value="watch">Vorher prüfen</option></select><label>Notiz / kurze Zusammenfassung</label><textarea id="missionNote" rows="2" placeholder="Optional"></textarea><button class="gold" id="addMission">Mission speichern</button></div><input id="missionSearch" placeholder="Mission suchen…"><select id="missionFilter"><option value="all">Alle Missionen</option><option value="current">Aktuell</option><option value="done">Abgeschlossen</option><option value="watch">Vorher prüfen</option></select><div id="missionSummary" class="muted"></div><div id="missions"></div></section>
+
+<section id="missable" class="hidden"><h2>Verpassbares & Warnungen</h2><div class="card"><b>Vor wichtigen Missionen</b><p class="muted">Hier halten wir Hinweise fest, die du vor einer Mission prüfen möchtest. Nichts wird automatisch als verpassbar eingestuft – wir tragen nur bestätigte Hinweise aus deinem Spiel oder verlässlichen Quellen ein.</p><label>Hinweis / Aktivität</label><input id="warningName" placeholder="Was muss vor der Mission geprüft werden?"><label>Wann prüfen?</label><input id="warningWhen" placeholder="Vor Mission … / Kapitel …"><label>Quelle oder Notiz</label><textarea id="warningNote" rows="2" placeholder="Woher stammt der Hinweis? Was ist zu beachten?"></textarea><button class="gold" id="addWarning">Warnung speichern</button></div><div id="warnings"></div></section>
+<section id="hundred" class="hidden"><h2>Alle 35 Anforderungen</h2><p class="muted">Trage deinen aktuellen Zähler ein. Die App berechnet den Status automatisch.</p><input id="reqSearch" placeholder="Anforderung suchen…"><select id="reqFilter"><option value="all">Alle Bereiche</option><option value="Geschichte & Aufgaben">Geschichte & Aufgaben</option><option value="Erkundung & Aktivitäten">Erkundung & Aktivitäten</option><option value="Entdeckung">Entdeckung</option><option value="open">Nur offene Anforderungen</option><option value="done">Nur erledigte Anforderungen</option></select><div id="requirements"></div></section>
+<section id="ach" class="hidden"><h2>Xbox-Erfolge</h2><div class="card"><div class="row"><b id="gscore">0 / 1.000 G</b><span class="muted" id="achcount">0 / 55</span></div><div class="bar"><div class="fill" id="achbar"></div></div><button id="reveal">Geheime Erfolge anzeigen</button><p class="muted">55 Erfolge · 1.000 G. Du kannst nach offenen oder bereits freigeschalteten Erfolgen filtern. Geheime Einträge bleiben zunächst verborgen. Abhaken nur, wenn Xbox den Erfolg bestätigt.</p></div><input id="achSearch" placeholder="Erfolge oder Bedingungen suchen…"><select id="achFilter"><option value="all">Alle Erfolge</option><option value="open">Noch nicht freigeschaltet</option><option value="earned">Freigeschaltet</option></select><div id="achievements"></div></section>
+
+<section id="scanner" class="hidden"><h2>Screenshot-Scanner · KYREN361</h2>
+<p class="muted">Spiel-Screenshots sammeln, Fundstücke dokumentieren und mit deiner Checkliste vergleichen. Die automatische KI-Erkennung ist in dieser Version noch nicht aktiv; erkannte Angaben müssen deshalb von dir bestätigt und eingetragen werden.</p>
+<div class="card">
+<label>Screenshot aus dem Spiel auswählen</label>
+<input id="scanFile" type="file" accept="image/*" capture="environment">
+<div id="scanPreview" class="muted" style="margin-top:10px">Noch kein Screenshot ausgewählt.</div>
+<button type="button" id="runOCR">Text im Screenshot erkennen</button>
+<div id="ocrState" class="muted" aria-live="polite">OCR noch nicht gestartet.</div>
+<label>Erkannter Screenshot-Text (bitte kontrollieren)</label>
+<textarea id="scanOCRText" rows="5" placeholder="Hier erscheint erkannter Text …"></textarea>
+<div id="ocrSuggestions" class="muted" style="margin-top:8px">Nach der Texterkennung erscheinen hier übernehmbare Textvorschläge.</div>
+<div id="scanMatches" class="card" style="margin-top:10px"><b>Abgleich mit deinem Archiv</b><p class="muted">Nach der Texterkennung werden ähnliche Namen und Fundorte aus deinen gespeicherten Einträgen angezeigt.</p></div>
+
+
+<p class="muted">Tipp: Bei Xbox-Screenshots kannst du auch das Bild hier auswählen. iPhone Live Text kann sichtbare Schrift im Bild kopieren; übernimm sie in die Felder unten.</p>
+<label>Erkannter Name / Gegenstand</label><input id="scanName" placeholder="z. B. Sammelobjekt oder Aktivität">
+<label>Kategorie</label><select id="scanCategory"><option>Sammelobjekt</option><option>Aktivität</option><option>Ort</option><option>Geheimnis</option><option>Sonstiges</option></select>
+<label>Fundort / Gebiet</label><input id="scanLocation" placeholder="Gebiet, Straße oder Beschreibung">
+<label>Hinweis / Wegbeschreibung</label><textarea id="scanRoute" rows="2" placeholder="Wie findet man es? Was ist auf dem Screenshot zu sehen?"></textarea>
+<label>Vergleichsstatus</label><select id="scanStatus"><option value="check">Noch prüfen</option><option value="open">Noch offen</option><option value="done">Bereits gefunden</option></select>
+<button class="gold" id="saveScan">Eintrag speichern</button>
+</div>
+<div class="card"><div class="row"><b>Dein Fundstück-Archiv</b><span class="pill" id="scanCount">0 Einträge</span></div><input id="scanSearch" placeholder="Archiv durchsuchen …"><select id="scanFilter"><option value="all">Alle Einträge</option><option value="open">Noch offen</option><option value="done">Bereits gefunden</option><option value="check">Noch prüfen</option></select><div id="scanEntries"></div></div>
+<div class="card"><b>Wichtig zur Erkennung</b><p class="muted">Die Texterkennung liest sichtbare Schrift und bietet einzelne Textzeilen zum Übernehmen an. Sie erkennt noch nicht zuverlässig, welches Objekt abgebildet ist, und bestimmt keine Fundorte automatisch. Dafür brauchen wir eine geprüfte GTA-VI-Datenbank und einen Bildanalyse-Dienst.</p></div>
+</section>
+<section id="map" class="hidden"><div class="ky-map-heading"><div><span>LEONIDA ERKUNDEN</span><h2>Leonida-Karte</h2></div><button id="kyMapSearch" aria-label="Fundorte">⌕</button></div><div class="ky-map-tabs" role="group" aria-label="Kartenfilter"><button type="button" class="active" data-map-filter="all" aria-pressed="true">Alle</button><button type="button" data-map-filter="roads" aria-pressed="false">Straßen & Schienen</button><button type="button" data-map-filter="places" aria-pressed="false">Orte</button><button type="button" data-map-filter="nature" aria-pressed="false">Natur</button></div>
+<p class="muted ky-map-description">Interaktive 3D-Karte mit Gemeinschaft-Geodaten von OpenGTAMap. Straßen, Gebäude, Wasser und Gelände werden im Browser dargestellt. Teile der Daten sind modellgeneriert und nicht vollständig geprüft. Eine externe 8-teilige SVG-Rekonstruktion (YANIS V17) dient als zusätzliche Vergleichsreferenz; sie ist noch nicht in die 3D-Geometrie übernommen.</p>
+<div class="btnrow" style="margin:8px 0 12px;flex-wrap:wrap"><a class="button" href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer">Offizielle Leonida-Karte (Rockstar) ↗</a><a class="button" href="https://gtadb.net/gta-6-map/interactive/" target="_blank" rel="noopener noreferrer">Community-Karte zum Vergleichen ↗</a><a class="button" href="https://www.gta6database.com/images/map-vector/v2/review.html" target="_blank" rel="noopener noreferrer">8-teilige Vektorprüfung ↗</a></div><div class="ky-map-legend" aria-label="Kartenlegende"><span><i class="ky-legend-road"></i>Hauptstraßen</span><span><i class="ky-legend-minor"></i>Nebenstraßen</span><span><i class="ky-legend-rail"></i>Schienen</span><span><i class="ky-legend-water"></i>Wasser</span><span><i class="ky-legend-poi"></i>Orte</span></div>
+<div id="viewport" style="height:62vh;min-height:360px;position:relative;overflow:hidden;border:1px solid #397080;border-radius:14px;background:#102633;touch-action:none"><div id="loading" style="position:absolute;left:10px;right:10px;bottom:10px;background:#0c1722e8;border:1px solid #43818b;border-radius:10px;padding:9px;font-size:12px;pointer-events:none"><b>3D-Karte wird geladen</b><small style="display:block;color:#a9bac8;margin-top:3px">Die Karte startet automatisch, sobald du diesen Bereich öffnest.</small></div></div>
+<div class="ky-map-float"><button id="zoomIn" aria-label="Hineinzoomen">＋</button><button id="zoomOut" aria-label="Herauszoomen">−</button><button id="viewMode" aria-label="Zur 2D-Kartenansicht wechseln" aria-pressed="false">2D</button><button id="reset" aria-label="Ansicht zurücksetzen">➤</button><button id="terrain" aria-label="Gelände">▱</button><button id="night" aria-label="Nachtmodus">☾</button><button id="load" class="gold">Karte laden</button></div>
+<p class="muted">Die Karte nutzt externe Gemeinschafts-Geodaten und benötigt Internet. Filter blenden Kartenelemente ein oder aus; nicht verifizierte Spiel-Fundorte werden nicht erfunden.</p><p class="muted" style="font-size:11px">Kartendaten: © OpenGTAMap contributors (ODbL 1.0). Offizielle Leonida-Karte: Rockstar Games (externer Link; Artwork bleibt Eigentum von Rockstar Games). OpenGTAMap-Vektordaten: © OpenGTAMap contributors (ODbL 1.0). Laut OpenGTAMap basiert die Grundvektorisierung auf GTADB-Kartenkacheln (CC BY 4.0); weitere Datenquellen umfassen GTADB-Ortsdaten und das Yanis-Communitykartenmodell V18. Modell-generierte, noch nicht geprüfte Elemente werden in der Karteninfo separat ausgewiesen. Fanprojekt, nicht mit Rockstar Games verbunden.</p><div class="card"><b>Kartenebenen</b><div class="btnrow" style="margin-top:8px;gap:12px;flex-wrap:wrap"><label><input id="layer-terrain" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Relief</label><label><input id="layer-building" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Stadtflächen</label><label><input id="layer-road" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Straßen</label><label><input id="layer-rail" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Schienen</label><label><input id="layer-water" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Wasser</label><label><input id="layer-poi" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Sehenswürdigkeiten</label><label><input id="layer-vegetation" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Wälder & Parks</label><label><input id="layer-farmland" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Felder</label><label><input id="layer-urban" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Stadtgebiete</label><label><input id="layer-industrial" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Industrie & Häfen</label><label><input id="layer-beach" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Strände</label><label><input id="layer-land" type="checkbox" checked style="width:auto;margin:0 5px 0 0">Land</label></div><p class="muted" style="margin:8px 0 0">Straßenfarben: Autobahn gold · Hauptstraßen sandfarben · Nebenstraßen grau · Wege grün. Sehenswürdigkeiten sind farblich nach Kategorie markiert.</p></div>
+<div class="card"><label for="markerName">Eigene Markierung</label><input id="markerName" placeholder="Name des Fundorts"><div class="btnrow"><button id="addMarker">Markierung in Kartenmitte setzen</button></div><p class="muted">Markierungen bleiben auf diesem Gerät gespeichert. Tippe auf die Karte, um eine Markierung an dieser Stelle zu setzen, wenn ein Name eingetragen ist.</p><div class="btnrow" style="margin:10px 0;flex-wrap:wrap"><button type="button" id="exportMapPins">Fundorte sichern</button><button type="button" id="importMapPins">Sicherung importieren</button><input id="importMapPinsFile" type="file" accept="application/json,.json" hidden></div><div id="pins"></div>
+<p id="state" class="muted">Warte auf 3D-Kartenmodul</p><p id="info" class="muted">Gemeinschaft-Geodaten: OpenGTAMap · ODbL 1.0 · © OpenGTAMap contributors</p><div class="card"><b>Genauigkeit</b><p class="muted">Die Karte basiert auf Gemeinschaft-Geodaten. Modellgenerierte Objekte und geschätzte Gebäudehöhen können ungenau sein. Die Karte ist keine offizielle Rockstar-Karte und garantiert keine exakten Ingame-Fundorte. Quellenangabe: © OpenGTAMap contributors; Datenbank unter ODbL 1.0.</p></div></section>
+<section id="places" class="hidden"><h2>Eigene Fundorte</h2><p class="muted">Dein persönliches Fundort-Journal – unabhängig von externen Karten.</p><div class="card"><label>Kategorie</label><select id="pCat"><option>Sammelobjekt</option><option>Aktivität</option><option>Stunt</option><option>Waffe</option><option>Fahrzeug</option><option>Tier</option><option>Geheimnis</option><option>Sonstiges</option></select><label>Name / Fundort</label><input id="pName" placeholder="Fundort eintragen"><label>Region / Beschreibung</label><input id="pLoc" placeholder="Region oder Beschreibung"><label>Status</label><select id="pStatus"><option value="open">Noch offen</option><option value="found">Gefunden</option><option value="check">Im Spiel prüfen</option></select><label>Charakter</label><select id="pChar"><option>Beide</option><option>Jason</option><option>Lucia</option></select><label>Notiz</label><textarea id="pNote" rows="2"></textarea><div class="btnrow"><button class="gold" id="pAdd">Fundort speichern</button><button id="pCancel" class="hidden">Abbrechen</button></div></div><input id="pSearch" placeholder="Fundorte suchen"><div class="btnrow"><select id="pCategoryFilter" aria-label="Fundorte nach Kategorie filtern"><option value="all">Alle Kategorien</option><option>Sammelobjekt</option><option>Aktivität</option><option>Stunt</option><option>Waffe</option><option>Fahrzeug</option><option>Tier</option><option>Geheimnis</option><option>Sonstiges</option></select><select id="pStatusFilter" aria-label="Fundorte nach Status filtern"><option value="all">Alle Status</option><option value="open">Noch offen</option><option value="found">Gefunden</option><option value="check">Im Spiel prüfen</option></select></div><div class="row"><b id="pSummary">0 Fundorte</b><span class="muted" id="pFoundSummary">0 gefunden</span></div><div id="pList"></div></section>
+<section id="custom" class="hidden"><h2>Eigene Inhalte & Erweiterungen</h2><p class="muted">Ein flexibler Bereich für neue Inhalte, die wir später ergänzen: Fahrzeuge, Immobilien, Aktivitäten, Sammlungen oder eigene Ziele. Deine Einträge werden separat gespeichert und in Komplettbackups übernommen.</p><div class="card"><label>Bereich</label><input id="customGroup" maxlength="60" placeholder="z. B. Immobilien, Fahrzeuge, Nebenjobs"><label>Eintrag</label><input id="customName" maxlength="100" placeholder="Name des Inhalts"><label>Status</label><select id="customStatus"><option value="open">Offen</option><option value="progress">In Arbeit</option><option value="done">Erledigt</option><option value="check">Noch prüfen</option></select><label>Notiz / Details</label><textarea id="customNote" rows="2" maxlength="1000" placeholder="Fundort, Voraussetzung, Belohnung oder eigene Notiz"></textarea><div class="btnrow"><button class="gold" id="customSave">Eintrag hinzufügen</button><button id="customCancel" class="hidden">Abbrechen</button></div></div><input id="customSearch" placeholder="Eigene Inhalte durchsuchen…"><select id="customFilter"><option value="all">Alle Status</option><option value="open">Offen</option><option value="progress">In Arbeit</option><option value="done">Erledigt</option><option value="check">Noch prüfen</option></select><div class="row"><b id="customSummary">0 eigene Einträge</b><span class="muted" id="customDone">0 erledigt</span></div><div id="customList"></div><div class="card"><b>Ausbau-Basis</b><p class="muted">Neue Module können künftig eigene Bereiche und Daten ergänzen. Die bestehenden Bereiche bleiben davon getrennt. Für neue Funktionen verwenden wir eine gemeinsame Erweiterungsschnittstelle und die zentrale Backup-Struktur.</p></div></section>
+<section id="database" class="hidden"><h2>Leonida-Datenbank</h2><p class="muted">Deine persönliche Sammlung für Fahrzeuge, Immobilien, Orte, Charaktere, Waffen, Tiere, Aktivitäten und Ausflüge. Einträge sind manuell gepflegt; die App erfindet keine Fundorte oder Spielinformationen.</p><div class="card"><div class="row"><b>Deine Datenbank</b><span class="pill" id="dbCount">0 Einträge</span></div><div class="row"><span class="muted">Erledigt</span><b id="dbDone">0</b></div><div class="bar"><div class="fill" id="dbBar"></div></div><div id="dbCategoryStats" class="muted"></div></div><div class="card"><h3 id="dbFormTitle">Neuen Eintrag anlegen</h3><label>Modul</label><select id="dbCategory"><option value="Fahrzeuge">Fahrzeug-Garage</option><option value="Immobilien">Immobilien-Verzeichnis</option><option value="Fundorte">Fundort-Sammlung</option><option value="Charaktere">Charakter-Übersicht</option><option value="Waffen">Waffen-Katalog</option><option value="Tiere">Tier-Enzyklopädie</option><option value="Aktivitäten">Aktivitäten-Tracker</option><option value="Ausflüge">Leonida-Ausflugsbuch</option><option value="Chronik">Persönliche Spielchronik</option></select><label>Name / Bezeichnung</label><input id="dbName" maxlength="120" placeholder="z. B. Fahrzeugname, Ort oder Aktivität"><label>Region / Ort</label><input id="dbLocation" maxlength="120" placeholder="Optional"><label>Charakter</label><select id="dbCharacter"><option>Beide</option><option>Jason</option><option>Lucia</option></select><label>Status</label><select id="dbStatus"><option value="open">Offen</option><option value="progress">In Arbeit</option><option value="done">Erledigt / Gefunden</option><option value="check">Noch prüfen</option></select><label>Details / Notizen</label><textarea id="dbNote" rows="3" maxlength="1500" placeholder="Fundort, Umbauten, Voraussetzungen, Beobachtung, Belohnung …"></textarea><div class="btnrow"><button class="gold" id="dbSave">Eintrag speichern</button><button id="dbCancel" class="hidden">Abbrechen</button></div></div><div class="card"><h3>Statistik-Zentrale</h3><p class="muted">Automatisch aus deinen Companion-Daten berechnet. Keine Live-Auslesung der Xbox.</p><div id="dbStats"></div></div><input id="dbSearch" placeholder="Datenbank durchsuchen …"><select id="dbFilter"><option value="all">Alle Module</option><option>Fahrzeuge</option><option>Immobilien</option><option>Fundorte</option><option>Charaktere</option><option>Waffen</option><option>Tiere</option><option>Aktivitäten</option><option>Ausflüge</option><option>Chronik</option></select><select id="dbStatusFilter"><option value="all">Alle Status</option><option value="open">Offen</option><option value="progress">In Arbeit</option><option value="done">Erledigt / Gefunden</option><option value="check">Noch prüfen</option></select><div id="dbList"></div></section><section id="community" class="hidden"><h2>KYREN361 Gemeinschaft</h2><p class="muted">Ideen, Bewertungen und Rückmeldungen zum Companion. Öffentliche gemeinsame Kommentare werden erst nach Einrichtung eines sicheren Gemeinschaft-Servers aktiviert.</p>
+<div class="card"><b>⭐ App bewerten</b><p class="muted">Deine Bewertung wird in dieser Vorabversion nur auf diesem Gerät gespeichert.</p><label for="communityRating">Deine Bewertung</label><select id="communityRating"><option value="5">★★★★★ – Sehr gut</option><option value="4">★★★★☆ – Gut</option><option value="3">★★★☆☆ – In Ordnung</option><option value="2">★★☆☆☆ – Verbesserungsbedarf</option><option value="1">★☆☆☆☆ – Nicht gut</option></select><button class="gold" id="saveRating">Bewertung speichern</button><p class="muted" id="ratingStatus"></p></div>
+<div class="card"><b>💬 Kommentar oder Idee</b><p class="muted">Du kannst einen Kommentar ohne Namen verfassen. In dieser Version bleibt er zunächst lokal auf deinem Gerät und ist noch nicht für andere Nutzer sichtbar.</p><label for="communityType">Thema</label><select id="communityType"><option>Allgemeiner Kommentar</option><option>Idee / Verbesserung</option><option>Fehler melden</option></select><label for="communityText">Deine Nachricht</label><textarea id="communityText" rows="4" maxlength="1200" placeholder="Was möchtest du uns mitteilen?"></textarea><button class="gold" id="postComment">Kommentar speichern</button><div id="communityStatus" class="muted" aria-live="polite"></div><div id="communityComments"></div></div>
+<div class="card"><b>✉️ Persönlicher Kontakt</b><p class="muted">Für persönliche Anliegen, Kooperationen oder andere Anfragen wird hier später die separate KYREN361-Kontaktadresse hinterlegt.</p><span class="pill">Kontaktadresse folgt</span></div>
+<div class="notice">Hinweis: Öffentliche, geräteübergreifende Kommentare und Bewertungen benötigen einen zentralen Server bzw. Gemeinschaft-Dienst. GitHub Pages allein kann diese Daten nicht gemeinsam speichern. Diese Funktion wird erst nach Einrichtung eines solchen Dienstes öffentlich geschaltet.</div></section>
+<section id="backup" class="hidden"><h2>Spielstand & Sicherung</h2><div class="card"><label>Charakter</label><input id="character" value="Jason"><label>Aktuelle Mission / Checkpoint</label><input id="checkpoint" placeholder="Noch nicht eingetragen"><label>Notizen</label><textarea id="notes" rows="3"></textarea><div class="btnrow"><button class="gold" id="save">Speichern</button><button id="export">Komplettes Backup exportieren</button><button id="exportCsv">Fortschritt als CSV exportieren</button><button id="import">Komplettes Backup importieren</button></div><input id="file" type="file" accept="application/json" class="hidden"></div><p class="muted" id="saveStatus">Daten werden lokal in diesem Browser gespeichert. Das Komplettbackup enthält Fortschritt, Missionen, Warnungen, Notizen, Xbox-Erfolge, eigene Fundorte, eigene Inhalte und die komplette Leonida-Datenbank. Missionen und Warnungen kannst du nachträglich bearbeiten. Zusätzlich gibt es einen CSV-Export für Excel. Zu jeder 100-%-Anforderung kannst du eigene Fundort- und Fortschrittsnotizen speichern. Exportiere es regelmäßig. Beim Import werden die vorhandenen App-Daten ersetzt; die App fragt vorher nach. Der Import prüft die Datei, bevor der bisherige Spielstand überschrieben wird.</p><div class="card"><b>Wichtig</b><p class="muted">Beim Löschen von Website-Daten oder beim Wechsel des Browsers kann der lokale Spielstand verloren gehen. Sichere deshalb regelmäßig ein Komplettbackup.</p><button id="resetAlle">Alle lokalen Daten zurücksetzen</button></div></section>
+<p class="notice">Fan-Projekt, keine offizielle Rockstar- oder Xbox-App. Kein automatischer Xbox-Abgleich. Anforderungen und Zielzahlen beruhen auf veröffentlichten Guides (Stand 17.12.2026) und können durch Updates abweichen. Xbox-Erfolge bitte anhand deiner Xbox-Liste bestätigen.</p>
+</main><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script><script>
+const requirements=[["Geschichte abschließen",1,"Geschichte & Aufgaben"],["Optionale Aufgaben",100,"Geschichte & Aufgaben"],["Gang-Operationen",39,"Geschichte & Aufgaben"],["Bankjobs",22,"Geschichte & Aufgaben"],["Payday-Loan-Jobs",7,"Geschichte & Aufgaben"],["Smash ’N’ Grabs",35,"Geschichte & Aufgaben"],["Stick Ups",91,"Geschichte & Aufgaben"],["Drogenware beim Hehler verkauft ($)",100000,"Geschichte & Aufgaben"],["Schmuck beim Hehler verkauft ($)",100000,"Geschichte & Aufgaben"],["Markierte Geldscheine verkauft ($)",250000,"Geschichte & Aufgaben"],["Tresore ausgeraubt",8,"Geschichte & Aufgaben"],["Fahrzeuge beim Hehler verkauft ($)",200000,"Geschichte & Aufgaben"],["Kenton-Sets",7,"Erkundung & Aktivitäten"],["Sammelkarten-Sets",18,"Erkundung & Aktivitäten"],["WAiNK-Orte gescannt",108,"Erkundung & Aktivitäten"],["Unterwasser-Entdeckungen",33,"Erkundung & Aktivitäten"],["Magazine, Bücher & Comics",34,"Erkundung & Aktivitäten"],["Meditationsplätze",18,"Erkundung & Aktivitäten"],["Cocaine Flamingos zerstört",125,"Erkundung & Aktivitäten"],["Einzigartige Playlists",2,"Erkundung & Aktivitäten"],["Styles entdeckt",79,"Erkundung & Aktivitäten"],["Einzigartige Rennen gewonnen",40,"Erkundung & Aktivitäten"],["Goldmedaillen Renn-Herausforderungen",13,"Erkundung & Aktivitäten"],["Goldmedaillen Schießstand",42,"Erkundung & Aktivitäten"],["Videospiele gespielt",4,"Erkundung & Aktivitäten"],["Poolgegner besiegt",7,"Erkundung & Aktivitäten"],["Minigolfplätze gespielt",3,"Erkundung & Aktivitäten"],["Basketballkörbe getroffen",100,"Erkundung & Aktivitäten"],["Drohnen-Zeitrennen",42,"Erkundung & Aktivitäten"],["Stunts abgeschlossen",397,"Erkundung & Aktivitäten"],["Herausforderungen abgeschlossen",80,"Erkundung & Aktivitäten"],["Bret’s Target Decks",15,"Erkundung & Aktivitäten"],["Basismodell-Fahrzeuge gescannt",277,"Entdeckung"],["Standardwaffen gefunden",66,"Entdeckung"],["Tiere studiert",255,"Entdeckung"]];
+const awards=[["Vice Got a Price!", 0, "Alle anderen 54 Einzelspieler-Erfolge freischalten.", 1], ["Just Like Paradise", 5, "Kapitel 1: Gone Fishing abschließen.", 1], ["Paradise Lost", 20, "Kapitel 1 beenden und What’s in the Bag? spielen.", 1], ["T**s Ass Drug Money", 20, "Kapitel 2 abschließen und Welcome to Vice City beenden.", 1], ["Vice City, Baby!", 20, "Ocean Beach und Another Life in Kapitel 4 abschließen.", 1], ["Top Of The World, Ma", 20, "Starting From Zero abschließen.", 1], ["You Gotta Know When to Get Off", 50, "The End of the Road abschließen.", 1], ["Trust", 10, "Breakfast Run in Kapitel 2 spielen.", 1], ["Break the Bank", 25, "The Cartel Heist abschließen.", 1], ["Family Matters", 15, "Child’s Play abschließen.", 1], ["DWNFALL", 15, "Headliners abschließen.", 1], ["Hi-Jacked", 25, "VCIA Takedown abschließen.", 1], ["Snow Storm", 25, "Operation Savage Glory abschließen.", 1], ["A Long Road", 100, "Die komplette 100-%-Checkliste erfüllen.", 0], ["Cunning Stunts", 40, "250 Stunts protokollieren.", 0], ["Master of None", 20, "In allen neun Progress-Aktivitätskategorien mindestens einen Versuch protokollieren.", 0], ["The Shootist", 40, "Alle 42 Schießstand-Herausforderungen mit Gold abschließen.", 0], ["Top Fun", 15, "Ein Top-Fun-Drohnen-Event an allen 14 Orten gewinnen.", 0], ["Earn Cash, Not Kudos", 20, "20 unterschiedliche Rennen gewinnen.", 0], ["Baited My Tackle", 10, "Cals Angel-Einladung annehmen und das Match gewinnen.", 0], ["Stick Fiddler", 10, "Eines der vier Videospiel-Minispiele abschließen.", 0], ["Road to Rehabilitation", 15, "Andys Questreihe als Lucia abschließen.", 1], ["This Was No Boat Accident", 15, "Kentons Wracktaucher-Questreihe abschließen.", 1], ["The Lone Rider", 15, "Billys Questreihe am Thrillbilly Mudclub abschließen.", 1], ["Strangers & Freaks", 30, "Acht vollständige Questlinien aus Strangers & Freaks abschließen.", 0], ["Supply & Demand", 20, "Randys 16 Wunschlisten-Autos liefern und Delivery Day abschließen.", 1], ["Spin On This!", 15, "Tyrons Questreihe als Jason abschließen.", 1], ["Positive Mental Attitude", 10, "An allen regulären Meditationsorten meditieren.", 0], ["Fair Game", 15, "Als Jason eine von Brets Jagden auf ein einzigartiges Tier abschließen.", 1], ["Don't Touch My Deck", 30, "Drei Sammelkarten-Sets vervollständigen.", 0], ["You WAiNKer!", 30, "100 unterschiedliche Orte mit WAiNK scannen.", 0], ["One Last Thing", 5, "50 Einträge unter Progress > Challenges abschließen.", 0], ["Hot Together", 20, "Mit Partner vier Sterne erreichen und gemeinsam entkommen.", 0], ["Retail Therapy", 20, "Mit Partner drei Ladenüberfälle in Folge bei aktiver Verfolgung abschließen.", 0], ["Whip It Good", 20, "100 unterschiedliche Fahrzeuge mit WAiNK registrieren.", 0], ["Gunslinger", 10, "Fünf Gegner während einer Combat-Focus-Aktivierung besiegen.", 0], ["Catch Me If You Can", 10, "Mit einem Airliner vom Jet-Bridge-Bereich des Flughafens starten und entkommen.", 1], ["Challenging Tank", 10, "Einen Rhino-Panzer an der Mile Zero Air Station übernehmen und im Kampf einsetzen.", 1], ["Sneakthief", 10, "Einen Juwelierüberfall ohne entdeckt zu werden abschließen.", 0], ["Maximum Withdrawal", 40, "Fünf unterschiedliche Banktresor-Jobs abschließen und entkommen.", 0], ["A Classic Blitz Play", 10, "Einen gepanzerten Transporter überfallen und entkommen.", 0], ["The Goodtime State", 20, "Die gesamte Leonida-Karte aufdecken.", 0], ["Pest Control", 20, "Je eine Operation für alle neun Gangs abschließen.", 0], ["In The Beginning…", 5, "Einen Apple Martini in der Ocean View Rooftop Bar bestellen und dort trinken.", 1], ["Capital Offense", 5, "Den blauen Banshee aus dem Showroom fahren.", 1], ["Let’s Go Bowling", 5, "Alle drei Wertgegenstände bei Kingpin Bowling sammeln und der Verfolgung entkommen.", 1], ["Personal Best", 5, "Stärke von Jason und Lucia gleichzeitig maximieren.", 1], ["Actions Speak Louder", 5, "500 Aktionen ausführen, die das Criminal Profile beeinflussen.", 1], ["Bad Luck, I Guess", 5, "Als Lucia den Payday-Loan-Job aus dem Prolog wiederholen und zu Fuß entkommen.", 1], ["The Truth Is Out There", 5, "Das UFO nordwestlich des Starlet Motel nach 2 Uhr nachts finden und der entführten Frau helfen.", 1], ["Ten Pin", 5, "Innerhalb von 60 Sekunden zehn Nahkampftreffer von einem Motorrad aus landen.", 1], ["Dime on the Dollar", 20, "Insgesamt 250.000 $ aus markierten Geldscheinen bei Hehlern einnehmen.", 0], ["Treat Yo Self", 15, "In Geschäften insgesamt 100.000 $ ausgeben.", 0], ["Little Boxes", 15, "Alle acht käuflichen Garagen erwerben.", 0], ["On the Spot", 15, "Zehn Fahrzeuge bei Scooter Bros registrieren.", 0]];
+const KEY='gta6-companion-v07';
+const fresh=()=>({vals:{},reqNotes:{},missions:[],warnings:[],achievements:[],storyDiary:[],databaseItems:[],character:'Jason',checkpoint:'',notes:''});
+let d;try{d={...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){d=fresh()}
+d.reqNotes=d.reqNotes&&typeof d.reqNotes==='object'?d.reqNotes:{};d.vals=d.vals&&typeof d.vals==='object'?d.vals:{};d.missions=Array.isArray(d.missions)?d.missions:[];d.missions=d.missions.map(m=>({...m,character:m.character||'Beide',created:m.created||m.updated||new Date().toISOString(),completedAt:m.completedAt||(m.status==='done'?(m.updated||new Date().toISOString()):'')}));d.sessions=[];d.warnings=Array.isArray(d.warnings)?d.warnings:[];d.storyDiary=Array.isArray(d.storyDiary)?d.storyDiary:[];d.databaseItems=Array.isArray(d.databaseItems)?d.databaseItems.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).map(x=>({...x,id:String(x.id||('db_'+Math.random().toString(36).slice(2))),category:String(x.category||'Sonstiges'),name:String(x.name||'Ohne Namen'),location:String(x.location||''),character:String(x.character||'Beide'),status:['open','progress','done','check'].includes(x.status)?x.status:'open',note:String(x.note||''),updated:String(x.updated||'')})):[];
+let awardState=[];try{awardState=JSON.parse(localStorage.getItem('gta6-achievements-v06')||'[]')}catch(e){};if(!Array.isArray(awardState))awardState=[];awardState=awardState.slice(0,awards.length);let showHidden=false;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(d));const a=$('autoSaveState');if(a)a.textContent='Gerade gespeichert ✓';render()}catch(e){const a=$('autoSaveState');if(a)a.textContent='Speichern fehlgeschlagen';alert('Speichern fehlgeschlagen. Der Browserspeicher ist möglicherweise voll. Bitte exportiere ein Backup und schaffe Speicherplatz.')}}
+// Zusätzliche Sicherung beim Verlassen/Hintergrundwechsel der App.
+function flushLocalState(){try{localStorage.setItem(KEY,JSON.stringify(d));localStorage.setItem('gta6-achievements-v06',JSON.stringify(awardState));}catch(e){console.warn('Automatische Sicherung beim Verlassen fehlgeschlagen',e)}}
+window.addEventListener('pagehide',flushLocalState);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushLocalState()});
+function kyShowTab(tab){const ids=['home','diary','story','missable','hundred','ach','scanner','map','places','custom','database','community','backup','profile'];ids.forEach(id=>$(id)?.classList.toggle('hidden',id!==tab));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>kyShowTab(b.dataset.tab)));
+document.getElementById('kyHeaderAccount')?.addEventListener('click',()=>kyShowTab('profile'));
+function render(){
+let done=requirements.filter(r=>Number(d.vals[r[0]]||0)>=Number(r[1])).length;
+let checklistPct=requirements.reduce((sum,r)=>sum+Math.min(1,Math.max(0,Number(d.vals[r[0]]||0)/Number(r[1]))),0)/requirements.length*100;
+$('overall').textContent=Math.round(checklistPct)+' %';$('kyRingValue').textContent=Math.round(checklistPct)+'%';$('counts').textContent=done+' / 35 Anforderungen erledigt';$('overallbar').style.width=checklistPct+'%';
+let homeG=awards.reduce((sum,a,i)=>sum+(awardState[i]?a[1]:0),0),homeEarned=awardState.filter(Boolean).length,homePct=homeEarned/awards.length*100;
+$('homeG').textContent=homeG.toLocaleString('de-DE')+' / 1.000 G';$('homeAchCount').textContent=homeEarned+' / 55 freigeschaltet';
+const missionTotal=d.missions.length,missionDone=d.missions.filter(m=>m.status==='done').length,missionPct=missionTotal?missionDone/missionTotal*100:0;
+$('homeAchPct').textContent=missionDone+' / '+missionTotal;$('homeAchBar').style.width=missionPct+'%';
+$('storyProgressPercent').textContent=missionDone+' / '+missionTotal;$('storyProgressBar').style.width=missionPct+'%';$('storyProgressCount').textContent=missionTotal?missionDone+' von '+missionTotal+' selbst erfassten Missionen abgeschlossen. Dies ist kein offizieller Gesamtfortschritt des Spiels.':'Noch keine Missionen erfasst. Der Zähler beginnt mit deinen eigenen Einträgen.';
+$('warnings').innerHTML=(d.warnings||[]).length?d.warnings.map((w,i)=>`<div class="req"><div class="row"><b>${esc(w.name)}</b><div class="btnrow"><button data-edit-w="${i}">Bearbeiten</button><button data-del-w="${i}">Entfernen</button></div></div><div class="muted">${esc(w.when||'Zeitpunkt offen')}${w.note?' · '+esc(w.note):''}</div></div>`).join(''):'<p class="muted">Noch keine Warnungen gespeichert.</p>';
+document.querySelectorAll('[data-edit-w]').forEach(x=>x.onclick=()=>{let w=d.warnings[+x.dataset.editW],name=prompt('Warnhinweis:',w.name);if(name===null)return;if(!name.trim())return alert('Der Hinweis darf nicht leer sein.');let when=prompt('Wann prüfen?',w.when||'');if(when===null)return;let note=prompt('Quelle oder Notiz:',w.note||'');if(note===null)return;w.name=name.trim();w.when=when.trim();w.note=note.trim();persist()});
+document.querySelectorAll('[data-del-w]').forEach(x=>x.onclick=()=>{if(confirm('Diesen Warnhinweis entfernen?')){d.warnings.splice(+x.dataset.delW,1);persist()}});
+let groups=[...new Set(requirements.map(r=>r[2]))];$('categorySummary').innerHTML=groups.map(g=>{let arr=requirements.filter(r=>r[2]===g),n=arr.filter(r=>Number(d.vals[r[0]]||0)>=Number(r[1])).length;return `<div class="req"><div class="row"><b>${g}</b><span class="muted">${n}/${arr.length}</span></div><div class="bar"><div class="fill" style="width:${n/arr.length*100}%"></div></div></div>`}).join('');
+let rq=($('reqSearch')?.value||'').toLowerCase(),rf=$('reqFilter')?.value||'all';$('requirements').innerHTML=groups.map(g=>{let list=requirements.filter(r=>r[2]===g&&r[0].toLowerCase().includes(rq)&&(rf==='all'||rf===g||(rf==='open'&&Number(d.vals[r[0]]||0)<Number(r[1]))||(rf==='done'&&Number(d.vals[r[0]]||0)>=Number(r[1]))));return list.length?`<h2>${g}</h2>`+list.map(r=>{let v=Number(d.vals[r[0]]||0),target=Number(r[1]),complete=v>=target,pct=Math.min(100,v/target*100);return `<div class="req"><div class="row"><div style="flex:1"><b>${r[0]}</b><div class="muted">${complete?'Erledigt ✓':v.toLocaleString('de-DE')+' / '+target.toLocaleString('de-DE')} · ${Math.round(pct)} %</div></div><input type="number" min="0" max="${target}" value="${v}" data-req="${r[0]}" aria-label="Fortschritt ${r[0]}"></div><div class="bar"><div class="fill" style="width:${pct}%"></div></div><textarea rows="1" data-reqnote="${r[0]}" placeholder="Eigene Notiz / Fundorte / Hinweise…">${esc(d.reqNotes[r[0]]||'')}</textarea></div>`}).join(''):''}).join('')||'<p class="muted">Keine passenden Anforderungen gefunden.</p>';
+document.querySelectorAll('[data-req]').forEach(x=>x.onchange=()=>{d.vals[x.dataset.req]=Math.max(0,Math.min(Number(x.max),Number(x.value)||0));persist()});
+document.querySelectorAll('[data-reqnote]').forEach(x=>x.onchange=()=>{d.reqNotes[x.dataset.reqnote]=x.value.trim();localStorage.setItem(KEY,JSON.stringify(d));});
+const storyItems=d.missions.map((mission,index)=>({mission,index})).sort((a,b)=>(b.mission.updated||'').localeCompare(a.mission.updated||''));
+const completed=storyItems.filter(x=>x.mission.status==='done').length;
+const current=storyItems.find(x=>x.mission.status==='current');
+$('diaryContinue').textContent=current?current.mission.name:(completed?'Keine aktuelle Mission markiert':'Noch keine Mission eingetragen');
+$('diaryContinueMeta').textContent=current?`${current.mission.character||'Beide'} · Als aktuell markiert · ${current.mission.updated?new Date(current.mission.updated).toLocaleDateString('de-DE'):'Datum unbekannt'}${current.mission.note?' · '+current.mission.note:''}`:(completed?`${completed} Missionen abgeschlossen. Markiere im Geschichte-Bereich, wo du weitermachst.`:'Trage im Geschichte-Bereich deine erste Mission ein.');
+$('diaryProgress').textContent=`${completed} abgeschlossen`;
+$('diaryProgressBar').style.width=(storyItems.length?completed/storyItems.length*100:0)+'%';
+$('diaryProgressMeta').textContent=`${storyItems.length} Missionen erfasst · ${completed} abgeschlossen · ${storyItems.filter(x=>x.mission.status==='watch').length} mit Prüfhinweis`;
+
+const doneGeschichte=storyItems.filter(x=>x.mission.status==='done').sort((a,b)=>(a.mission.completedAt||a.mission.updated||'').localeCompare(b.mission.completedAt||b.mission.updated||''));
+$('diaryGeschichteSummary').textContent=doneGeschichte.length?doneGeschichte.map((x,i)=>`${i+1}. ${x.mission.name} (${x.mission.character||'Beide'})${x.mission.note?'\\n'+x.mission.note:''}`).join('\\n\\n'):'Sobald du Missionen abschließt, wächst hier automatisch deine Zusammenfassung. Es werden nur deine eigenen Einträge verwendet.';
+const totalPct=requirements.reduce((sum,r)=>sum+Math.min(1,Math.max(0,Number(d.vals[r[0]]||0)/Number(r[1]))),0)/requirements.length*100;
+$('diary100Pct').textContent=Math.round(totalPct)+' %';$('diary100Bar').style.width=totalPct+'%';
+const openReq=requirements.filter(r=>Number(d.vals[r[0]]||0)<Number(r[1])).map(r=>({name:r[0],left:Number(r[1])-Number(d.vals[r[0]]||0),target:Number(r[1]),category:r[2]}));
+$('diary100Meta').textContent=`${requirements.filter(r=>Number(d.vals[r[0]]||0)>=Number(r[1])).length} von ${requirements.length} Anforderungen vollständig. Die folgenden Punkte sind noch offen:`;
+$('diary100Next').innerHTML=openReq.slice(0,5).map(r=>`<div class="req"><div class="row"><b>${esc(r.name)}</b><span class="pill">${Number(d.vals[r.name]||0).toLocaleString('de-DE')} / ${r.target.toLocaleString('de-DE')}</span></div><div class="muted">${esc(r.category)} · noch ${r.left.toLocaleString('de-DE')}</div></div>`).join('')||'<p class="muted">Alle Anforderungen der Checkliste sind erfüllt. 🎉</p>';
+const dq=($('diarySearch')?.value||'').toLocaleLowerCase('de-DE'),df=$('diaryFilter')?.value||'all',dc=$('diaryCharacter')?.value||'all',spoiler=$('diarySpoiler')?.checked!==false;
+const charMatch=m=>dc==='all'||(m.character||'Beide')===dc;
+const shownDiary=storyItems.filter(({mission:m})=>(df==='all'||m.status===df)&&charMatch(m)&&(`${m.name||''} ${m.note||''}`).toLocaleLowerCase('de-DE').includes(dq));
+$('diaryCount').textContent=`${shownDiary.length} von ${storyItems.length} Missionen`;
+$('diaryEntries').innerHTML=shownDiary.map(({mission:m})=>{const hidden=spoiler&&m.status!=='done';return `<article class="card"><div class="row"><b>${esc(m.name||'Ohne Missionsnamen')}</b><span class="pill">${m.status==='done'?'Abgeschlossen ✓':m.status==='watch'?'Vorher prüfen':'Aktuell'}</span></div><div class="muted">${esc(m.character||'Beide')} · ${m.updated?new Date(m.updated).toLocaleDateString('de-DE'):'Datum unbekannt'}</div>${hidden?'<p class="muted">Spoiler-Schutz aktiv – Details erscheinen nach Abschluss dieser Mission.</p>':(m.note?`<p style="white-space:pre-wrap">${esc(m.note)}</p>`:'<p class="muted">Keine zusätzliche Missionennotiz hinterlegt.</p>')}</article>`}).join('')||'<p class="muted">Keine passenden Missionen im Geschichte-Protokoll.</p>';
+const timeline=d.missions.map(m=>({type:'mission',date:m.completedAt||m.updated||m.created||'',title:m.name,character:m.character||'Beide',status:m.status,note:m.note||''})).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+$('diaryTimeline').innerHTML=timeline.length?timeline.map(x=>{const hidden=spoiler&&x.type==='mission'&&x.status!=='done';return `<div class="req"><div class="row"><b>${x.type==='mission'?'🎬':'🎮'} ${esc(x.title||'Eintrag')}</b><span class="pill">${x.status==='done'?'Abgeschlossen':x.status==='watch'?'Vorher prüfen':'Aktuell'}</span></div><div class="muted">${esc(x.character)} · ${x.date?new Date(x.date).toLocaleDateString('de-DE'):'Datum unbekannt'}</div><div class="muted">${hidden?'Details verborgen (Spoiler-Schutz).':esc(x.note)}</div></div>`}).join(''):'<p class="muted">Noch keine Ereignisse für den Zeitstrahl.</p>';
+let ms=($('missionSearch')?.value||'').toLowerCase(),mf=$('missionFilter')?.value||'all',visibleM=d.missions.map((m,i)=>({m,i})).filter(x=>(mf==='all'||x.m.status===mf)&&x.m.name.toLowerCase().includes(ms));
+let mc=d.missions.filter(m=>m.status==='done').length;$('missionSummary').textContent=`${d.missions.length} Einträge · ${mc} abgeschlossen · ${d.missions.length-mc} offen`;
+$('missions').innerHTML=visibleM.length?visibleM.map(({m,i})=>`<div class="mission"><div class="row"><b>${esc(m.name)}</b><div class="btnrow"><button data-edit-m="${i}">Bearbeiten</button><button data-del-m="${i}">Entfernen</button></div></div><div class="muted">${m.status==='done'?'Abgeschlossen':m.status==='watch'?'Vorher prüfen':'Aktuell'}${m.note?' · '+esc(m.note):''}${m.updated?' · '+new Date(m.updated).toLocaleDateString('de-DE'):''}</div></div>`).join(''):'<p class="muted">Keine passenden Missionen.</p>';
+document.querySelectorAll('[data-edit-m]').forEach(x=>x.onclick=()=>{let m=d.missions[+x.dataset.editM],name=prompt('Missionsname:',m.name);if(name===null)return;if(!name.trim())return alert('Der Missionsname darf nicht leer sein.');let status=prompt('Status: current = aktuell, done = abgeschlossen, watch = vorher prüfen',m.status||'current');if(status===null)return;if(!['current','done','watch'].includes(status))return alert('Ungültiger Status.');let note=prompt('Notiz:',m.note||'');if(note===null)return;let character=prompt('Charakter: Jason, Lucia oder Beide',m.character||'Beide');if(character===null)return;if(!['Jason','Lucia','Beide'].includes(character))return alert('Bitte Jason, Lucia oder Beide eingeben.');m.character=character;m.name=name.trim();m.status=status;m.note=note.trim();m.updated=new Date().toISOString();if(status==='done'&&!m.completedAt)m.completedAt=m.updated;if(status!=='done')m.completedAt='';if(status!=='done')d.checkpoint=m.name;persist()});
+document.querySelectorAll('[data-del-m]').forEach(x=>x.onclick=()=>{if(confirm('Diesen Missionseintrag entfernen?')){d.missions.splice(+x.dataset.delM,1);persist()}});
+let gs=awards.reduce((sum,a,i)=>sum+(awardState[i]?a[1]:0),0),earned=awardState.filter(Boolean).length;$('gscore').textContent=gs+' / 1.000 G';$('achcount').textContent=earned+' / 55';$('achbar').style.width=Math.min(100,gs/1000*100)+'%';
+let q=($('achSearch').value||'').toLowerCase(),filter=$('achFilter').value;$('achievements').innerHTML=awards.map((a,i)=>({a,i})).filter(x=>(showHidden||!x.a[3])&&(filter==='all'||(filter==='earned'&&!!awardState[x.i])||(filter==='open'&&!awardState[x.i]))&&(x.a[0].toLowerCase().includes(q)||x.a[2].toLowerCase().includes(q))).map(({a,i})=>`<div class="req"><div class="row"><label><input type="checkbox" data-award="${i}" ${awardState[i]?'checked':''}> <b>${a[3]&&!showHidden?'Geheimer Erfolg':esc(a[0])}</b></label><span class="pill">${a[1]} G</span></div><div class="muted">${a[3]&&!showHidden?'Beschreibung verborgen':esc(a[2])}</div></div>`).join('');document.querySelectorAll('[data-award]').forEach(x=>x.onchange=()=>{awardState[+x.dataset.award]=x.checked;localStorage.setItem('gta6-achievements-v06',JSON.stringify(awardState));render()});
+$('current').textContent=d.checkpoint||'Spielbeginn';$('charlabel').textContent=(d.character||'Jason')+' · Spielstand';
+$('character').value=d.character;$('checkpoint').value=d.checkpoint;$('notes').value=d.notes;
+renderDatabase();
+}
+const dbCategories=['Fahrzeuge','Immobilien','Fundorte','Charaktere','Waffen','Tiere','Aktivitäten','Ausflüge','Chronik'];let dbEditing=null;const dbStatusLabel={open:'Offen',progress:'In Arbeit',done:'Erledigt / Gefunden',check:'Noch prüfen'};
+function renderDatabase(){const items=d.databaseItems||[],done=items.filter(x=>x.status==='done').length;$('dbCount').textContent=items.length+' Einträge';$('dbDone').textContent=done+' erledigt';$('dbBar').style.width=(items.length?done/items.length*100:0)+'%';$('dbCategoryStats').textContent=dbCategories.map(c=>c+': '+items.filter(x=>x.category===c).length).join(' · ');const missionsDone=(d.missions||[]).filter(x=>x.status==='done').length,earned=awardState.filter(Boolean).length,points=awards.reduce((a,x,i)=>a+(awardState[i]?Number(x[1]||0):0),0),reqDone=requirements.filter(r=>Number(d.vals[r[0]]||0)>=Number(r[1])).length;const charStats=['Jason','Lucia','Beide'].map(c=>{const ms=(d.missions||[]).filter(m=>(m.character||'Beide')===c);return `${c}: ${ms.filter(m=>m.status==='done').length}/${ms.length} Missionen`}).join(' · ');$('dbStats').innerHTML=`<div class="req"><b>Geschichte</b><div class="muted">${missionsDone} Missionen abgeschlossen von ${(d.missions||[]).length} erfassten · ${charStats}</div></div><div class="req"><b>Xbox-Erfolge</b><div class="muted">${earned}/55 freigeschaltet · ${points}/1.000 G</div></div><div class="req"><b>100-%-Checkliste</b><div class="muted">${reqDone}/35 Anforderungen vollständig</div></div><div class="req"><b>Eigene Datenbank</b><div class="muted">${items.length} Einträge · ${done} erledigt</div></div>`;const q=($('dbSearch').value||'').toLocaleLowerCase('de-DE'),cat=$('dbFilter').value,st=$('dbStatusFilter').value;const filtered=items.filter(x=>(cat==='all'||x.category===cat)&&(st==='all'||x.status===st)&&`${x.name||''} ${x.location||''} ${x.note||''} ${x.character||''}`.toLocaleLowerCase('de-DE').includes(q)).sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));$('dbList').innerHTML=filtered.map(x=>`<div class="card"><div class="row"><b>${esc(x.name)}</b><span class="pill">${dbStatusLabel[x.status]||'Offen'}</span></div><div class="muted">${esc(x.category)} · ${esc(x.character||'Beide')}${x.location?' · '+esc(x.location):''}</div>${x.note?`<p style="white-space:pre-wrap">${esc(x.note)}</p>`:''}<div class="btnrow"><button data-db-edit="${esc(x.id)}">Bearbeiten</button><button data-db-delete="${esc(x.id)}">Löschen</button></div></div>`).join('')||'<p class="muted">Keine passenden Einträge. Lege oben deinen ersten Eintrag an.</p>'}
+function dbClear(){dbEditing=null;['dbName','dbLocation','dbNote'].forEach(id=>$(id).value='');$('dbCategory').value='Fahrzeuge';$('dbCharacter').value='Beide';$('dbStatus').value='open';$('dbFormTitle').textContent='Neuen Eintrag anlegen';$('dbSave').textContent='Eintrag speichern';$('dbCancel').classList.add('hidden')}
+$('dbSave').onclick=()=>{const name=$('dbName').value.trim();if(!name){alert('Bitte einen Namen eintragen.');return}const now=new Date().toISOString(),item={id:dbEditing||('db_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)),category:$('dbCategory').value,name,location:$('dbLocation').value.trim(),character:$('dbCharacter').value,status:$('dbStatus').value,note:$('dbNote').value.trim(),updated:now};if(dbEditing){const i=d.databaseItems.findIndex(x=>x.id===dbEditing);if(i>=0)d.databaseItems[i]=item;else d.databaseItems.push(item)}else d.databaseItems.push(item);dbClear();persist()};$('dbCancel').onclick=dbClear;$('dbSearch').oninput=renderDatabase;$('dbFilter').onchange=renderDatabase;$('dbStatusFilter').onchange=renderDatabase;$('dbList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.dbEdit||b.dataset.dbDelete,i=d.databaseItems.findIndex(x=>x.id===id);if(i<0)return;if(b.dataset.dbDelete!==undefined){if(confirm('Diesen Datenbank-Eintrag wirklich löschen?')){d.databaseItems.splice(i,1);persist()}return}const x=d.databaseItems[i];dbEditing=id;$('dbCategory').value=x.category;$('dbName').value=x.name;$('dbLocation').value=x.location||'';$('dbCharacter').value=x.character||'Beide';$('dbStatus').value=x.status||'open';$('dbNote').value=x.note||'';$('dbFormTitle').textContent='Eintrag bearbeiten';$('dbSave').textContent='Änderungen speichern';$('dbCancel').classList.remove('hidden');$('dbName').scrollIntoView({behavior:'smooth',block:'center'})};
+$('openMap')?.addEventListener('click',()=>window.open('https://gtatown.com/de/map','_blank','noopener'));$('openAltMap')?.addEventListener('click',()=>window.open('https://gta6hunter.com/map/','_blank','noopener'));
+// KYREN361 Gemeinschaft – lokale Vorabfunktion; öffentliche Synchronisierung benötigt Backend.
+const COMMUNITY_KEY='kyren361-community-local-v1';
+function loadGemeinschaft(){try{return JSON.parse(localStorage.getItem(COMMUNITY_KEY)||'{"rating":null,"comments":[]}')}catch{return {rating:null,comments:[]}}}
+function renderGemeinschaft(){const c=loadGemeinschaft();$('communityRating').value=String(c.rating||5);$('ratingStatus').textContent=c.rating?'Deine lokale Bewertung: '+c.rating+'/5 Sternen':'';$('communityComments').innerHTML=(c.comments||[]).map(x=>`<div class="req"><b>${esc(x.type)}</b><div class="muted">${esc(new Date(x.date).toLocaleString('de-DE'))} · anonym</div><p style="white-space:pre-wrap">${esc(x.text)}</p></div>`).join('')||'<p class="muted">Noch keine lokalen Kommentare.</p>'}
+$('saveRating').onclick=()=>{const c=loadGemeinschaft();c.rating=Number($('communityRating').value);localStorage.setItem(COMMUNITY_KEY,JSON.stringify(c));renderGemeinschaft()};
+$('postComment').onclick=()=>{const text=$('communityText').value.trim();if(!text){$('communityStatus').textContent='Bitte schreibe zuerst eine Nachricht.';return}const c=loadGemeinschaft();c.comments.unshift({type:$('communityType').value,text,date:new Date().toISOString()});localStorage.setItem(COMMUNITY_KEY,JSON.stringify(c));$('communityText').value='';$('communityStatus').textContent='Auf diesem Gerät gespeichert. Noch nicht öffentlich sichtbar.';renderGemeinschaft()};
+renderGemeinschaft();
+const localDate=()=>{const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`};
+
+$('addWarning').onclick=()=>{let name=$('warningName').value.trim();if(!name)return alert('Bitte den Hinweis eintragen.');d.warnings=d.warnings||[];d.warnings.push({name,when:$('warningWhen').value.trim(),note:$('warningNote').value.trim(),created:new Date().toISOString()});$('warningName').value='';$('warningWhen').value='';$('warningNote').value='';persist()};
+$('addMission').onclick=()=>{let name=$('missionName').value.trim();if(!name)return alert('Bitte den Missionsnamen eintragen.');const now=new Date().toISOString(),status=$('missionStatus').value;d.missions.push({name,character:$('missionCharacter').value,status,note:$('missionNote').value.trim(),created:now,updated:now,completedAt:status==='done'?now:''});if(status!=='done')d.checkpoint=name;$('missionName').value='';$('missionNote').value='';persist()};
+$('diarySearch').oninput=render;$('diaryFilter').onchange=render;$('diaryCharacter').onchange=render;$('diarySpoiler').onchange=render;
+$('achFilter').onchange=render;$('reqFilter').onchange=render;$('missionFilter').onchange=render;$('missionSearch').oninput=render;$('reqSearch').oninput=render;$('reveal').onclick=()=>{showHidden=!showHidden;$('reveal').textContent=showHidden?'Geheime Erfolge verbergen':'Geheime Erfolge anzeigen';render()};$('achSearch').oninput=render;
+function saveProfile(){d.character=$('character').value;d.checkpoint=$('checkpoint').value;d.notes=$('notes').value;localStorage.setItem(KEY,JSON.stringify(d));$('saveStatus').textContent='Automatisch gespeichert ✓';const a=$('autoSaveState');if(a)a.textContent='Gerade gespeichert ✓'}
+['character','checkpoint','notes'].forEach(id=>$(id).addEventListener('change',saveProfile));
+$('save').onclick=()=>{saveProfile();$('saveStatus').textContent='Gespeichert ✓'};
+$('resetAlle').onclick=()=>{if(confirm('Wirklich alle lokal gespeicherten GTA-VI-Daten und Erfolge löschen? Exportiere vorher ein Backup.')){localStorage.removeItem(KEY);localStorage.removeItem('gta6-achievements-v06');localStorage.removeItem('gta6-own-places-v19');localStorage.removeItem('gta6-custom-content-v1');d=fresh();awardState=[];location.reload()}};
+$('export').onclick=()=>{d.character=$('character').value;d.checkpoint=$('checkpoint').value;d.notes=$('notes').value;const backup={app:'GTA VI Companion',version:'4.4',savedAt:new Date().toISOString(),progress:d,achievements:awardState,mapPins:JSON.parse(localStorage.getItem('gta6-map3d-pins')||'[]'),ownPlaces:JSON.parse(localStorage.getItem('gta6-own-places-v19')||'[]'),customContent:JSON.parse(localStorage.getItem('gta6-custom-content-v1')||'[]'),screenshotArchive:JSON.parse(localStorage.getItem('kyren361-screenshot-archive-v1')||'[]'),community:JSON.parse(localStorage.getItem(COMMUNITY_KEY)||'{"rating":null,"comments":[]}')};let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));a.href=u;a.download='GTA-VI-Companion-Komplettbackup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('exportCsv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';let rows=[['Bereich','Eintrag','Fortschritt','Ziel','Status','Notiz']];requirements.forEach(r=>{let v=Number(d.vals[r[0]]||0);rows.push([r[2],r[0],v,r[1],v>=r[1]?'Erledigt':'Offen',d.reqNotes?.[r[0]]||''])});d.missions.forEach(m=>rows.push(['Geschichte',m.name,m.status==='done'?1:0,1,m.status==='done'?'Abgeschlossen':m.status==='watch'?'Vorher prüfen':'Aktuell',m.note||'']));(d.storyDiary||[]).forEach(x=>rows.push(['Geschichte-Tagebuch',x.title,x.date,x.character,x.next||'',x.summary||'']));(d.warnings||[]).forEach(w=>rows.push(['Warnung',w.name,'','',w.when||'',w.note||'']));awards.forEach((a,i)=>rows.push(['Xbox-Erfolg',a[0],awardState[i]?1:0,1,awardState[i]?'Freigeschaltet':'Offen',a[2]]));JSON.parse(localStorage.getItem('gta6-own-places-v19')||'[]').forEach(x=>rows.push(['Fundort',x.name,x.status,'',x.cat,(x.loc||'')+' '+(x.char||'')+' '+(x.note||'')]));JSON.parse(localStorage.getItem('gta6-custom-content-v1')||'[]').forEach(x=>rows.push(['Eigener Inhalt',x.name,x.status,'',x.group||'',x.note||'']));(d.databaseItems||[]).forEach(x=>rows.push([x.category,x.name,'','',x.status,(x.character||'')+' '+(x.location||'')+' '+(x.note||'')]));let csv='\\ufeff'+rows.map(r=>r.map(q).join(';')).join('\\r\\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='GTA-VI-Companion-Fortschritt.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  if(file.size>10*1024*1024)throw new Error('Die Datei ist größer als 10 MB.');
+  const raw=JSON.parse(await file.text());
+  const full=raw&&raw.app==='GTA VI Companion'&&raw.progress&&typeof raw.progress==='object';
+  const incoming=full?raw.progress:raw;
+  if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw new Error('Das Dateiformat wird nicht erkannt.');
+  if(incoming.vals!==undefined&&(typeof incoming.vals!=='object'||incoming.vals===null||Array.isArray(incoming.vals)))throw new Error('Die Fortschrittsdaten sind beschädigt.');
+  if(full&&raw.achievements!==undefined&&!Array.isArray(raw.achievements))throw new Error('Die Erfolgsdaten sind beschädigt.');
+  if(full&&raw.ownPlaces!==undefined&&!Array.isArray(raw.ownPlaces))throw new Error('Die Fundortdaten sind beschädigt.');
+  if(full&&raw.mapPins!==undefined&&!Array.isArray(raw.mapPins))throw new Error('Die Kartenmarkierungen sind beschädigt.');
+  if(full&&raw.customContent!==undefined&&!Array.isArray(raw.customContent))throw new Error('Die Daten eigener Inhalte sind beschädigt.');
+  if(full&&raw.screenshotArchive!==undefined&&!Array.isArray(raw.screenshotArchive))throw new Error('Das Screenshot-Archiv ist beschädigt.');
+  if(full&&raw.community!==undefined&&(typeof raw.community!=='object'||raw.community===null||Array.isArray(raw.community)))throw new Error('Die Gemeinschaft-Daten sind beschädigt.');
+  if(incoming.databaseItems!==undefined&&!Array.isArray(incoming.databaseItems))throw new Error('Die Leonida-Datenbank ist beschädigt.');
+  if(!confirm('Backup wirklich importieren? Deine aktuell gespeicherten Daten werden durch den Inhalt der Datei ersetzt. Exportiere vorher bei Bedarf ein aktuelles Backup.'))return;
+  const next={...fresh(),...incoming};
+  next.vals=next.vals&&typeof next.vals==='object'&&!Array.isArray(next.vals)?next.vals:{};
+  next.reqNotes=next.reqNotes&&typeof next.reqNotes==='object'&&!Array.isArray(next.reqNotes)?next.reqNotes:{};
+  for(const k of ['missions','warnings','storyDiary'])next[k]=Array.isArray(next[k])?next[k]:[];next.databaseItems=Array.isArray(next.databaseItems)?next.databaseItems.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).map(x=>({...x,id:String(x.id||('db_'+Math.random().toString(36).slice(2))),category:String(x.category||'Sonstiges'),name:String(x.name||'Ohne Namen'),location:String(x.location||''),character:String(x.character||'Beide'),status:['open','progress','done','check'].includes(x.status)?x.status:'open',note:String(x.note||''),updated:String(x.updated||'')})):[];next.missions=next.missions.map(m=>({...m,character:m.character||'Beide',created:m.created||m.updated||new Date().toISOString(),completedAt:m.completedAt||(m.status==='done'?(m.updated||new Date().toISOString()):'')}));
+  next.character=String(next.character||'Jason');next.checkpoint=String(next.checkpoint||'');next.notes=String(next.notes||'');
+  const nextAwards=full&&Array.isArray(raw.achievements)?raw.achievements.slice(0,awards.length).map(Boolean):[];
+  const nextPlaces=full&&Array.isArray(raw.ownPlaces)?raw.ownPlaces.filter(x=>x&&typeof x==='object'&&typeof x.name==='string'):null;
+  const nextMapPins=full&&Array.isArray(raw.mapPins)?raw.mapPins.filter(x=>x&&typeof x==='object'&&typeof x.name==='string'&&Number.isFinite(Number(x.lon))&&Number.isFinite(Number(x.lat))).map(x=>({name:String(x.name).slice(0,120),lon:Number(x.lon),lat:Number(x.lat),created:String(x.created||'')})):null;
+  // Validate everything before changing the current local save.
+  localStorage.setItem(KEY,JSON.stringify(next));
+  localStorage.setItem('gta6-achievements-v06',JSON.stringify(nextAwards));
+  if(nextPlaces!==null)localStorage.setItem('gta6-own-places-v19',JSON.stringify(nextPlaces));
+  if(nextMapPins!==null)localStorage.setItem('gta6-map3d-pins',JSON.stringify(nextMapPins));
+  if(full)localStorage.setItem('gta6-custom-content-v1',JSON.stringify(Array.isArray(raw.customContent)?raw.customContent.filter(x=>x&&typeof x==='object'&&typeof x.name==='string'):[]));
+  d=next;awardState=nextAwards;
+  if(full){
+   if(Array.isArray(raw.screenshotArchive))localStorage.setItem('kyren361-screenshot-archive-v1',JSON.stringify(raw.screenshotArchive));
+   if(raw.community&&typeof raw.community==='object')localStorage.setItem(COMMUNITY_KEY,JSON.stringify({rating:raw.community.rating??null,comments:Array.isArray(raw.community.comments)?raw.community.comments:[]}));
+  }
+  render();$('saveStatus').textContent='Backup geladen ✓';
+  alert('Backup wurde geladen.');
+ }catch(err){alert('Import nicht möglich: '+(err?.message||'Datei ungültig oder beschädigt.'));}
+ finally{e.target.value='';}
+};
+render();
+
+// v2.6 own fund-place journal with inline editing (no prompt dialogs).
+(()=>{
+ const K='gta6-own-places-v19', $=id=>document.getElementById(id);
+ let items=[],editing=null;try{items=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+ const persist=()=>localStorage.setItem(K,JSON.stringify(items));
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const clearForm=()=>{['pName','pLoc','pNote'].forEach(id=>$(id).value='');$('pCat').selectedIndex=0;$('pStatus').value='open';$('pChar').value='Beide';editing=null;$('pAdd').textContent='Fundort speichern';$('pCancel').classList.add('hidden')};
+ const render=()=>{const q=$('pSearch').value.toLocaleLowerCase('de-DE'),cat=$('pCategoryFilter').value,st=$('pStatusFilter').value,found=items.filter(x=>x.status==='found').length;$('pSummary').textContent=items.length+' Fundorte · '+items.filter(x=>x.status==='open').length+' offen';$('pFoundSummary').textContent=found+' gefunden';$('pList').innerHTML=items.map((x,i)=>({x,i})).filter(o=>(cat==='all'||o.x.cat===cat)&&(st==='all'||o.x.status===st)&&(o.x.name+' '+o.x.loc+' '+o.x.cat+' '+o.x.note+' '+o.x.char).toLocaleLowerCase('de-DE').includes(q)).map(({x,i})=>`<div class="card"><div class="row"><b>${esc(x.name)}</b><span class="pill">${esc(({open:'Noch offen',found:'Gefunden',check:'Im Spiel prüfen'})[x.status]||x.status)}</span></div><div class="muted">${esc(x.cat)} · ${esc(x.loc)} · ${esc(x.char)}</div><p>${esc(x.note)}</p><div class="btnrow"><button data-edit-place="${i}">Bearbeiten</button><button data-del-place="${i}">Löschen</button></div></div>`).join('')||'<p class="muted">Keine Fundorte für diese Filter. Passe die Suche oder Filter an.</p>';};
+ $('pAdd').onclick=()=>{let name=$('pName').value.trim();if(!name){alert('Bitte einen Namen eingeben.');return}const item={cat:$('pCat').value,name,loc:$('pLoc').value.trim(),status:$('pStatus').value,char:$('pChar').value,note:$('pNote').value.trim()};if(editing===null)items.push(item);else items[editing]=item;persist();clearForm();render()};
+ $('pCancel').onclick=()=>clearForm();$('pSearch').oninput=render;$('pCategoryFilter').onchange=render;$('pStatusFilter').onchange=render;
+ $('pList').onclick=e=>{let b=e.target.closest('button');if(!b)return;let i=Number(b.dataset.editPlace??b.dataset.delPlace);if(b.dataset.delPlace!==undefined){if(confirm('Diesen Fundort wirklich löschen?')){items.splice(i,1);if(editing===i)clearForm();persist();render()}return}if(b.dataset.editPlace!==undefined){let x=items[i];editing=i;$('pCat').value=x.cat||'Sonstiges';$('pName').value=x.name||'';$('pLoc').value=x.loc||'';$('pStatus').value=x.status||'open';$('pChar').value=x.char||'Beide';$('pNote').value=x.note||'';$('pAdd').textContent='Änderungen speichern';$('pCancel').classList.remove('hidden');$('pName').focus();}}
+ render();
+})();
+// v2.8: extensible custom-content registry and generic tracker.
+(()=>{
+ const KEY='gta6-custom-content-v1', $=id=>document.getElementById(id);
+ let entries=[];try{const raw=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(raw))entries=raw;}catch(e){}
+ let editingId=null;
+ const statusLabel={open:'Offen',progress:'In Arbeit',done:'Erledigt',check:'Noch prüfen'};
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(entries));return true}catch(e){alert('Speichern fehlgeschlagen. Bitte Speicherplatz freigeben und ein Backup exportieren.');return false}};
+ const clear=()=>{['customGroup','customName','customNote'].forEach(id=>$(id).value='');$('customStatus').value='open';editingId=null;$('customSave').textContent='Eintrag hinzufügen';$('customCancel').classList.add('hidden')};
+ const render=()=>{const q=$('customSearch').value.trim().toLocaleLowerCase('de-DE'),f=$('customFilter').value;const filtered=entries.filter(x=>(f==='all'||x.status===f)&&(`${x.group||''} ${x.name||''} ${x.note||''}`).toLocaleLowerCase('de-DE').includes(q));$('customSummary').textContent=`${entries.length} eigene Einträge`;$('customDone').textContent=`${entries.filter(x=>x.status==='done').length} erledigt`;$('customList').innerHTML=filtered.map(x=>`<div class="card"><div class="row"><b>${esc(x.name)}</b><span class="pill">${statusLabel[x.status]||'Offen'}</span></div><div class="muted">${esc(x.group||'Ohne Bereich')}</div>${x.note?`<p>${esc(x.note)}</p>`:''}<div class="btnrow"><button data-custom-edit="${esc(x.id)}">Bearbeiten</button><button data-custom-delete="${esc(x.id)}">Löschen</button></div></div>`).join('')||'<p class="muted">Keine passenden Einträge vorhanden.</p>'};
+ $('customSave').onclick=()=>{const group=$('customGroup').value.trim(),name=$('customName').value.trim();if(!group||!name){alert('Bitte Bereich und Eintrag ausfüllen.');return}const item={id:editingId||('c_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)),group,name,status:$('customStatus').value,note:$('customNote').value.trim(),updated:new Date().toISOString()};if(editingId){const i=entries.findIndex(x=>x.id===editingId);if(i>=0)entries[i]=item;else entries.push(item)}else entries.push(item);if(save()){clear();render()}};
+ $('customCancel').onclick=clear;$('customSearch').oninput=render;$('customFilter').onchange=render;
+ $('customList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.customEdit||b.dataset.customDelete,i=entries.findIndex(x=>x.id===id);if(i<0)return;if(b.dataset.customDelete!==undefined){if(confirm('Diesen eigenen Eintrag wirklich löschen?')){entries.splice(i,1);if(editingId===id)clear();if(save())render()}return}const x=entries[i];editingId=id;$('customGroup').value=x.group||'';$('customName').value=x.name||'';$('customStatus').value=x.status||'open';$('customNote').value=x.note||'';$('customSave').textContent='Änderungen speichern';$('customCancel').classList.remove('hidden');$('customName').focus()};
+ render();
+ // Small, documented extension surface for future first-party modules.
+ window.GTACompanion=Object.freeze({version:'4.4',getCustomEntries:()=>entries.map(x=>({...x})),registerModule:module=>{if(!module||typeof module.id!=='string'||typeof module.title!=='string'||typeof module.render!=='function')throw new Error('Module benötigen id, title und render().');window.dispatchEvent(new CustomEvent('gta-companion-module-registered',{detail:{id:module.id,title:module.title,render:module.render}}));return true}});
+})();
+</script><script>
+// Independent classic-script watchdog: remains active even if the ES-module engine never starts.
+(()=>{
+ const loading=document.getElementById('loading');
+ const show=(title,detail)=>{if(!loading)return;loading.classList.remove('map-loading');loading.classList.add('map-error');loading.innerHTML='<b>'+title+'</b><small>'+detail+'</small>';};
+ window.__KYREN_MAP_READY__=false;
+ window.addEventListener('error',e=>{if(!window.__KYREN_MAP_READY__)show('Kartenmodul hat einen Fehler','Die Karten-Engine konnte nicht gestartet werden: '+(e.message||'Unbekannter JavaScript-Fehler'));});
+ window.addEventListener('unhandledrejection',e=>{if(!window.__KYREN_MAP_READY__)show('Kartenstart fehlgeschlagen',String(e.reason?.message||e.reason||'Fehler beim Laden der Karten-Engine'));});
+ const loadButton=document.getElementById('load');
+ loadButton?.addEventListener('click',()=>{if(!window.__KYREN_MAP_READY__)show('Kartenrenderer noch nicht bereit','Der Start der Karten-Engine ist fehlgeschlagen oder hängt. Bitte Seite neu laden. Wenn diese Meldung bleibt, ist die externe Engine nicht erreichbar.');},true);
+ setTimeout(()=>{if(!window.__KYREN_MAP_READY__)show('Kartenrenderer startet nicht','Nach 25 Sekunden ist die Karten-Engine noch nicht bereit. Prüfe die Internetverbindung oder sende diesen Screenshot zur Fehlersuche.');},25000);
+})();
+</script><script>
+// KYREN361 native canvas map renderer: no CDN, WebGL, imports or remote map requests.
+(()=>{
+ const $=id=>document.getElementById(id), canvas=$('leonidaCanvas'); if(!canvas)return;
+ const ctx=canvas.getContext('2d',{alpha:false});
+ const state={x:0,y:0,scale:1,night:false,terrain:true,building:true,road:true,rail:true,water:true,land:true};
+ let pins=[];try{pins=JSON.parse(localStorage.getItem('gta6-map3d-pins')||'[]')}catch{}
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const W=1200,H=900;
+ const landPath=[[185,115],[350,75],[500,100],[610,160],[755,145],[900,205],[1015,330],[990,450],[925,530],[900,670],[805,785],[675,820],[570,770],[480,800],[390,740],[315,700],[260,610],[205,540],[160,420],[115,315],[135,205]];
+ const cities=[['VICE CITY',770,275],['PORT GELLHORN',345,610],['AMBROSIA',575,430],['GRASSRIVERS',790,665],['KEYS',900,780],['NORDKÜSTE',390,170]];
+ const roads=[[[220,190],[360,260],[500,310],[650,300],[790,275],[930,330]],[[300,650],[410,560],[550,480],[700,420],[850,390],[955,450]],[[390,150],[430,290],[500,430],[610,570],[710,700]],[[250,420],[410,430],[570,430],[740,480],[900,570]],[[550,105],[590,250],[640,400],[700,560],[790,740]],[[180,320],[320,360],[470,380],[620,360],[770,310]]];
+ const rail=[[[300,650],[410,560],[550,480],[700,420],[850,390]],[[390,150],[430,290],[500,430],[610,570]]];
+ function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;draw();window.__KYREN_MAP_READY__=true;}
+ function tr(p){return [(p[0]-W/2)*state.scale+canvas.width/(devicePixelRatio||1)/2+state.x,(p[1]-H/2)*state.scale+canvas.height/(devicePixelRatio||1)/2+state.y]}
+ function path(points,close=false){ctx.beginPath();points.forEach((p,i)=>{const [x,y]=tr(p);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});if(close)ctx.closePath()}
+ function draw(){if(!ctx)return;const d=Math.min(devicePixelRatio||1,2),cw=canvas.width/d,ch=canvas.height/d;ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle=state.night?'#07131d':'#123746';ctx.fillRect(0,0,cw,ch);
+ // subtle ocean grid
+ ctx.save();ctx.strokeStyle=state.night?'#18313c':'#245362';ctx.lineWidth=1;for(let x=-100;x<cw+100;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,ch);ctx.stroke()}for(let y=-100;y<ch+100;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cw,y);ctx.stroke()}ctx.restore();
+ if(state.land){path(landPath,true);ctx.fillStyle=state.night?'#243b35':'#526b4c';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#9ac0a0';ctx.stroke();}
+ if(state.terrain){for(let i=0;i<8;i++){const pts=landPath.map(([x,y])=>[600+(x-600)*(1-i*.035),450+(y-450)*(1-i*.035)]);path(pts,true);ctx.strokeStyle=state.night?'#45665b66':'#d0c28a55';ctx.lineWidth=1.2;ctx.stroke()}}
+ // wetland / lake motifs
+ if(state.water){ctx.fillStyle='#28657a';[[460,300,75,38],[690,560,95,42],[330,500,50,24],[830,700,70,25]].forEach(([x,y,rx,ry])=>{const [a,b]=tr([x,y]);ctx.beginPath();ctx.ellipse(a,b,rx*state.scale,ry*state.scale,-.3,0,Math.PI*2);ctx.fill()})}
+ if(state.building){cities.forEach(([n,x,y],i)=>{const [a,b]=tr([x,y]);ctx.fillStyle=state.night?'#d36d8b':'#d5a56d';for(let j=0;j<7+i%3;j++){const ox=(j%4-1.5)*9*state.scale,oy=(Math.floor(j/4)-.5)*9*state.scale;ctx.fillRect(a+ox-3*state.scale,b+oy-3*state.scale,6*state.scale,6*state.scale)}})}
+ if(state.road){roads.forEach((r,i)=>{path(r);ctx.strokeStyle=state.night?'#f0a8a2':'#e5d5a9';ctx.lineWidth=(i===0?5:3)*state.scale;ctx.lineCap='round';ctx.stroke();path(r);ctx.strokeStyle=state.night?'#735c69':'#9b8c6f';ctx.lineWidth=Math.max(.7,1)*state.scale;ctx.stroke()})}
+ if(state.rail){rail.forEach(r=>{path(r);ctx.strokeStyle='#d5e0e5';ctx.lineWidth=1.8*state.scale;ctx.setLineDash([6*state.scale,4*state.scale]);ctx.stroke();ctx.setLineDash([])})}
+ ctx.setLineDash([]);ctx.textAlign='center';cities.forEach(([n,x,y])=>{const [a,b]=tr([x,y]);ctx.fillStyle='#fff';ctx.font=`bold ${clamp(13*state.scale,9,18)}px -apple-system, sans-serif`;ctx.shadowColor='#07131d';ctx.shadowBlur=5;ctx.fillText(n,a,b-17*state.scale);ctx.shadowBlur=0});
+ pins.forEach(p=>{const x=Number.isFinite(p.mx)?p.mx:600,y=Number.isFinite(p.my)?p.my:450,[a,b]=tr([x,y]);ctx.fillStyle='#ffbf55';ctx.strokeStyle='#251b16';ctx.lineWidth=2;ctx.beginPath();ctx.arc(a,b,7*clamp(state.scale,.7,1.8),0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillText(p.name||'Pin',a+10,b-8)})
+ ctx.fillStyle='#d5edf0';ctx.font='11px sans-serif';ctx.textAlign='left';ctx.fillText('KYREN361 · SCHEMATISCHE EIGENKARTE',12,ch-14);
+ }
+ function savePins(){try{localStorage.setItem('gta6-map3d-pins',JSON.stringify(pins))}catch{};renderPins()}
+ function renderPins(){const el=$('pins');if(!el)return;el.innerHTML=pins.map((p,i)=>`<div class="pin">📍 ${String(p.name||'Pin').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))} <button data-remove="${i}">Entfernen</button></div>`).join('')||'<p class="muted">Noch keine eigenen Markierungen.</p>'}
+ function setMsg(t){$('state').textContent=t}
+ $('load').onclick=()=>{draw();setMsg('Eigene Karte neu gezeichnet ✓');$('info').textContent='Renderer läuft lokal – keine externe Engine erforderlich.'};
+ $('terrain').onclick=()=>{state.terrain=!state.terrain;$('layer-terrain').checked=state.terrain;draw()};
+ $('reset').onclick=()=>{state.x=0;state.y=0;state.scale=1;draw();setMsg('Ansicht zurückgesetzt')};
+ $('night').onclick=()=>{state.night=!state.night;$('night').textContent=state.night?'Tagmodus':'Nachtmodus';draw()};
+ ['terrain','building','road','rail','water','land'].forEach(k=>$('layer-'+k).addEventListener('change',e=>{state[k]=e.target.checked;draw()}));
+ $('addMarker').onclick=()=>{const name=$('markerName').value.trim();if(!name){$('info').textContent='Bitte zuerst einen Namen eingeben.';return}pins.push({name,mx:600,my:450,created:new Date().toISOString()});$('markerName').value='';savePins();draw();$('info').textContent='Markierung in der Kartenmitte gespeichert.'};
+ $('pins').onclick=e=>{const b=e.target.closest('[data-remove]');if(!b)return;pins.splice(Number(b.dataset.remove),1);savePins();draw()};
+ let pointers=new Map(),last=null,startDist=0,startScale=1;
+ canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.offsetX,e.offsetY]);last=[e.offsetX,e.offsetY];if(pointers.size===2){const a=[...pointers.values()];startDist=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);startScale=state.scale}});
+ canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.offsetX,e.offsetY]);if(pointers.size===1&&last){state.x+=e.offsetX-last[0];state.y+=e.offsetY-last[1];last=[e.offsetX,e.offsetY];draw()}else if(pointers.size===2){const a=[...pointers.values()],dist=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(startDist>0)state.scale=clamp(startScale*dist/startDist,.55,3.8);draw()}});
+ const end=e=>{pointers.delete(e.pointerId);last=null;if(pointers.size<2)startDist=0};canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);
+ canvas.addEventListener('wheel',e=>{e.preventDefault();state.scale=clamp(state.scale*(e.deltaY<0?1.12:.89),.55,3.8);draw()},{passive:false});
+ if('ResizeObserver' in window)new ResizeObserver(()=>requestAnimationFrame(resize)).observe($('viewport'));else window.addEventListener('resize',resize);document.querySelector('[data-tab="map"]')?.addEventListener('click',()=>{requestAnimationFrame(()=>requestAnimationFrame(resize));});
+ renderPins();requestAnimationFrame(resize);setMsg('Eigener Kartenrenderer bereit ✓');$('info').textContent='Die Karte wird vollständig lokal gezeichnet. Die geografische Form ist vorläufig schematisch.';
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+// KYREN361 Screenshot archive: local, reviewable records; no false claim of AI/OCR.
+(()=>{
+ const $=id=>document.getElementById(id); if(!$('scanFile'))return;
+ const key='kyren361-screenshot-archive-v1'; let entries=[]; let currentFile=null;
+ try{entries=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(entries))entries=[]}catch{}
+ let previewUrl='';
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function save(){try{localStorage.setItem(key,JSON.stringify(entries))}catch(e){alert('Speicher voll. Bitte entferne ältere Einträge oder kleinere Bilder verwenden.');}render()}
+ function render(){
+  const q=($('scanSearch').value||'').toLowerCase(),f=$('scanFilter').value;
+  const list=entries.filter(x=>(f==='all'||x.status===f)&&[x.name,x.category,x.location,x.route,x.ocrText].join(' ').toLowerCase().includes(q));
+  $('scanCount').textContent=entries.length+' Einträge';
+  $('scanEntries').innerHTML=list.map(x=>`<div class="req"><div class="row"><b>${esc(x.name)}</b><span class="pill">${x.status==='done'?'Gefunden ✓':x.status==='open'?'Noch offen':'Noch prüfen'}</span></div><div class="muted">${esc(x.category)} · ${esc(x.location||'Fundort offen')}</div>${x.route?`<p>${esc(x.route)}</p>`:''}${x.ocrText?`<details><summary>Erkannter Text</summary><pre>${esc(x.ocrText)}</pre></details>`:''}<div class="btnrow"><button data-scan-status="${esc(x.id)}" data-next="${x.status==='done'?'open':'done'}">${x.status==='done'?'Als offen markieren':'Als gefunden markieren'}</button><button data-scan-del="${esc(x.id)}">Entfernen</button></div></div>`).join('')||'<p class="muted">Keine passenden Einträge.</p>';
+ }
+
+ function suggestOCR(){
+  const raw=$('scanOCRText').value||'';
+  const lines=raw.split(/\r?\n/).map(x=>x.replace(/[|¦]/g,'I').trim()).filter(x=>x.length>=3);
+  const unique=[...new Set(lines)].slice(0,20);
+  $('ocrSuggestions').innerHTML=unique.length?'<b>Textvorschläge – antippen zum Übernehmen:</b><div class="btnrow" style="flex-wrap:wrap;margin-top:6px">'+unique.map((x,i)=>`<button type="button" data-ocr-line="${i}">${esc(x.slice(0,70))}</button>`).join('')+'</div><small>Die Vorschläge stammen nur aus der Texterkennung, nicht aus einer geprüften GTA-VI-Datenbank.</small>':'Keine verwertbaren Textzeilen gefunden.';
+  $('ocrSuggestions').dataset.lines=JSON.stringify(unique);
+  const words=[...new Set((raw.toLowerCase().match(/[a-zäöüß0-9]{4,}/g)||[]).filter(w=>!['eine','einer','eines','diese','dieser','dieses','screenshot','mission','fundort','gegenstand'].includes(w)))];
+  const scored=entries.map(x=>{const hay=[x.name,x.location,x.route,x.ocrText].join(' ').toLowerCase();const hits=words.filter(w=>hay.includes(w));return {x,hits}}).filter(z=>z.hits.length).sort((a,b)=>b.hits.length-a.hits.length).slice(0,5);
+  $('scanMatches').innerHTML='<b>Abgleich mit deinem Archiv</b>'+(scored.length?'<p class="muted">Ähnliche bereits gespeicherte Einträge (Textübereinstimmung, keine Bilderkennung):</p>'+scored.map(z=>`<div class="req"><b>${esc(z.x.name)}</b><div class="muted">${esc(z.x.category)} · ${esc(z.x.location||'Fundort offen')} · ${z.hits.length} Texttreffer</div></div>`).join(''):'<p class="muted">Keine ähnlichen gespeicherten Einträge gefunden.</p>')+'<small class="muted">Der Abgleich nutzt nur OCR-Text und dein lokales Archiv. Er bestätigt keine GTA-VI-Fundorte.</small>';
+ }
+ $('scanOCRText').addEventListener('input',suggestOCR);
+ $('ocrSuggestions').addEventListener('click',e=>{
+  const b=e.target.closest('[data-ocr-line]');if(!b)return;
+  let lines=[];try{lines=JSON.parse($('ocrSuggestions').dataset.lines||'[]')}catch{}
+  const value=lines[Number(b.dataset.ocrLine)]||'';
+  if(!$('scanName').value.trim())$('scanName').value=value;
+  else if(!$('scanLocation').value.trim())$('scanLocation').value=value;
+  else $('scanRoute').value=($('scanRoute').value?$('scanRoute').value+'\\n':'')+value;
+ });
+ $('scanFile').addEventListener('change',e=>{
+  const file=e.target.files?.[0]; if(!file)return; currentFile=file;
+  if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);
+  $('scanPreview').innerHTML=`<img src="${previewUrl}" alt="Ausgewählter Spiel-Screenshot" style="display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:10px"><small class="muted">${esc(file.name)} · ${(file.size/1024/1024).toFixed(1)} MB</small>`;
+ });
+
+ $('runOCR').addEventListener('click',async()=>{
+  if(!currentFile){alert('Bitte zuerst einen Screenshot auswählen.');return}
+  if(!window.Tesseract){$('ocrState').textContent='OCR-Bibliothek konnte nicht geladen werden. Bitte Internetverbindung prüfen.';return}
+  const btn=$('runOCR');btn.disabled=true;$('ocrState').textContent='Texterkennung wird geladen …';
+  try{
+   const worker=await Tesseract.createWorker('deu+eng',1,{logger:m=>{
+    if(m.status==='recognizing text')$('ocrState').textContent='Text wird erkannt: '+Math.round((m.progress||0)*100)+' %';
+    else if(m.status)$('ocrState').textContent=m.status;
+   }});
+   const result=await worker.recognize(currentFile);
+   await worker.terminate();
+   const text=(result.data.text||'').trim();
+   $('scanOCRText').value=text;suggestOCR();
+   $('ocrState').textContent=text?'Erkennung abgeschlossen. Bitte Text prüfen; OCR kann sich verlesen.':'Kein lesbarer Text gefunden.';
+   if(text&&!$('scanName').value.trim())$('scanName').value=text.split(/\r?\n/).map(x=>x.trim()).find(x=>x.length>2)||'';
+  }catch(err){$('ocrState').textContent='Texterkennung fehlgeschlagen: '+(err?.message||'Unbekannter Fehler');}
+  finally{btn.disabled=false}
+ });
+ $('saveScan').addEventListener('click',()=>{
+  const name=$('scanName').value.trim();if(!name){alert('Bitte zuerst einen Namen oder Gegenstand eintragen.');return}
+  entries.unshift({id:'sc_'+Date.now().toString(36),name,category:$('scanCategory').value,location:$('scanLocation').value.trim(),route:$('scanRoute').value.trim(),ocrText:$('scanOCRText').value.trim(),status:$('scanStatus').value,created:new Date().toISOString()});
+  ['scanName','scanLocation','scanRoute'].forEach(id=>$(id).value='');$('scanFile').value='';$('scanPreview').textContent='Screenshot wurde nicht dauerhaft gespeichert; Angaben wurden im Archiv gespeichert.';save();
+ });
+ $('scanSearch').addEventListener('input',render);$('scanFilter').addEventListener('change',render);
+ $('scanEntries').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=entries.find(x=>x.id===b.dataset.scanStatus||x.id===b.dataset.scanDel);if(!x)return;if(b.dataset.scanDel){entries=entries.filter(y=>y!==x)}else{x.status=b.dataset.next}save()});
+ render();
+})();
+</script>
+
+<script>
+/* KYREN361: export/import local map pins; imports are validated and merged. */
+(()=> {
+ const key='gta6-map3d-pins';
+ const $=id=>document.getElementById(id);
+ const read=()=>{try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch{return []}};
+ $('exportMapPins')?.addEventListener('click',()=>{
+  const pins=read();
+  const backup={format:'KYREN361-map-pins',version:1,exportedAt:new Date().toISOString(),pins};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='KYREN361-Fundorte-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const info=$('info');if(info)info.textContent=pins.length+' Fundort-Markierungen wurden als JSON-Sicherung exportiert.';
+ });
+ $('importMapPins')?.addEventListener('click',()=>$('importMapPinsFile')?.click());
+ $('importMapPinsFile')?.addEventListener('change',async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  try{
+   if(file.size>5*1024*1024)throw new Error('Die Sicherungsdatei ist größer als 5 MB.');
+   const parsed=JSON.parse(await file.text()),incoming=Array.isArray(parsed)?parsed:parsed?.pins;
+   if(!Array.isArray(incoming))throw new Error('Die Datei enthält keine Fundortliste.');
+   const valid=incoming.filter(p=>p&&typeof p.name==='string'&&p.name.trim()&&(
+    (Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon)))||
+    (Number.isFinite(Number(p.x))&&Number.isFinite(Number(p.z)))
+   )).map(p=>({name:p.name.trim(),created:typeof p.created==='string'?p.created:new Date().toISOString(),...(Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))?{lat:Number(p.lat),lon:Number(p.lon)}:{x:Number(p.x),z:Number(p.z)})}));
+   if(!valid.length)throw new Error('Keine gültigen Fundorte in der Datei gefunden.');
+   const existing=read(),signature=p=>[p.name,p.created,p.lat??'',p.lon??'',p.x??'',p.z??''].join('|');
+   const known=new Set(existing.map(signature)),merged=[...existing];
+   for(const p of valid)if(!known.has(signature(p))){merged.push(p);known.add(signature(p))}
+   localStorage.setItem(key,JSON.stringify(merged));
+   if(typeof window.KYREN361RefreshMapPins==='function')window.KYREN361RefreshMapPins();
+   const info=$('info');if(info)info.textContent=(merged.length-existing.length)+' neue Fundorte importiert; vorhandene Einträge blieben erhalten.';
+  }catch(err){const info=$('info');if(info)info.textContent='Import nicht möglich: '+err.message}
+  finally{e.target.value=''}
+ });
+})();
+</script>
+
+<script type="module" src="./map3d.js?v=77"></script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+<script>
+// KYREN361 sound system · original Web Audio effects, no external audio assets.
+(()=>{
+ const KEY='kyren361-sound-settings-v1';
+ let settings={enabled:true,volume:35};
+ try{settings={...settings,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+ const panel=document.getElementById('kySoundPanel');
+ if(!panel)return;
+ const toggle=document.getElementById('kySoundToggle');
+ const volume=document.getElementById('kySoundVolume');
+ const button=document.createElement('button');
+ button.type='button';button.id='kySoundButton';button.textContent='♪ Sound';
+ button.setAttribute('aria-expanded','false');
+ document.querySelector(".ky-app-header")?.append(button);
+ panel.classList.add('hidden');
+ toggle.textContent=settings.enabled?'Sound an':'Sound aus';
+ toggle.setAttribute('aria-pressed',String(settings.enabled));
+ volume.value=String(settings.volume);
+ let ctx=null;
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(settings))}catch{}};
+ const patterns={
+  navigation:[[660,.055,'sine',0],[880,.075,'sine',.055]],
+  button:[[520,.045,'sine',0]],
+  toggle:[[420,.045,'triangle',0],[620,.06,'triangle',.045]],
+  map:[[300,.035,'sine',0],[390,.045,'sine',.035]],
+  success:[[523,.07,'sine',0],[659,.07,'sine',.075],[784,.12,'sine',.15]],
+  complete:[[523,.09,'sine',0],[659,.09,'sine',.1],[784,.09,'sine',.2],[1046,.2,'sine',.3]],
+  notification:[[740,.06,'sine',0],[988,.08,'sine',.075]],
+  warning:[[260,.11,'triangle',0],[190,.14,'triangle',.12]]
+ };
+ function play(name){
+  if(!settings.enabled||settings.volume<=0)return;
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+   ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();
+   const now=ctx.currentTime,amp=(settings.volume/100)*.11;
+   (patterns[name]||patterns.button).forEach(([freq,dur,type,delay])=>{
+    const osc=ctx.createOscillator(),gain=ctx.createGain(),start=now+delay;
+    osc.type=type;osc.frequency.setValueAtTime(freq,start);
+    gain.gain.setValueAtTime(.0001,start);
+    gain.gain.exponentialRampToValueAtTime(Math.max(.0002,amp),start+.012);
+    gain.gain.exponentialRampToValueAtTime(.0001,start+dur);
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+dur+.02);
+   });
+  }catch{}
+ }
+ button.addEventListener('click',()=>{panel.classList.toggle('hidden');button.setAttribute('aria-expanded',String(!panel.classList.contains('hidden')));play('toggle')});
+ toggle.addEventListener('click',()=>{settings.enabled=!settings.enabled;toggle.textContent=settings.enabled?'Sound an':'Sound aus';toggle.setAttribute('aria-pressed',String(settings.enabled));save();if(settings.enabled)play('toggle')});
+ volume.addEventListener('input',()=>{settings.volume=Number(volume.value);save();if(settings.enabled&&settings.volume>0)play('button')});
+ document.addEventListener('click',e=>{
+  const nav=e.target.closest('nav button');if(nav&&nav!==button){play('navigation');return}
+  if(e.target.closest('#kySoundPanel'))return;
+  const target=e.target.closest('button');if(target){if(target.dataset.sound==='success')play('success');else if(target.dataset.sound==='complete')play('complete');else play('button');return}
+  if(e.target.closest('#map #viewport'))play('map');
+ },true);
+ document.addEventListener('change',e=>{
+  if(e.target.matches('input[type=checkbox],select'))play('toggle');
+ },true);
+ const overall=document.getElementById('overall');
+ if(overall&&'MutationObserver'in window){
+  let completed=false;
+  new MutationObserver(()=>{const n=parseFloat(overall.textContent)||0;if(n>=100&&!completed){completed=true;play('complete')}if(n<100)completed=false}).observe(overall,{childList:true,characterData:true,subtree:true});
+ }
+ const nativeAlert=window.alert.bind(window);
+ window.alert=(message)=>{const s=String(message||'').toLowerCase();play(/warn|fehler|fehlgeschlagen|bitte zuerst|nicht möglich/.test(s)?'warning':'notification');nativeAlert(message)};
+ window.KYREN361Sounds=Object.freeze({play,patterns:Object.keys(patterns)});
+})();
+</script>
+<script>
+(()=>{
+ const KEY='kyren361-music-v1';let s={on:true,volume:18};try{s={...s,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+ const $=id=>document.getElementById(id);let ctx=null,nodes=[],timer=null;
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+ function stop(){if(timer)clearInterval(timer);timer=null;nodes.forEach(n=>{try{n.stop()}catch{}try{n.disconnect()}catch{}});nodes=[]}
+ function start(){stop();if(!s.on||s.volume<=0)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=ctx||new AC();ctx.resume();const master=ctx.createGain();master.gain.value=s.volume/100*.07;master.connect(ctx.destination);nodes.push(master);const chords=[[130.81,196,261.63],[110,164.81,220],[146.83,220,293.66],[98,146.83,196]];let i=0;
+  const play=()=>{const t=ctx.currentTime;chords[i++%4].forEach((hz,j)=>{const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type=j?'triangle':'sine';o.frequency.value=hz;f.type='lowpass';f.frequency.value=520;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(j?.12:.28,t+1.4);g.gain.exponentialRampToValueAtTime(.0001,t+5.5);o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+5.6);nodes.push(o)})};play();timer=setInterval(play,5600)}
+ const sync=()=>{$('kyMusicToggle').textContent=s.on?'Musik an':'Musik aus';$('kyStartupMusic').textContent='Hintergrundmusik: '+(s.on?'AN':'AUS');$('kyMusicVolume').value=s.volume};
+ $('kyStartupSound').addEventListener('click',()=>{$('kySoundToggle').click();$('kyStartupSound').textContent=$('kySoundToggle').textContent.toLowerCase().includes('aus')?'Soundeffekte: AUS':'Soundeffekte: AN'});
+ const musicToggle=()=>{s.on=!s.on;save();sync();if(s.on)start();else stop()};
+ $('kyStartupMusic').addEventListener('click',musicToggle);$('kyMusicToggle').addEventListener('click',musicToggle);
+ $('kyMusicVolume').addEventListener('input',e=>{s.volume=Number(e.target.value);save();start()});
+ sync();
+ $('kyStartupGo').addEventListener('click',()=>{if(s.on)start();$('kyStartup').classList.add('ky-exit');document.body.classList.remove('ky-booting');setTimeout(()=>$('kyStartup')?.remove(),850);window.KYREN361Sounds?.play('success')});
+})();
+</script><script src="./supabase-config.js"></script>
+<script type="module" src="./supabase-auth.js"></script>
+<script>
+document.getElementById('kyHeaderAccount')?.addEventListener('click',()=>document.getElementById('kyAuthButton')?.click());
+</script>
+<script>
+/* Zuverlässiger Kartenstart: begrenztes Warten auf das 3D-Modul und erneuter Versuch nach Fehlern. */
+(()=>{
+ let waiting=false;
+ const startMap=()=>{
+  const map=document.getElementById('map');
+  if(!map||map.classList.contains('hidden')||waiting)return;
+  waiting=true;
+  const started=Date.now();
+  const go=()=>{
+   if(typeof window.KYREN361LoadMap==='function'){
+    waiting=false;
+    try{window.KYREN361LoadMap()}catch(err){
+     const state=document.getElementById('state');
+     const info=document.getElementById('info');
+     if(state)state.textContent='3D-Kartenmodul konnte nicht gestartet werden';
+     if(info)info.textContent=err?.message||'Bitte Internetverbindung prüfen und Karte erneut öffnen.';
+    }
+    return;
+   }
+   if(Date.now()-started<15000){setTimeout(go,250);return}
+   waiting=false;
+   const state=document.getElementById('state');
+   const info=document.getElementById('info');
+   if(state)state.textContent='3D-Kartenmodul nicht erreichbar';
+   if(info)info.textContent='Das Kartenmodul wurde nicht geladen. Bitte Internetverbindung prüfen und den Kartenbereich erneut öffnen.';
+  };
+  go();
+ };
+ document.addEventListener('click',e=>{
+  if(e.target.closest('[data-tab="map"]'))setTimeout(startMap,80);
+ },true);
+ const map=document.getElementById('map');
+ if(map)new MutationObserver(startMap).observe(map,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+</body></html>

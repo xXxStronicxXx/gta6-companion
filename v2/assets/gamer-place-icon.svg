@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Gamer Place</title><desc id="desc">Goldenes GP-Monogramm in einem sechseckigen Rahmen auf dunklem Hintergrund.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#29313b"/><stop offset="1" stop-color="#101318"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3dda8"/><stop offset=".5" stop-color="#d8b36a"/><stop offset="1" stop-color="#9d7840"/></linearGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/><rect x="17" y="17" width="478" height="478" rx="100" fill="none" stroke="#d8b36a" stroke-opacity=".16" stroke-width="2"/>
+<path d="M256 56 422 152v208L256 456 90 360V152L256 56Z" fill="#171c23" stroke="url(#gold)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M302 157H220c-56 0-94 38-94 99s38 99 94 99h44v-75h-49v-43h130v118H220c-81 0-137-56-137-99s56-99 137-99h82Z" fill="url(#gold)" filter="url(#glow)"/>
+<path d="M266 157h62c48 0 78 30 78 73s-30 73-78 73h-62v-51h58c15 0 24-8 24-22s-9-22-24-22h-58Z" fill="url(#gold)"/>
+<path d="M145 388h222" stroke="#d8b36a" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>
+</svg>
