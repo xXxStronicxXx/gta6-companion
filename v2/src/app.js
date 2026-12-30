@@ -399,7 +399,10 @@ function renderDashboardPreview() {
         const achievementProgress = getAchievementProgress(Array.isArray(game.achievements) ? game.achievements : []);
         const progressParts = [];
         if (objectiveProgress.total) progressParts.push(`Ziele ${objectiveProgress.completed}/${objectiveProgress.total}`);
-        if (achievementProgress.total) progressParts.push(`Erfolge ${achievementProgress.unlocked}/${achievementProgress.total}`);
+        if (achievementProgress.total) {
+          progressParts.push(`Erfolge ${achievementProgress.unlocked}/${achievementProgress.total}`);
+          progressParts.push(`GS ${achievementProgress.unlockedGamerscore}/${achievementProgress.gamerscore}`);
+        }
         copy.textContent = progressParts.length ? progressParts.join(" · ") : "Dein persönlicher Game Hub";
         copy.className = "dashboard-game-progress";
         body.append(status, title, copy);
