@@ -2,8 +2,10 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.11.0
+## Aktueller Entwicklungsstand — v0.12.0
 
+- Support-Bereich zeigt die letzten fünf lokal gespeicherten Meldungen mit Typ, Zeitpunkt, lokaler ID und Status
+- Meldungen erhalten eine eindeutige lokale Kennung; Übersicht aktualisiert sich direkt nach dem Speichern
 - Integrierter Support-Bereich mit FAQ zu lokaler Speicherung, Backups, Xbox-Synchronisierung und Browserdaten
 - Direkte Verknüpfungen zu lokalem Feedbackformular, Diagnosewerkzeug und Backup-Export
 - Support-Status klar gekennzeichnet: noch kein Server-Posteingang oder Ticket-System; Meldungen bleiben lokal
