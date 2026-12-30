@@ -2,7 +2,14 @@
 
 Die neue, modulare Grundlage für Gamer Place. Der bisherige Projektinhalt im Repository-Root bleibt unangetastet.
 
-## Aktueller Entwicklungsstand — v0.33.0
+## Aktueller Entwicklungsstand — v0.34.0
+
+- Konto-Oberfläche mit Anmeldung, Registrierung, Passwort-Reset, E-Mail-Bestätigung und Abmeldung vorbereitet.
+- Authentifizierungsmodul nutzt Supabase Auth über den offiziellen JavaScript-Client, sobald URL und Publishable/Anon-Key in `src/core/auth-config.js` eingetragen sind.
+- Keine Zugangsdaten oder Server-Schlüssel hinterlegt; echte Konten funktionieren erst nach Freigabe und Einrichtung des Supabase-Projekts.
+- Bestehende lokale Spieldaten sind noch nicht an Benutzerkonten gebunden und werden nicht zwischen Geräten synchronisiert.
+- Keine Änderungen am gehosteten Supabase-Projekt vorgenommen.
+
 
 - Neuer Assistent als schwebendes Chatfenster mit Schnellfragen zu Rang, Spielebibliothek und Gaming-History.
 - Lokale Vorschau liest ausschließlich ausgewählte, bereinigte Profildaten, Rangwerte, Spielnamen/-status und die letzten fünf Chronik-Einträge.
