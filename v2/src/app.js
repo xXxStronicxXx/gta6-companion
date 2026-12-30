@@ -8,7 +8,7 @@ import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
 
 const app = {
-  version: "0.31.0",
+  version: "0.32.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
@@ -198,7 +198,7 @@ function renderRank() {
   const prestigeList = document.querySelector("#prestige-ladder");
   if (prestigeList) prestigeList.innerHTML = Array.from({ length: 10 }, (_, i) => { const n = i + 1; const state = n <= rank.prestige ? "ERREICHT" : n === rank.prestige + 1 && rank.canPrestige ? "BEREIT" : "GESPERRT"; return `<div class="prestige-item"><b>${String(n).padStart(2, "0")}</b><strong>PRESTIGE ${n}</strong><small>${state}</small></div>`; }).join("");
   const levelList = document.querySelector("#rank-level-ladder");
-  if (levelList) levelList.innerHTML = Array.from({ length: 70 }, (_, i) => { const n = i + 1; const state = n < rank.level ? "✓" : n === rank.level ? "AKTUELL" : "—"; return `<div class="rank-level-item${n === rank.level ? " current" : ""}"><b>${String(n).padStart(2, "0")}</b><span>LEVEL</span><small>${state}</small></div>`; }).join("");
+  if (levelList) levelList.innerHTML = Array.from({ length: 70 }, (_, i) => { const n = i + 1; const state = n < rank.level ? "✓" : n === rank.level ? "AKTUELL" : "—"; const title = n >= 60 ? "KOMMANDANT" : n >= 50 ? "OBERST" : n >= 40 ? "MAJOR" : n >= 30 ? "HAUPTMANN" : n >= 20 ? "LEUTNANT" : n >= 10 ? "VETERAN" : "REKRUT"; return `<div class="rank-level-item${n === rank.level ? " current" : ""}"${n === rank.level ? ` aria-current="step"` : ""} title="Level ${n} · ${title}"><b>${String(n).padStart(2, "0")}</b><span>${title}</span><small>${state}</small></div>`; }).join("");
 }
 
 function playRankUpSound() {
