@@ -273,16 +273,17 @@ test("rank XP awards are validated and deduplicated by event key", () => {
   assert.equal(awardRankXp(first.state, -10, "bad").awarded, false);
 });
 
-test("rank caps at level 55 and prestige resets current XP but preserves lifetime XP", () => {
-  const atMax = getRankProgress({ xp: 54000, totalXp: 54000 });
-  assert.equal(atMax.level, 55);
+test("rank caps at level 70 and prestige resets current XP but preserves lifetime XP", () => {
+  const atMax = getRankProgress({ xp: 69000, totalXp: 69000 });
+  assert.equal(atMax.level, 70);
   assert.equal(atMax.canPrestige, true);
   const result = prestigeRank(atMax);
   assert.equal(result.changed, true);
   assert.equal(result.state.prestige, 1);
   assert.equal(result.state.xp, 0);
-  assert.equal(result.state.totalXp, 54000);
+  assert.equal(result.state.totalXp, 69000);
   assert.equal(prestigeRank({ xp: 1000 }).changed, false);
+  assert.equal(prestigeRank({ xp: 69000, prestige: 10 }).reason, "prestige-limit");
 });
 
 import { GAME_CATALOG, searchCatalog, findCatalogGame } from "../src/core/catalog.js";
