@@ -64,8 +64,8 @@ export function buildCloudSyncPreview(input = {}) {
       game_name: String(game.name || "").trim(),
       platform: String(game.platform || "").trim(),
       game_data: gameData,
-      created_at: safeDate(game.addedAt),
-      updated_at: safeDate(game.updatedAt)
+      ...(safeDate(game.addedAt) ? { created_at: safeDate(game.addedAt) } : {}),
+      ...(safeDate(game.updatedAt) ? { updated_at: safeDate(game.updatedAt) } : {})
     });
 
     for (const objective of Array.isArray(game.objectives) ? game.objectives : []) {
@@ -131,7 +131,7 @@ export function buildCloudSyncPreview(input = {}) {
         prestige: Number.isSafeInteger(rank.prestige) && rank.prestige >= 0 ? rank.prestige : 0
       }
     },
-    updated_at: safeDate(profile.updatedAt)
+    ...(safeDate(profile.updatedAt) ? { updated_at: safeDate(profile.updatedAt) } : {})
   };
 
   if (games.length !== mappedGames.length) warnings.push("Mindestens ein Spiel konnte wegen fehlender oder doppelter UUID nicht abgebildet werden.");
