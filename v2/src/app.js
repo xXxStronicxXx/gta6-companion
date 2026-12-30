@@ -672,7 +672,7 @@ function exportLocalBackup() {
   showAppMessage("Lokales Backup erstellt. Bewahre die JSON-Datei sicher auf.", "success");
 }
 
-const backupKeys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings"];
+const backupKeys = ["gamer-place-demo-games", "gamer-place-demo-profile", "gamer-place-demo-history", "gamer-place-demo-feedback", "gamer-place-tutorial-complete", "gamer-place-settings", "gamer-place-smart-sync-batch"];
 
 function validateBackup(backup) {
   if (!backup || typeof backup !== "object" || backup.product !== "Gamer Place" || backup.backupVersion !== 1 || !backup.data || typeof backup.data !== "object" || Array.isArray(backup.data)) {
@@ -716,6 +716,8 @@ async function importLocalBackup(file) {
     showAppMessage("Wiederherstellung fehlgeschlagen. Die vorherigen Daten wurden soweit möglich zurückgesetzt.", "error");
     return;
   }
+  activeScanBatch = normalizeScanBatch(readJson(scanBatchKey, null));
+  renderSyncBatch();
   renderProfile(readProfile());
   renderGames();
   renderHistory();
