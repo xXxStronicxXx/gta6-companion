@@ -8,7 +8,7 @@ import { findCatalogGame, searchCatalog } from "./core/catalog.js";
 import { createScanBatch, addScanFiles, removeScanItem, clearScanBatch, normalizeScanBatch, getScanBatchSummary } from "./core/smart-sync.js";
 
 const app = {
-  version: "0.26.0",
+  version: "0.27.0",
   storageKey: "gamer-place-foundation",
   tutorialKey: "gamer-place-tutorial-complete",
   profileKey: "gamer-place-demo-profile",
