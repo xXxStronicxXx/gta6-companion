@@ -268,3 +268,22 @@ body{background:#111210;color:var(--text)}
 /* Profile avatar presets, restrained to the dashboard's graphite and muted khaki palette */
 #player-avatar-style{width:100%;padding:11px 12px;border:1px solid #34362e;border-radius:8px;background:#1a1b18;color:#e8e8df;font:inherit}
 .profile-preview .avatar{background:#34352d;color:#c3b987;border:1px solid #6c674e}
+
+
+/* v0.11.0 — in-app support center */
+.support-center{margin-top:30px;padding:18px;border:1px solid #30312b;border-radius:14px;background:linear-gradient(145deg,#191a17,#171815)}
+.support-center .section-title-row{margin:0 0 8px}
+.support-intro{max-width:760px;margin:0 0 16px;color:var(--muted);font-size:10px;line-height:1.7}
+.support-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px}
+.support-card{min-width:0;padding:15px;border:1px solid #30312b;border-radius:10px;background:#1e1f1b}
+.support-icon{display:grid;place-items:center;width:30px;height:30px;margin-bottom:12px;border-radius:8px;background:#302f25;color:#b8ad7d;font-size:17px}
+.support-card h3{margin:0 0 10px;font-size:13px;color:var(--text)}
+.support-card p,.support-card small{display:block;color:#a5a69c;font-size:9px;line-height:1.65}
+.support-card details{padding:9px 0;border-top:1px solid #30312b}
+.support-card summary{cursor:pointer;color:#d9d9cf;font-size:9px;font-weight:650;line-height:1.5}
+.support-card details p{margin:7px 0 0}
+.support-card button{width:100%;margin-top:9px;justify-content:center}
+.support-card small{margin-top:12px;color:#85867d}
+.support-status{margin:13px 0 0;color:#7f8076;font-size:8px;line-height:1.5}
+@media(max-width:900px){.support-grid{grid-template-columns:1fr 1fr}.support-card:first-child{grid-column:1/-1}}
+@media(max-width:600px){.support-center{padding:14px;margin-top:24px}.support-grid{grid-template-columns:1fr}.support-card:first-child{grid-column:auto}.support-card{padding:13px}}
