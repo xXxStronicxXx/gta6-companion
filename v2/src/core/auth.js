@@ -7,7 +7,8 @@ export function validateAuthInput({ email = "", password = "", confirmPassword =
   const normalizedEmail = String(email).trim().toLowerCase();
   if (!emailPattern.test(normalizedEmail)) return { valid: false, message: "Bitte gib eine gültige E-Mail-Adresse ein." };
   if (password && password.length < 8) return { valid: false, message: "Das Passwort muss mindestens 8 Zeichen haben." };
-  if (confirmPassword && password !== confirmPassword) return { valid: false, message: "Die Passwörter stimmen nicht überein." };
+  const hasConfirmation = Object.prototype.hasOwnProperty.call(arguments[0] ?? {}, "confirmPassword");
+  if (hasConfirmation && password !== confirmPassword) return { valid: false, message: "Die Passwörter stimmen nicht überein." };
   return { valid: true, email: normalizedEmail };
 }
 
