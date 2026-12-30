@@ -528,3 +528,37 @@ test("cloud game ID storage does not write when UUID creation fails", () => {
   assert.equal(result.valid, false);
   assert.equal(values.has(CLOUD_GAME_ID_MAP_KEY), false);
 });
+
+
+import { prepareLocalCloudPreview } from "../src/core/cloud-preview.js";
+
+test("local cloud preview prepares stable IDs and returns rows without uploading", () => {
+  const values = installStorage();
+  const result = prepareLocalCloudPreview({
+    userId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+    profile: { name: "Player" },
+    games: [{ id: "local-game", name: "Example Game", platform: "xbox", objectives: [{ id: "goal-1", done: true }] }],
+    history: [{ title: "Game added", type: "game-added", source: "manual", occurredAt: "2026-12-30T10:00:00Z", gameId: "local-game" }]
+  }, globalThis.localStorage, () => "dddddddd-dddd-4ddd-8ddd-dddddddddddd");
+
+  assert.equal(result.valid, true);
+  assert.equal(result.mapping.added, 1);
+  assert.equal(result.preview.user_games[0].id, "dddddddd-dddd-4ddd-8ddd-dddddddddddd");
+  assert.equal(result.preview.game_progress[0].item_key, "goal-1");
+  assert.equal(result.preview.game_history[0].user_game_id, "dddddddd-dddd-4ddd-8ddd-dddddddddddd");
+  assert.ok(values.has(CLOUD_GAME_ID_MAP_KEY));
+  assert.deepEqual(result.preview.xp_ledger, []);
+  assert.deepEqual(result.preview.coin_ledger, []);
+});
+
+test("local cloud preview refuses invalid account IDs and does not lose its stable mapping", () => {
+  const values = installStorage();
+  const result = prepareLocalCloudPreview({
+    userId: "not-a-uuid",
+    games: [{ id: "local-game", name: "Example Game", platform: "xbox" }]
+  }, globalThis.localStorage, () => "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee");
+
+  assert.equal(result.valid, false);
+  assert.equal(values.has(CLOUD_GAME_ID_MAP_KEY), true);
+  assert.match(result.errors.join(" "), /Benutzer-ID/);
+});
