@@ -502,6 +502,7 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
       scoreStat.textContent = `GS ${achievements.unlockedGamerscore}/${achievements.gamerscore}`;
       stats.append(scoreStat);
     }
+    const progressTracks = [];
     if (objectives.total) {
       const track = document.createElement("div");
       track.className = "game-card-progress";
@@ -513,10 +514,22 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
       const fill = document.createElement("span");
       fill.style.width = `${objectives.percent}%`;
       track.append(fill);
-      card.append(platform, title, status, stats, track);
-    } else {
-      card.append(platform, title, status, stats);
+      progressTracks.push(track);
     }
+    if (achievements.total) {
+      const track = document.createElement("div");
+      track.className = "game-card-progress achievement-progress";
+      track.setAttribute("role", "progressbar");
+      track.setAttribute("aria-label", `Erfolgsfortschritt für ${game.name}`);
+      track.setAttribute("aria-valuemin", "0");
+      track.setAttribute("aria-valuemax", "100");
+      track.setAttribute("aria-valuenow", String(achievements.percent));
+      const fill = document.createElement("span");
+      fill.style.width = `${achievements.percent}%`;
+      track.append(fill);
+      progressTracks.push(track);
+    }
+    card.append(platform, title, status, stats, ...progressTracks);
     const open = document.createElement("button");
     open.type = "button";
     open.className = "game-hub-button";
