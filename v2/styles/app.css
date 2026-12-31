@@ -602,3 +602,135 @@ html.user-reduced-motion *,html.user-reduced-motion *::before,html.user-reduced-
 
 .game-card-progress.achievement-progress{margin-top:5px;background:#242a30}
 .game-card-progress.achievement-progress span{background:#aeb8a0}
+
+
+/* v0.36.0 — Gamer Place visual foundation: dark tactical graphite + restrained gaming green */
+:root{
+  --bg:#090b0d;
+  --panel:#14181b;
+  --panel2:#1a2024;
+  --panel3:#22292d;
+  --line:#2b3338;
+  --text:#f1f3f4;
+  --muted:#9aa3a8;
+  --soft:#c2c9cc;
+  --gold:#70bd7b;
+  --gold2:#a9d8ae;
+  --green:#70bd7b;
+  --radius:13px;
+}
+body{background:var(--bg)}
+.sidebar{background:#0d1012;border-right-color:#252d31}
+.brand-symbol{border-color:var(--gold);color:var(--gold);background:#111619}
+.brand-name span{color:var(--gold2)}
+.nav-link{color:#b4bdc1}
+.nav-link:hover,.nav-link.active{background:linear-gradient(90deg,#1c2921,#171d1b);color:#fff}
+.nav-link.active{box-shadow:inset 2px 0 var(--gold)}
+.nav-link.active .nav-icon,.nav-icon{color:var(--gold2)}
+.main-content{margin-right:218px;max-width:none;padding-left:clamp(25px,3vw,48px);padding-right:clamp(25px,3vw,48px)}
+.topbar{border-bottom-color:#252d31}
+.topbar-search{background:#111619;border-color:#343d42;border-radius:22px}
+.topbar-search:focus-within{border-color:#648b6a;box-shadow:0 0 0 3px #70bd7b18}
+.auth-open-button{background:#171f1a;border-color:#3a5140;color:#dce9de}
+.auth-open-button:hover{border-color:#70bd7b}
+.icon-button{background:#151a1d;border-color:#30393e}
+.icon-button i{background:var(--gold)}
+.avatar,.rail-avatar{background:#26352c;color:#c5e1c8;border:1px solid #55785b}
+.welcome-row{margin-top:30px}
+.welcome-row .eyebrow,.eyebrow{color:var(--gold2)}
+.welcome-row h1{font-size:clamp(28px,3vw,38px);letter-spacing:-.05em}
+.welcome-row h1 em{color:#e7ece8;font-style:normal}
+.welcome-copy{color:#a7b0b4;font-size:12px}
+.hero-panel{
+  min-height:330px;
+  padding:40px clamp(25px,3vw,48px);
+  border:1px solid #35423a;
+  border-radius:15px;
+  background:
+    linear-gradient(90deg,rgba(5,8,9,.96) 0%,rgba(7,11,12,.84) 38%,rgba(7,11,12,.2) 100%),
+    linear-gradient(0deg,rgba(5,8,9,.4),rgba(5,8,9,.05)),
+    url("../assets/art-urban-ops.svg") center 48%/cover;
+  box-shadow:0 18px 55px #0007,inset 0 1px #ffffff0b;
+}
+.hero-panel:before{content:"";position:absolute;inset:0 0 0 48%;background:linear-gradient(125deg,transparent 35%,#70bd7b12 35.2%,transparent 36%),linear-gradient(145deg,transparent 60%,#70bd7b18 60.2%,transparent 61%);clip-path:polygon(0 0,100% 0,100% 100%,12% 100%);pointer-events:none}
+.hero-panel:after{background:linear-gradient(90deg,transparent 45%,#05080935),linear-gradient(0deg,#05080935,transparent 55%);pointer-events:none}
+.hero-glow{right:7%;top:-120px;width:420px;height:420px;background:radial-gradient(circle,#70bd7b20,transparent 68%)}
+.hero-content{max-width:520px}
+.hero-kicker{color:#d0d9d2;letter-spacing:.2em}
+.hero-kicker .live-dot{background:var(--gold);box-shadow:0 0 10px #70bd7b55}
+.hero-content h2{font-size:clamp(38px,4.2vw,56px);line-height:1.02}
+.hero-content h2 em{color:var(--gold2)}
+.hero-content p{color:#c0c8c4;font-size:12px;max-width:410px}
+.primary-button{background:var(--gold);border-color:var(--gold);color:#09100b;border-radius:8px;min-height:42px}
+.primary-button:hover{background:#8acb91;border-color:#8acb91}
+.secondary-button{background:#151b1e;border-color:#354047;color:#d8dfe1}
+.secondary-button:hover{border-color:#6b9b73;color:#c4e3c8}
+.section-title-row{margin-top:31px}
+.section-title-row h2{font-size:21px}
+.section-meta{color:#849096}
+.overview-grid{gap:12px}
+.overview-card{background:linear-gradient(145deg,#171d20,#121619 75%);border-color:#2d373b;border-radius:12px;box-shadow:inset 0 1px #ffffff08}
+.rank-card{background:linear-gradient(135deg,#1c2520,#13191a 72%);border-color:#3b5140}
+.rank-badge{border-color:#557d5b;color:#d6ead8;background:linear-gradient(145deg,#293b2e,#151d19)}
+.metric{color:#f3f5f4}
+.metric small,.metric-caption,.text-link{color:var(--gold2)}
+.xp-track span,.rail-xp span,.rank-command-track span{background:linear-gradient(90deg,#579b64,#83ca8c)}
+.text-link:hover{color:#d0f0d3}
+.recent-games{gap:12px}
+.game-tile,.activity-tile{border-color:#2d373b;background-color:#141a1d;border-radius:12px}
+.game-placeholder-one,.game-placeholder-two{background-image:linear-gradient(0deg,#070b0de8,transparent 82%),url("../assets/art-urban-ops.svg")}
+.game-placeholder-two{background-image:linear-gradient(0deg,#070b0de8,transparent 82%),url("../assets/art-fantasy.svg")}
+.game-status{color:var(--gold2);background:#70bd7b18;border-color:#70bd7b35}
+.activity-tile{background:linear-gradient(145deg,#171d20,#111619)}
+.activity-bars i.has-activity{background:linear-gradient(180deg,#9bd5a2,#579b64)}
+.right-rail{background:#0d1113;border-left-color:#252e32}
+.rail-panel{border-bottom-color:#252e32}
+.rail-heading,.rail-meta,.rail-footnote{color:#899499}
+.rail-heading>span:last-child{color:var(--gold2)}
+.rail-xp{background:#080c0e;border-color:#2d3932}
+.rail-xp span{background:linear-gradient(90deg,#579b64,#83ca8c)}
+.rail-dot{background:var(--gold)}
+.rail-notice,.rail-summary>div{background:#151c1f;border-color:#2b373b}
+.rail-empty{color:#929da1}
+.rank-progression{background:linear-gradient(145deg,#171e21,#101517);border-color:#2c373b}
+.rank-command-panel{background:#182022;border-color:#35423d}
+.prestige-item,.rank-level-item{background:#141a1d;border-color:#2b363a}
+.rank-level-item.current{background:#1b2a20;border-color:#557d5b}
+.rank-level-item.current b,.rank-level-item.current small{color:var(--gold2)}
+.mobile-nav{background:#0d1214f5;border-top-color:#2a3438}
+.mobile-nav a.active{color:var(--gold2)}
+.footer{border-top-color:#252e32}
+@media(min-width:1200px){
+  .main-content{padding-left:clamp(30px,2.7vw,46px);padding-right:clamp(30px,2.7vw,46px)}
+  .hero-panel{min-height:350px}
+}
+@media(max-width:1100px){
+  .main-content{margin-right:0}
+  .right-rail{display:none}
+}
+@media(max-width:760px){
+  .main-content{margin:0;padding:0 15px calc(102px + env(safe-area-inset-bottom))}
+  .topbar{background:#090d0ff2;border-bottom-color:#283237}
+  .welcome-row{margin:22px 0 16px}
+  .welcome-row h1{font-size:clamp(26px,7vw,32px)}
+  .hero-panel{min-height:270px;padding:24px 19px;background-position:58% center}
+  .hero-content{max-width:84%}
+  .hero-content h2{font-size:clamp(31px,8vw,39px)}
+  .hero-content p{font-size:10px;max-width:290px}
+  .overview-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .rank-card{grid-column:1/-1}
+  .overview-card{min-height:137px;padding:13px}
+  .recent-games{grid-template-columns:1fr 1fr;gap:8px}
+  .game-tile{min-height:160px;padding:13px}
+  .activity-tile{grid-column:1/-1}
+  .mobile-nav{border:1px solid #2b373b;border-bottom:0;background:#0d1214f5;box-shadow:0 -12px 36px #0008}
+  .mobile-nav a.active{background:#70bd7b16;color:#b9e2be}
+}
+@media(max-width:420px){
+  .hero-panel{min-height:245px}
+  .hero-content{max-width:90%}
+  .hero-content h2{font-size:30px}
+  .overview-card{padding:11px}
+  .recent-games{grid-template-columns:1fr 1fr}
+  .game-tile{min-height:145px}
+}
