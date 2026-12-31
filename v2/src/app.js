@@ -454,6 +454,8 @@ function renderGames(query = document.querySelector("#library-search")?.value ||
   const platformFilter = document.querySelector("#library-platform-filter")?.value || "";
   const statusFilter = document.querySelector("#library-status-filter")?.value || "";
   const sortBy = document.querySelector("#library-sort")?.value || "recent";
+  const resetFilters = document.querySelector("#library-reset-filters");
+  if (resetFilters) resetFilters.hidden = !(String(query || "").trim() || platformFilter || statusFilter);
   const games = sortGames(searchGames(allGames, query).filter(game =>
     (!platformFilter || game.platform === platformFilter) &&
     (!statusFilter || (game.progress || "Nicht begonnen") === statusFilter)
@@ -723,6 +725,13 @@ function initGames() {
   document.querySelector("#library-platform-filter").addEventListener("change", () => renderGames());
   document.querySelector("#library-status-filter").addEventListener("change", () => renderGames());
   document.querySelector("#library-sort").addEventListener("change", () => renderGames());
+  document.querySelector("#library-reset-filters").addEventListener("click", () => {
+    document.querySelector("#library-search").value = "";
+    document.querySelector("#library-platform-filter").value = "";
+    document.querySelector("#library-status-filter").value = "";
+    renderGames("");
+    document.querySelector("#library-search").focus();
+  });
   document.querySelector("#add-game-form").addEventListener("submit", event => {
     event.preventDefault();
     const nameInput = document.querySelector("#new-game-name");
